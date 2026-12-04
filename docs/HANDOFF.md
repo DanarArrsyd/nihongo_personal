@@ -1,5 +1,5 @@
 # Handoff
-Updated: 2026-12-04 by Claude Code (Opus 5.5), V1.5 Phase 4 done
+Updated: 2026-12-04 by Claude Code (Opus 5.5), V1.5 Phase 5 started (usage limit)
 ## Goal
 Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 through V1.4 are done and content-reviewed. Current: V1.5 mobile-first UI/UX redesign.
 ## Done
@@ -16,10 +16,12 @@ Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 throug
 - Phase 3 Beranda done (plan: `docs/superpowers/plans/2026-12-04-v1-5-phase-3-beranda.md`): time-based greeting (`dashboard/services/greeting.js`), next-action hero (`nextAction.js`: mission → due reviews → learn) with mission stepper and 完了 stamp, TodayGoal ring + streak, StatChips links, compact weekly strip, recent activity. Mission group labels now Review/Belajar/Latihan. Old DailyMission/LearningStatistics/SectionHeading and `.goal-enso` CSS removed.
 - Phase 4 Focus sessions done (plan: `docs/superpowers/plans/2026-12-04-v1-5-phase-4-focus-sessions.md`): `FocusSessionLayout` (`src/components/session/`) + `useFocusMode` (shell `data-focus` hides sidebar/top bar/tab bar). QuizSession and FlashcardSession take `title`/`eyebrow`/`exitTo`/`headerAction`, render full-screen with top progress, thumb-zone footer, exit confirmation sheet, pop/shake feedback, results with accuracy ring + Mulai lagi/Selesai. Mixed Quiz, Kana practice (mode switch in a sheet), Flashcards, Review use it. `FlashcardProgress` removed.
 ## Next step
-1. Phase 5 Gestures: write plan, then swipeable flashcard/review card (right Good, left Again, up Easy, tap to flip, buttons stay), drag-to-close for `Sheet`, swipe between items where order exists. Pointer Events only, no deps.
+- Phase 5 Gestures STARTED (plan: `docs/superpowers/plans/2026-12-04-v1-5-phase-5-gestures.md`): `src/utils/swipe.js` + tests done (getSwipeDirection, clampOffset, constants).
+1. Phase 5 continue per plan steps 2-6: `src/hooks/useSwipeGesture.js` (pointer capture, offset, tap <10px, cancel) + renderHook tests; `SwipeableStudyCard` wrapping StudyCard, keyed by card.id in FlashcardSession (tap flips before reveal; after reveal drag left=Again, right=Good with tilt + label, `touch-action: pan-y`, no fly-out under reduced motion); Sheet drag-down-to-close on handle/header for non-mouse pointers; tests; lint/test/build; browser 375px.
 2. Optional: delete merged `codex/*` branches and stale worktrees in `~/.codex/worktrees` (needs Danar's OK).
 3. V2 candidate: Mistake Book (reuses quiz history + progress; no new curriculum data). Write spec in `docs/superpowers/specs/` first.
 ## Decisions
+- Phase 5: swipe up = Easy dropped (collides with page scroll on touch); card swipes horizontal only, Easy/Hard stay buttons. Item-to-item swipe moved to Phase 6.
 - V1.5 redesign: keep AGENTS.md palette and fonts; mobile bottom tab bar (Beranda, Belajar, Latihan, Review, Progres); all UI copy Indonesian; gestures + calm motion + focus sessions + calm motivation; no new deps.
 - Static learning data in `src/data/*.json`; user data only in IndexedDB. Never change existing item IDs (progress keys depend on them).
 - SRS logic stays in `src/services/srs.js`, decoupled from UI so FSRS can replace it later.
