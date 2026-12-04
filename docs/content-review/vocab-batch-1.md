@@ -1,6 +1,6 @@
 # Review: Kosakata batch 1 (n5-vocab-101 … n5-vocab-150)
 
-Tema: angka, hitungan, waktu, dan hari. Semua entri bertipe `noun`. Status: **menunggu review Danar**.
+Tema: angka, hitungan, waktu, dan hari. Semua entri bertipe `noun`. Status: **disetujui Danar 2026-12-05**.
 
 Cara review: cek bacaan, arti, dan dua contoh tiap kata. Tulis koreksi langsung di bawah kata itu atau kirim lewat chat. Baris bertanda **ragu** perlu dilihat lebih teliti.
 
