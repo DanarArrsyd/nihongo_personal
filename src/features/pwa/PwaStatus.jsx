@@ -1,6 +1,7 @@
 import { CloudOff, Download, RefreshCw, WifiOff, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { useRegisterSW } from 'virtual:pwa-register/react'
+import { watchForUpdates } from './updateChecks'
 
 function useOnlineStatus() {
   const [isOnline, setIsOnline] = useState(() => (
@@ -30,6 +31,9 @@ export default function PwaStatus({ useRegistration = useRegisterSW }) {
     offlineReady: [offlineReady, setOfflineReady],
     updateServiceWorker,
   } = useRegistration({
+    onRegisteredSW(_swUrl, registration) {
+      watchForUpdates(registration)
+    },
     onRegisterError(error) {
       console.error('Service worker registration failed', error)
       setRegistrationError(true)
@@ -41,28 +45,28 @@ export default function PwaStatus({ useRegistration = useRegisterSW }) {
 
   if (needRefresh) {
     notice = {
-      description: 'Versi terbaru siap digunakan. Perbarui saat kamu siap.',
+      description: 'Versi terbaru Shiori siap dipakai. Perbarui saat kamu siap; progresmu tetap aman.',
       icon: RefreshCw,
-      title: 'Pembaruan tersedia',
+      title: 'Versi baru tersedia',
       tone: 'update',
     }
   } else if (!isOnline) {
     notice = {
-      description: 'Materi yang sudah dimuat dan progress lokal tetap dapat digunakan.',
+      description: 'Materi yang sudah dimuat dan progres lokal tetap bisa dipakai.',
       icon: WifiOff,
       title: 'Kamu sedang offline',
       tone: 'offline',
     }
   } else if (offlineReady) {
     notice = {
-      description: 'App shell dan materi belajar lokal kini tersedia tanpa koneksi.',
+      description: 'Aplikasi dan materi belajar sekarang bisa dibuka tanpa koneksi.',
       icon: Download,
       title: 'Siap digunakan offline',
       tone: 'ready',
     }
   } else if (registrationError) {
     notice = {
-      description: 'Mode offline belum aktif. Aplikasi tetap dapat digunakan selama online.',
+      description: 'Mode offline belum aktif. Aplikasi tetap bisa dipakai selama online.',
       icon: CloudOff,
       title: 'Offline belum tersedia',
       tone: 'error',
@@ -82,7 +86,7 @@ export default function PwaStatus({ useRegistration = useRegisterSW }) {
     <aside
       role="status"
       aria-live="polite"
-      className="fixed right-4 bottom-[calc(var(--toast-offset)+env(safe-area-inset-bottom))] left-4 z-50 rounded-2xl border border-border bg-surface p-4 shadow-[0_18px_60px_rgba(64,54,41,0.18)] sm:left-auto sm:w-[26rem] lg:right-8"
+      className="animate-toast-in fixed top-[calc(env(safe-area-inset-top)+0.75rem)] right-3 left-3 z-[60] rounded-2xl border border-border bg-surface p-4 shadow-[0_18px_60px_rgba(64,54,41,0.18)] sm:top-auto sm:right-4 sm:bottom-[calc(var(--toast-offset)+env(safe-area-inset-bottom))] sm:left-auto sm:w-[26rem] lg:right-8"
     >
       <div className="flex items-start gap-3">
         <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${notice.tone === 'offline' || notice.tone === 'error' ? 'bg-accent-soft text-accent' : 'bg-matcha-soft text-matcha'}`}>
@@ -92,7 +96,7 @@ export default function PwaStatus({ useRegistration = useRegisterSW }) {
           <p className="font-semibold text-ink">{notice.title}</p>
           <p className="mt-1 text-sm leading-5 text-ink-muted">{notice.description}</p>
           {needRefresh ? (
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div className="mt-3 grid grid-cols-[minmax(0,1fr)_auto] gap-2 sm:flex sm:flex-wrap">
               <button
                 type="button"
                 onClick={() => updateServiceWorker(true)}

@@ -24,11 +24,32 @@ describe('PwaStatus', () => {
     Object.defineProperty(navigator, 'onLine', { configurable: true, value: true })
   })
 
+  it('keeps checking for new versions after the service worker registers', () => {
+    vi.useFakeTimers()
+    let options
+    const swRegistration = { installing: null, update: vi.fn().mockResolvedValue(undefined) }
+    const hook = (registerOptions) => {
+      options = registerOptions
+      return {
+        needRefresh: [false, vi.fn()],
+        offlineReady: [false, vi.fn()],
+        updateServiceWorker: vi.fn(),
+      }
+    }
+
+    render(<PwaStatus useRegistration={hook} />)
+    options.onRegisteredSW('/sw.js', swRegistration)
+    vi.advanceTimersByTime(60 * 60 * 1000)
+
+    expect(swRegistration.update).toHaveBeenCalledTimes(1)
+    vi.useRealTimers()
+  })
+
   it('offers a user-controlled service worker update', () => {
     const registration = createRegistration({ needRefresh: true })
     render(<PwaStatus useRegistration={registration.hook} />)
 
-    expect(screen.getByText('Pembaruan tersedia')).toBeVisible()
+    expect(screen.getByText('Versi baru tersedia')).toBeVisible()
     fireEvent.click(screen.getByRole('button', { name: 'Perbarui sekarang' }))
     expect(registration.updateServiceWorker).toHaveBeenCalledWith(true)
   })
