@@ -1,6 +1,6 @@
 # Tahap B — N5 Content Expansion Design
 
-Status: draft, waiting for Danar's approval.
+Status: approved 2026-12-05 (all four recommendations).
 
 ## Problem
 

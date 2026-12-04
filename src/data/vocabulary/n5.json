@@ -1418,5 +1418,1055 @@
         "meaning": "Tas ini praktis."
       }
     ]
+  },
+  {
+    "id": "n5-vocab-101",
+    "word": "一",
+    "reading": "いち",
+    "romaji": "ichi",
+    "meaning": "satu",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "一から十まで言います。",
+        "reading": "いちからじゅうまでいいます。",
+        "meaning": "Saya menyebutkan angka satu sampai sepuluh."
+      },
+      {
+        "japanese": "一時に家へ帰ります。",
+        "reading": "いちじにいえへかえります。",
+        "meaning": "Saya pulang ke rumah pukul satu."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-102",
+    "word": "二",
+    "reading": "に",
+    "romaji": "ni",
+    "meaning": "dua",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "二時に友達に会います。",
+        "reading": "にじにともだちにあいます。",
+        "meaning": "Saya bertemu teman pukul dua."
+      },
+      {
+        "japanese": "二月はとても寒いです。",
+        "reading": "にがつはとてもさむいです。",
+        "meaning": "Bulan Februari sangat dingin."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-103",
+    "word": "三",
+    "reading": "さん",
+    "romaji": "san",
+    "meaning": "tiga",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "三時に学校を出ます。",
+        "reading": "さんじにがっこうをでます。",
+        "meaning": "Saya keluar dari sekolah pukul tiga."
+      },
+      {
+        "japanese": "三人で駅へ行きます。",
+        "reading": "さんにんでえきへいきます。",
+        "meaning": "Kami bertiga pergi ke stasiun."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-104",
+    "word": "四",
+    "reading": "よん",
+    "romaji": "yon",
+    "meaning": "empat",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "家族は四人です。",
+        "reading": "かぞくはよにんです。",
+        "meaning": "Keluarga saya ada empat orang."
+      },
+      {
+        "japanese": "ペンが四本あります。",
+        "reading": "ペンがよんほんあります。",
+        "meaning": "Ada empat batang pena."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-105",
+    "word": "五",
+    "reading": "ご",
+    "romaji": "go",
+    "meaning": "lima",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "五時に起きます。",
+        "reading": "ごじにおきます。",
+        "meaning": "Saya bangun pukul lima."
+      },
+      {
+        "japanese": "五月に友達が来ます。",
+        "reading": "ごがつにともだちがきます。",
+        "meaning": "Teman saya datang bulan Mei."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-106",
+    "word": "六",
+    "reading": "ろく",
+    "romaji": "roku",
+    "meaning": "enam",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "六時に晩ご飯を食べます。",
+        "reading": "ろくじにばんごはんをたべます。",
+        "meaning": "Saya makan malam pukul enam."
+      },
+      {
+        "japanese": "六月は雨が多いです。",
+        "reading": "ろくがつはあめがおおいです。",
+        "meaning": "Bulan Juni banyak hujan."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-107",
+    "word": "七",
+    "reading": "なな",
+    "romaji": "nana",
+    "meaning": "tujuh",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "りんごを七つ買います。",
+        "reading": "りんごをななつかいます。",
+        "meaning": "Saya membeli tujuh buah apel."
+      },
+      {
+        "japanese": "弟は七歳です。",
+        "reading": "おとうとはななさいです。",
+        "meaning": "Adik laki-laki saya berumur tujuh tahun."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-108",
+    "word": "八",
+    "reading": "はち",
+    "romaji": "hachi",
+    "meaning": "delapan",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "毎朝八時に家を出ます。",
+        "reading": "まいあさはちじにいえをでます。",
+        "meaning": "Setiap pagi saya keluar rumah pukul delapan."
+      },
+      {
+        "japanese": "八月はとても暑いです。",
+        "reading": "はちがつはとてもあついです。",
+        "meaning": "Bulan Agustus sangat panas."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-109",
+    "word": "九",
+    "reading": "きゅう",
+    "romaji": "kyuu",
+    "meaning": "sembilan",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "部屋に人が九人います。",
+        "reading": "へやにひとがきゅうにんいます。",
+        "meaning": "Ada sembilan orang di kamar."
+      },
+      {
+        "japanese": "妹は九歳です。",
+        "reading": "いもうとはきゅうさいです。",
+        "meaning": "Adik perempuan saya berumur sembilan tahun."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-110",
+    "word": "十",
+    "reading": "じゅう",
+    "romaji": "juu",
+    "meaning": "sepuluh",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "十時に寝ます。",
+        "reading": "じゅうじにねます。",
+        "meaning": "Saya tidur pukul sepuluh."
+      },
+      {
+        "japanese": "十月は涼しいです。",
+        "reading": "じゅうがつはすずしいです。",
+        "meaning": "Bulan Oktober sejuk."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-111",
+    "word": "百",
+    "reading": "ひゃく",
+    "romaji": "hyaku",
+    "meaning": "seratus",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "このパンは百円です。",
+        "reading": "このパンはひゃくえんです。",
+        "meaning": "Roti ini seratus yen."
+      },
+      {
+        "japanese": "家に本が百冊あります。",
+        "reading": "いえにほんがひゃくさつあります。",
+        "meaning": "Di rumah ada seratus buku."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-112",
+    "word": "千",
+    "reading": "せん",
+    "romaji": "sen",
+    "meaning": "seribu",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "この本は千円です。",
+        "reading": "このほんはせんえんです。",
+        "meaning": "Buku ini seribu yen."
+      },
+      {
+        "japanese": "学校に学生が千人います。",
+        "reading": "がっこうにがくせいがせんにんいます。",
+        "meaning": "Di sekolah ada seribu murid."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-113",
+    "word": "万",
+    "reading": "まん",
+    "romaji": "man",
+    "meaning": "sepuluh ribu",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "この時計は一万円です。",
+        "reading": "このとけいはいちまんえんです。",
+        "meaning": "Jam ini sepuluh ribu yen."
+      },
+      {
+        "japanese": "この自転車は三万円です。",
+        "reading": "このじてんしゃはさんまんえんです。",
+        "meaning": "Sepeda ini tiga puluh ribu yen."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-114",
+    "word": "円",
+    "reading": "えん",
+    "romaji": "en",
+    "meaning": "yen (mata uang Jepang)",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "牛乳は二百円です。",
+        "reading": "ぎゅうにゅうはにひゃくえんです。",
+        "meaning": "Susu harganya dua ratus yen."
+      },
+      {
+        "japanese": "全部で千円です。",
+        "reading": "ぜんぶでせんえんです。",
+        "meaning": "Semuanya seribu yen."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-115",
+    "word": "一つ",
+    "reading": "ひとつ",
+    "romaji": "hitotsu",
+    "meaning": "satu (buah)",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "卵を一つ食べます。",
+        "reading": "たまごをひとつたべます。",
+        "meaning": "Saya makan satu butir telur."
+      },
+      {
+        "japanese": "質問が一つあります。",
+        "reading": "しつもんがひとつあります。",
+        "meaning": "Saya punya satu pertanyaan."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-116",
+    "word": "二つ",
+    "reading": "ふたつ",
+    "romaji": "futatsu",
+    "meaning": "dua (buah)",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "椅子が二つあります。",
+        "reading": "いすがふたつあります。",
+        "meaning": "Ada dua kursi."
+      },
+      {
+        "japanese": "パンを二つください。",
+        "reading": "パンをふたつください。",
+        "meaning": "Minta dua roti."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-117",
+    "word": "三つ",
+    "reading": "みっつ",
+    "romaji": "mittsu",
+    "meaning": "tiga (buah)",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "卵を三つ買います。",
+        "reading": "たまごをみっつかいます。",
+        "meaning": "Saya membeli tiga butir telur."
+      },
+      {
+        "japanese": "りんごを三つください。",
+        "reading": "りんごをみっつください。",
+        "meaning": "Minta tiga buah apel."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-118",
+    "word": "一人",
+    "reading": "ひとり",
+    "romaji": "hitori",
+    "meaning": "satu orang; sendirian",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "一人で昼ご飯を食べます。",
+        "reading": "ひとりでひるごはんをたべます。",
+        "meaning": "Saya makan siang sendirian."
+      },
+      {
+        "japanese": "兄が一人います。",
+        "reading": "あにがひとりいます。",
+        "meaning": "Saya punya satu kakak laki-laki."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-119",
+    "word": "二人",
+    "reading": "ふたり",
+    "romaji": "futari",
+    "meaning": "dua orang; berdua",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "妹が二人います。",
+        "reading": "いもうとがふたりいます。",
+        "meaning": "Saya punya dua adik perempuan."
+      },
+      {
+        "japanese": "二人で映画を見ました。",
+        "reading": "ふたりでえいがをみました。",
+        "meaning": "Kami berdua menonton film."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-120",
+    "word": "今",
+    "reading": "いま",
+    "romaji": "ima",
+    "meaning": "sekarang",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "今、何時ですか。",
+        "reading": "いま、なんじですか。",
+        "meaning": "Sekarang jam berapa?"
+      },
+      {
+        "japanese": "今、ご飯を食べています。",
+        "reading": "いま、ごはんをたべています。",
+        "meaning": "Sekarang saya sedang makan."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-121",
+    "word": "時間",
+    "reading": "じかん",
+    "romaji": "jikan",
+    "meaning": "waktu; jam (lamanya)",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "今日は時間がありません。",
+        "reading": "きょうはじかんがありません。",
+        "meaning": "Hari ini saya tidak punya waktu."
+      },
+      {
+        "japanese": "毎日二時間勉強します。",
+        "reading": "まいにちにじかんべんきょうします。",
+        "meaning": "Setiap hari saya belajar dua jam."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-122",
+    "word": "毎日",
+    "reading": "まいにち",
+    "romaji": "mainichi",
+    "meaning": "setiap hari",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "毎日学校へ行きます。",
+        "reading": "まいにちがっこうへいきます。",
+        "meaning": "Setiap hari saya pergi ke sekolah."
+      },
+      {
+        "japanese": "毎日水を飲みます。",
+        "reading": "まいにちみずをのみます。",
+        "meaning": "Saya minum air setiap hari."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-123",
+    "word": "毎朝",
+    "reading": "まいあさ",
+    "romaji": "maiasa",
+    "meaning": "setiap pagi",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "毎朝六時に起きます。",
+        "reading": "まいあさろくじにおきます。",
+        "meaning": "Setiap pagi saya bangun pukul enam."
+      },
+      {
+        "japanese": "毎朝お茶を飲みます。",
+        "reading": "まいあさおちゃをのみます。",
+        "meaning": "Setiap pagi saya minum teh."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-124",
+    "word": "毎晩",
+    "reading": "まいばん",
+    "romaji": "maiban",
+    "meaning": "setiap malam",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "毎晩本を読みます。",
+        "reading": "まいばんほんをよみます。",
+        "meaning": "Setiap malam saya membaca buku."
+      },
+      {
+        "japanese": "毎晩十一時に寝ます。",
+        "reading": "まいばんじゅういちじにねます。",
+        "meaning": "Setiap malam saya tidur pukul sebelas."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-125",
+    "word": "今朝",
+    "reading": "けさ",
+    "romaji": "kesa",
+    "meaning": "tadi pagi",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "今朝パンを食べました。",
+        "reading": "けさパンをたべました。",
+        "meaning": "Tadi pagi saya makan roti."
+      },
+      {
+        "japanese": "今朝は寒かったです。",
+        "reading": "けさはさむかったです。",
+        "meaning": "Tadi pagi dingin."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-126",
+    "word": "今晩",
+    "reading": "こんばん",
+    "romaji": "konban",
+    "meaning": "malam ini",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "今晩友達に電話します。",
+        "reading": "こんばんともだちにでんわします。",
+        "meaning": "Malam ini saya menelepon teman."
+      },
+      {
+        "japanese": "今晩は早く寝ます。",
+        "reading": "こんばんははやくねます。",
+        "meaning": "Malam ini saya tidur lebih awal."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-127",
+    "word": "午前",
+    "reading": "ごぜん",
+    "romaji": "gozen",
+    "meaning": "pagi hari (sebelum pukul 12)",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "午前八時に会社へ行きます。",
+        "reading": "ごぜんはちじにかいしゃへいきます。",
+        "meaning": "Saya pergi ke kantor pukul delapan pagi."
+      },
+      {
+        "japanese": "午前は図書館で勉強します。",
+        "reading": "ごぜんはとしょかんでべんきょうします。",
+        "meaning": "Pagi hari saya belajar di perpustakaan."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-128",
+    "word": "午後",
+    "reading": "ごご",
+    "romaji": "gogo",
+    "meaning": "siang atau sore hari (setelah pukul 12)",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "午後三時に会いましょう。",
+        "reading": "ごごさんじにあいましょう。",
+        "meaning": "Mari bertemu pukul tiga sore."
+      },
+      {
+        "japanese": "午後は雨が降ります。",
+        "reading": "ごごはあめがふります。",
+        "meaning": "Siang nanti turun hujan."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-129",
+    "word": "今週",
+    "reading": "こんしゅう",
+    "romaji": "konshuu",
+    "meaning": "minggu ini",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "今週は忙しいです。",
+        "reading": "こんしゅうはいそがしいです。",
+        "meaning": "Minggu ini saya sibuk."
+      },
+      {
+        "japanese": "今週、母が来ます。",
+        "reading": "こんしゅう、ははがきます。",
+        "meaning": "Minggu ini ibu saya datang."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-130",
+    "word": "来週",
+    "reading": "らいしゅう",
+    "romaji": "raishuu",
+    "meaning": "minggu depan",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "来週テストがあります。",
+        "reading": "らいしゅうテストがあります。",
+        "meaning": "Minggu depan ada ujian."
+      },
+      {
+        "japanese": "来週の月曜日に会いましょう。",
+        "reading": "らいしゅうのげつようびにあいましょう。",
+        "meaning": "Mari bertemu hari Senin minggu depan."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-131",
+    "word": "先週",
+    "reading": "せんしゅう",
+    "romaji": "senshuu",
+    "meaning": "minggu lalu",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "先週映画を見ました。",
+        "reading": "せんしゅうえいがをみました。",
+        "meaning": "Minggu lalu saya menonton film."
+      },
+      {
+        "japanese": "先週は雪が降りました。",
+        "reading": "せんしゅうはゆきがふりました。",
+        "meaning": "Minggu lalu turun salju."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-132",
+    "word": "今月",
+    "reading": "こんげつ",
+    "romaji": "kongetsu",
+    "meaning": "bulan ini",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "今月は休みがありません。",
+        "reading": "こんげつはやすみがありません。",
+        "meaning": "Bulan ini tidak ada libur."
+      },
+      {
+        "japanese": "今月はたくさん本を読みました。",
+        "reading": "こんげつはたくさんほんをよみました。",
+        "meaning": "Bulan ini saya membaca banyak buku."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-133",
+    "word": "来月",
+    "reading": "らいげつ",
+    "romaji": "raigetsu",
+    "meaning": "bulan depan",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "来月、新しい車を買います。",
+        "reading": "らいげつ、あたらしいくるまをかいます。",
+        "meaning": "Bulan depan saya membeli mobil baru."
+      },
+      {
+        "japanese": "来月、友達が日本から来ます。",
+        "reading": "らいげつ、ともだちがにほんからきます。",
+        "meaning": "Bulan depan teman saya datang dari Jepang."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-134",
+    "word": "先月",
+    "reading": "せんげつ",
+    "romaji": "sengetsu",
+    "meaning": "bulan lalu",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "先月、病院へ行きました。",
+        "reading": "せんげつ、びょういんへいきました。",
+        "meaning": "Bulan lalu saya pergi ke rumah sakit."
+      },
+      {
+        "japanese": "先月は雨が多かったです。",
+        "reading": "せんげつはあめがおおかったです。",
+        "meaning": "Bulan lalu banyak hujan."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-135",
+    "word": "今年",
+    "reading": "ことし",
+    "romaji": "kotoshi",
+    "meaning": "tahun ini",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "今年、日本語を勉強します。",
+        "reading": "ことし、にほんごをべんきょうします。",
+        "meaning": "Tahun ini saya belajar bahasa Jepang."
+      },
+      {
+        "japanese": "今年の夏はとても暑いです。",
+        "reading": "ことしのなつはとてもあついです。",
+        "meaning": "Musim panas tahun ini sangat panas."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-136",
+    "word": "去年",
+    "reading": "きょねん",
+    "romaji": "kyonen",
+    "meaning": "tahun lalu",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "去年、日本へ行きました。",
+        "reading": "きょねん、にほんへいきました。",
+        "meaning": "Tahun lalu saya pergi ke Jepang."
+      },
+      {
+        "japanese": "去年の冬は寒かったです。",
+        "reading": "きょねんのふゆはさむかったです。",
+        "meaning": "Musim dingin tahun lalu dingin."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-137",
+    "word": "来年",
+    "reading": "らいねん",
+    "romaji": "rainen",
+    "meaning": "tahun depan",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "来年、大学に入ります。",
+        "reading": "らいねん、だいがくにはいります。",
+        "meaning": "Tahun depan saya masuk universitas."
+      },
+      {
+        "japanese": "来年も日本語を勉強します。",
+        "reading": "らいねんもにほんごをべんきょうします。",
+        "meaning": "Tahun depan saya juga belajar bahasa Jepang."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-138",
+    "word": "月曜日",
+    "reading": "げつようび",
+    "romaji": "getsuyoubi",
+    "meaning": "hari Senin",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "月曜日は忙しいです。",
+        "reading": "げつようびはいそがしいです。",
+        "meaning": "Hari Senin saya sibuk."
+      },
+      {
+        "japanese": "月曜日に会社へ行きます。",
+        "reading": "げつようびにかいしゃへいきます。",
+        "meaning": "Hari Senin saya pergi ke kantor."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-139",
+    "word": "火曜日",
+    "reading": "かようび",
+    "romaji": "kayoubi",
+    "meaning": "hari Selasa",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "火曜日に病院へ行きます。",
+        "reading": "かようびにびょういんへいきます。",
+        "meaning": "Hari Selasa saya pergi ke rumah sakit."
+      },
+      {
+        "japanese": "火曜日は日本語の授業があります。",
+        "reading": "かようびはにほんごのじゅぎょうがあります。",
+        "meaning": "Hari Selasa ada pelajaran bahasa Jepang."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-140",
+    "word": "水曜日",
+    "reading": "すいようび",
+    "romaji": "suiyoubi",
+    "meaning": "hari Rabu",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "水曜日にプールで泳ぎます。",
+        "reading": "すいようびにプールでおよぎます。",
+        "meaning": "Hari Rabu saya berenang di kolam renang."
+      },
+      {
+        "japanese": "水曜日は休みです。",
+        "reading": "すいようびはやすみです。",
+        "meaning": "Hari Rabu libur."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-141",
+    "word": "木曜日",
+    "reading": "もくようび",
+    "romaji": "mokuyoubi",
+    "meaning": "hari Kamis",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "木曜日に友達と会います。",
+        "reading": "もくようびにともだちとあいます。",
+        "meaning": "Hari Kamis saya bertemu teman."
+      },
+      {
+        "japanese": "木曜日は早く帰ります。",
+        "reading": "もくようびははやくかえります。",
+        "meaning": "Hari Kamis saya pulang lebih awal."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-142",
+    "word": "金曜日",
+    "reading": "きんようび",
+    "romaji": "kinyoubi",
+    "meaning": "hari Jumat",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "金曜日の夜は映画を見ます。",
+        "reading": "きんようびのよるはえいがをみます。",
+        "meaning": "Jumat malam saya menonton film."
+      },
+      {
+        "japanese": "金曜日に部屋を掃除します。",
+        "reading": "きんようびにへやをそうじします。",
+        "meaning": "Hari Jumat saya membersihkan kamar."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-143",
+    "word": "土曜日",
+    "reading": "どようび",
+    "romaji": "doyoubi",
+    "meaning": "hari Sabtu",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "土曜日は学校がありません。",
+        "reading": "どようびはがっこうがありません。",
+        "meaning": "Hari Sabtu tidak ada sekolah."
+      },
+      {
+        "japanese": "土曜日に山へ行きます。",
+        "reading": "どようびにやまへいきます。",
+        "meaning": "Hari Sabtu saya pergi ke gunung."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-144",
+    "word": "日曜日",
+    "reading": "にちようび",
+    "romaji": "nichiyoubi",
+    "meaning": "hari Minggu",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "日曜日は家で休みます。",
+        "reading": "にちようびはいえでやすみます。",
+        "meaning": "Hari Minggu saya beristirahat di rumah."
+      },
+      {
+        "japanese": "日曜日に母と買い物をします。",
+        "reading": "にちようびにははとかいものをします。",
+        "meaning": "Hari Minggu saya berbelanja dengan ibu."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-145",
+    "word": "朝ご飯",
+    "reading": "あさごはん",
+    "romaji": "asagohan",
+    "meaning": "sarapan",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "毎朝、朝ご飯を食べます。",
+        "reading": "まいあさ、あさごはんをたべます。",
+        "meaning": "Saya sarapan setiap pagi."
+      },
+      {
+        "japanese": "今日は朝ご飯を食べませんでした。",
+        "reading": "きょうはあさごはんをたべませんでした。",
+        "meaning": "Hari ini saya tidak sarapan."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-146",
+    "word": "昼ご飯",
+    "reading": "ひるごはん",
+    "romaji": "hirugohan",
+    "meaning": "makan siang",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "十二時に昼ご飯を食べます。",
+        "reading": "じゅうにじにひるごはんをたべます。",
+        "meaning": "Saya makan siang pukul dua belas."
+      },
+      {
+        "japanese": "友達と昼ご飯を食べました。",
+        "reading": "ともだちとひるごはんをたべました。",
+        "meaning": "Saya makan siang bersama teman."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-147",
+    "word": "晩ご飯",
+    "reading": "ばんごはん",
+    "romaji": "bangohan",
+    "meaning": "makan malam",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "晩ご飯に魚を食べます。",
+        "reading": "ばんごはんにさかなをたべます。",
+        "meaning": "Saya makan ikan untuk makan malam."
+      },
+      {
+        "japanese": "母が晩ご飯を作ります。",
+        "reading": "ははがばんごはんをつくります。",
+        "meaning": "Ibu membuat makan malam."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-148",
+    "word": "半",
+    "reading": "はん",
+    "romaji": "han",
+    "meaning": "setengah; lewat tiga puluh menit",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "七時半に起きます。",
+        "reading": "しちじはんにおきます。",
+        "meaning": "Saya bangun pukul 7.30."
+      },
+      {
+        "japanese": "一時間半歩きました。",
+        "reading": "いちじかんはんあるきました。",
+        "meaning": "Saya berjalan satu setengah jam."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-149",
+    "word": "誕生日",
+    "reading": "たんじょうび",
+    "romaji": "tanjoubi",
+    "meaning": "ulang tahun",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "今日は私の誕生日です。",
+        "reading": "きょうはわたしのたんじょうびです。",
+        "meaning": "Hari ini ulang tahun saya."
+      },
+      {
+        "japanese": "誕生日はいつですか。",
+        "reading": "たんじょうびはいつですか。",
+        "meaning": "Kapan ulang tahunmu?"
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-150",
+    "word": "休み",
+    "reading": "やすみ",
+    "romaji": "yasumi",
+    "meaning": "libur; istirahat",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "明日は休みです。",
+        "reading": "あしたはやすみです。",
+        "meaning": "Besok libur."
+      },
+      {
+        "japanese": "昼休みに本を読みます。",
+        "reading": "ひるやすみにほんをよみます。",
+        "meaning": "Saya membaca buku saat istirahat siang."
+      }
+    ]
   }
 ]
