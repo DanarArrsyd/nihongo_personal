@@ -1,5 +1,5 @@
 # Handoff
-Updated: 2026-12-04 by Claude Code (Opus 5.5), V1.5 Phase 8 done (redesign complete)
+Updated: 2026-12-04 by Claude Code (Opus 5.5), V1.5 merged to main and pushed (16b5907)
 ## Goal
 Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 through V1.4 are done and content-reviewed. Current: V1.5 mobile-first UI/UX redesign.
 ## Done
@@ -20,7 +20,7 @@ Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 throug
 - Phase 7 Latihan/Progres done (plan: `docs/superpowers/plans/2026-12-04-v1-5-phase-7-practice-progress.md`): Latihan quick-start tiles (`/practice/mixed?mulai=1` starts 10 mixed questions), kana mode links; Mixed Quiz setup = summary + "Mulai" + options in a Sheet (`MixedQuizOptions`, constants in `practice/services/mixedQuizConfig.js`); `AnswerOption` marks correct/wrong pick with icon + sr text (`quiz/services/optionState.js`), big Japanese prompts; Progres summary ring + stats, details in `CollapsibleSection` (`<details>`), components take `embedded`; Data & cadangan header; Kana writing in `FocusSessionLayout` with `ModeSwitcher` (now in `kana/components/`).
 - Phase 8 Polish done (plan: `docs/superpowers/plans/2026-12-04-v1-5-phase-8-polish.md`): shared `src/config/moduleLabels.js` (Kosakata, Tata bahasa); Indonesian copy sweep (404s, loading, speech fallback, "Misi harian", "kamu" instead of "Anda"); Review hero due count; Flashcard deck picker and Pustaka rows restyled; browser check of 21 routes: one h1 each, no unlabeled controls, no horizontal overflow at 375/768/1280. Version 1.5.0, README/ROADMAP/spec updated.
 ## Next step
-1. Ask Danar: push branch `feat/v1-5-mobile-redesign` and merge to `main` (Vercel deploys main). Test on a real phone after deploy (gestures were only tested with simulated pointer events).
+1. Danar tests V1.5 on a real phone after Vercel deploy (gestures only tested with simulated pointer events); fix any feedback.
 2. Optional: delete merged `codex/*` branches and stale worktrees in `~/.codex/worktrees` (needs Danar's OK).
 3. V2 candidate: Mistake Book (reuses quiz history + progress; no new curriculum data). Write spec in `docs/superpowers/specs/` first.
 ## Decisions
