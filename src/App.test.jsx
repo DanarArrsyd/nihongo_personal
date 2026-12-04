@@ -59,13 +59,13 @@ function renderRoute(path) {
 describe('application routes', () => {
   it.each([
     ['/', 'Beranda'],
-    ['/learn', 'Learn'],
+    ['/learn', 'Belajar'],
     ['/practice', 'Practice'],
     ['/review', 'Review'],
     ['/progress', 'Progress'],
     ['/data-safety', 'Backup & restore'],
     ['/practice/writing/kana/hiragana/o', 'Hiragana writing'],
-    ['/library', 'Library'],
+    ['/library', 'Pustaka'],
   ])('renders the %s route as %s', async (path, heading) => {
     renderRoute(path)
 

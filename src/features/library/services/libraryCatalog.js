@@ -4,9 +4,9 @@ import { getVocabulary } from '../../vocabulary/services/vocabularyData'
 
 export const libraryCategories = [
   { id: 'all', label: 'Semua' },
-  { id: 'vocabulary', label: 'Vocabulary' },
+  { id: 'vocabulary', label: 'Kosakata' },
   { id: 'kanji', label: 'Kanji' },
-  { id: 'grammar', label: 'Grammar' },
+  { id: 'grammar', label: 'Tata bahasa' },
 ]
 
 export function getFavoriteKey(itemType, itemId) {

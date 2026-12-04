@@ -7,8 +7,17 @@ const backClassName =
 /**
  * Compact sticky page header. Pass `backTo` for a link or `onBack` for a handler.
  * `action` renders on the right, for example a search or settings button.
+ * Use `titleAs="p"` when the page already has its own `h1`.
  */
-export default function TopBar({ action = null, backLabel = 'Kembali', backTo, onBack, subtitle, title }) {
+export default function TopBar({
+  action = null,
+  backLabel = 'Kembali',
+  backTo,
+  onBack,
+  subtitle,
+  title,
+  titleAs: Title = 'h1',
+}) {
   let backControl = null
 
   if (backTo) {
@@ -30,7 +39,7 @@ export default function TopBar({ action = null, backLabel = 'Kembali', backTo, o
       <div className="mx-auto flex min-h-14 max-w-3xl items-center gap-1 px-2 sm:px-4">
         {backControl ?? <span aria-hidden="true" className="w-2" />}
         <div className="min-w-0 flex-1 px-1">
-          <h1 className="truncate text-base font-semibold text-ink">{title}</h1>
+          <Title className="truncate text-base font-semibold text-ink">{title}</Title>
           {subtitle ? <p className="truncate text-xs text-ink-muted">{subtitle}</p> : null}
         </div>
         {action ? <div className="flex shrink-0 items-center gap-1">{action}</div> : null}

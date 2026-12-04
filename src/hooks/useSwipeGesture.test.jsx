@@ -78,12 +78,30 @@ describe('useSwipeGesture', () => {
     expect(hook.result.current.offset).toEqual({ x: 0, y: 0 })
   })
 
-  it('ignores mouse when asked and presses on buttons', () => {
-    const { hook, onTap } = setup({ ignoreMouse: true })
+  it('ignores mouse when asked', () => {
+    const { hook, onSwipe, onTap } = setup({ ignoreMouse: true })
     drag(hook, [pointer(100, 100, { pointerType: 'mouse' }), pointer(100, 100, { pointerType: 'mouse' })])
-    const button = document.createElement('button')
-    drag(hook, [pointer(100, 100, { target: button }), pointer(100, 100)])
+    drag(hook, [pointer(100, 100, { pointerType: 'mouse' }), pointer(300, 100, { pointerType: 'mouse', timeStamp: 200 })])
     expect(onTap).not.toHaveBeenCalled()
+    expect(onSwipe).not.toHaveBeenCalled()
+  })
+
+  it('leaves taps on controls to the control but still swipes from them', () => {
+    const { hook, onSwipe, onTap } = setup()
+    const button = document.createElement('button')
+    drag(hook, [pointer(100, 100, { target: button }), pointer(102, 100)])
+    expect(onTap).not.toHaveBeenCalled()
+    drag(hook, [pointer(100, 100, { target: button }), pointer(200, 100, { timeStamp: 200 }), pointer(250, 100, { timeStamp: 300 })])
+    expect(onSwipe).toHaveBeenCalledWith('right')
+  })
+
+  it('captures the pointer only after it moves', () => {
+    const { hook } = setup()
+    const down = pointer(100, 100)
+    act(() => hook.result.current.handlers.onPointerDown(down))
+    expect(down.currentTarget.setPointerCapture).not.toHaveBeenCalled()
+    act(() => hook.result.current.handlers.onPointerMove(pointer(140, 100)))
+    expect(down.currentTarget.setPointerCapture).toHaveBeenCalledWith(1)
   })
 
   it('does nothing when disabled', () => {

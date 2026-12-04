@@ -5,9 +5,9 @@ import Badge from '../../../components/ui/Badge'
 import { getFavoriteKey } from '../services/libraryCatalog'
 
 const categoryLabels = {
-  grammar: 'Grammar',
+  grammar: 'Tata bahasa',
   kanji: 'Kanji',
-  vocabulary: 'Vocabulary',
+  vocabulary: 'Kosakata',
 }
 
 function LibraryResult({ favoriteKeys, item, onToggleFavorite }) {

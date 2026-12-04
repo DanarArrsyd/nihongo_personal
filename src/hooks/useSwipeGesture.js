@@ -5,14 +5,15 @@ const INTERACTIVE_SELECTOR = 'button, a[href], input, textarea, select, summary,
 const RESTING_OFFSET = { x: 0, y: 0 }
 
 function getTime(event) {
-  return typeof event.timeStamp === 'number' && event.timeStamp > 0 ? event.timeStamp : performance.now()
+  return typeof event.timeStamp === 'number' ? event.timeStamp : performance.now()
 }
 
 /**
  * Pointer-based swipe and tap detection for one element.
  * Spread `handlers` on the element. `offset` follows the pointer on the allowed axes
  * and returns to zero when the gesture ends, so callers own any exit animation.
- * Presses that start on buttons, links, or form fields are ignored.
+ * A drag may start on a button or link: the pointer is only captured once it moves past the tap
+ * tolerance, so plain taps still reach those controls and do not count as `onTap`.
  */
 export default function useSwipeGesture({
   directions,
@@ -35,10 +36,16 @@ export default function useSwipeGesture({
   const onPointerDown = useCallback((event) => {
     if (!enabled || startRef.current) return
     if (event.pointerType === 'mouse' && (ignoreMouse || event.button !== 0)) return
-    if (event.target?.closest?.(INTERACTIVE_SELECTOR)) return
 
-    startRef.current = { id: event.pointerId, x: event.clientX, y: event.clientY, time: getTime(event) }
-    event.currentTarget?.setPointerCapture?.(event.pointerId)
+    startRef.current = {
+      captured: false,
+      element: event.currentTarget,
+      id: event.pointerId,
+      onControl: Boolean(event.target?.closest?.(INTERACTIVE_SELECTOR)),
+      time: getTime(event),
+      x: event.clientX,
+      y: event.clientY,
+    }
   }, [enabled, ignoreMouse])
 
   const onPointerMove = useCallback((event) => {
@@ -46,7 +53,13 @@ export default function useSwipeGesture({
     if (!start || event.pointerId !== start.id) return
 
     const delta = { dx: event.clientX - start.x, dy: event.clientY - start.y }
-    if (Math.hypot(delta.dx, delta.dy) > TAP_TOLERANCE) setDragging(true)
+    if (Math.hypot(delta.dx, delta.dy) > TAP_TOLERANCE) {
+      if (!start.captured) {
+        start.captured = true
+        start.element?.setPointerCapture?.(event.pointerId)
+      }
+      setDragging(true)
+    }
     setOffset(clampOffset(delta, directions))
   }, [directions])
 
@@ -60,7 +73,7 @@ export default function useSwipeGesture({
     reset()
 
     if (Math.hypot(dx, dy) <= TAP_TOLERANCE) {
-      onTap?.(event)
+      if (!start.onControl) onTap?.(event)
       return
     }
 

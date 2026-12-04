@@ -1,42 +1,41 @@
-import { ArrowUpRight, Heart } from 'lucide-react'
+import { ChevronRight, Heart } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import Badge from '../../../components/ui/Badge'
+import { LEARNING_STATUS_LABELS } from '../services/statusLabels'
 
-const statusVariants = {
-  new: 'neutral',
-  learning: 'accent',
-  familiar: 'success',
-  mastered: 'success',
+const statusDotClasses = {
+  new: 'border border-ink-muted/50 bg-transparent',
+  learning: 'bg-gold',
+  familiar: 'bg-blue-muted',
+  mastered: 'bg-matcha',
 }
 
 export default function VocabularyList({ getStatus, isFavorite, items }) {
   return (
-    <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_12px_40px_rgba(64,54,41,0.05)]">
+    <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
       {items.map((item) => {
         const status = getStatus(item.id)
 
         return (
-          <li key={item.id} className="relative border-l-2 border-l-transparent transition hover:border-l-accent hover:bg-paper/70">
+          <li key={item.id}>
             <Link
               to={`/learn/vocabulary/${item.id}`}
-              aria-label={`Study ${item.word}`}
-              className="grid min-h-24 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-4 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent sm:px-5"
+              viewTransition
+              aria-label={`Pelajari ${item.word}`}
+              className="flex min-h-18 items-center gap-3 px-4 py-3 transition-colors hover:bg-paper/70 active:bg-paper-deep focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent"
             >
-              <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  <p lang="ja" className="font-japanese truncate text-2xl font-semibold text-ink">{item.word}</p>
-                  {isFavorite(item.id) && <Heart size={14} className="shrink-0 fill-accent text-accent" aria-label="Favorite" />}
-                </div>
-                <p lang="ja" className="font-japanese mt-1 break-words text-sm text-ink-muted [overflow-wrap:anywhere]">{item.reading} <span aria-hidden="true">·</span> {item.romaji}</p>
-                <p className="mt-1 truncate text-sm font-medium text-ink">{item.meaning}</p>
+              <div className="min-w-0 flex-1">
+                <p className="flex min-w-0 items-baseline gap-2">
+                  <span lang="ja" className="font-japanese truncate text-xl font-semibold text-ink">{item.word}</span>
+                  <span lang="ja" className="font-japanese truncate text-sm text-ink-muted">{item.reading}</span>
+                  {isFavorite(item.id) ? <Heart size={13} className="shrink-0 self-center fill-accent text-accent" aria-label="Favorit" /> : null}
+                </p>
+                <p className="mt-0.5 truncate text-sm text-ink">{item.meaning}</p>
               </div>
-              <div className="flex items-center gap-3">
-                <div className="hidden text-right sm:block">
-                  <Badge variant={statusVariants[status]}>{status}</Badge>
-                  <p className="mt-2 text-[0.68rem] font-bold tracking-[0.12em] text-ink-muted uppercase">{item.type}</p>
-                </div>
-                <ArrowUpRight size={18} className="text-ink-muted" aria-hidden="true" />
-              </div>
+              <span className="flex shrink-0 items-center gap-1.5 text-xs text-ink-muted">
+                <span aria-hidden="true" className={`size-2 rounded-full ${statusDotClasses[status]}`} />
+                {LEARNING_STATUS_LABELS[status]}
+              </span>
+              <ChevronRight size={18} className="shrink-0 text-ink-muted" aria-hidden="true" />
             </Link>
           </li>
         )

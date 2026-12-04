@@ -24,9 +24,9 @@ function useReadyFavorites() {
   }
 }
 
-function renderPage(useFavorites = useReadyFavorites) {
+function renderPage(useFavorites = useReadyFavorites, initialEntries = ['/library']) {
   return render(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={initialEntries}>
       <LibraryPage useFavorites={useFavorites} />
     </MemoryRouter>,
   )
@@ -43,7 +43,7 @@ describe('LibraryPage', () => {
     expect(screen.getByRole('heading', { name: '食べる' })).toBeVisible()
     expect(screen.queryByRole('heading', { name: '飲む' })).not.toBeInTheDocument()
 
-    fireEvent.click(screen.getByRole('button', { name: 'Reset pencarian' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Hapus pencarian' }))
     expect(screen.getByRole('heading', { name: '飲む' })).toBeVisible()
   })
 
@@ -58,6 +58,14 @@ describe('LibraryPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Tambahkan 食べる ke favorit' }))
     fireEvent.click(screen.getByRole('button', { name: /Favorit saja/ }))
 
+    expect(screen.getByRole('heading', { name: '食べる' })).toBeVisible()
+    expect(screen.queryByRole('heading', { name: '飲む' })).not.toBeInTheDocument()
+  })
+
+  it('starts with the query from the Belajar search', () => {
+    renderPage(useReadyFavorites, ['/library?q=taberu'])
+
+    expect(screen.getByRole('searchbox', { name: 'Cari referensi' })).toHaveValue('taberu')
     expect(screen.getByRole('heading', { name: '食べる' })).toBeVisible()
     expect(screen.queryByRole('heading', { name: '飲む' })).not.toBeInTheDocument()
   })

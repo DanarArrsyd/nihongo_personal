@@ -1,10 +1,11 @@
-import { BookOpenText, RotateCcw } from 'lucide-react'
 import { useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 
 import EmptyState from '../../components/feedback/EmptyState'
 import LoadingState from '../../components/feedback/LoadingState'
 import Button from '../../components/ui/Button'
 import Card from '../../components/ui/Card'
+import ListToolbar from '../../components/ui/ListToolbar'
 import LibraryFilters from './components/LibraryFilters'
 import LibraryResults from './components/LibraryResults'
 import {
@@ -24,7 +25,7 @@ function LoadError({ onRetry }) {
       <Card>
         <EmptyState
           title="Favorit belum bisa dimuat"
-          description="Library tetap aman, tetapi koneksi ke penyimpanan lokal sedang bermasalah. Coba muat ulang data favorit."
+          description="Pustaka tetap aman, tetapi koneksi ke penyimpanan lokal sedang bermasalah. Coba muat ulang data favorit."
           action={<Button onClick={onRetry}>Coba lagi</Button>}
         />
       </Card>
@@ -33,7 +34,8 @@ function LoadError({ onRetry }) {
 }
 
 export default function LibraryPage({ useFavorites = useLibraryFavorites }) {
-  const [filters, setFilters] = useState(initialFilters)
+  const [searchParams] = useSearchParams()
+  const [filters, setFilters] = useState(() => ({ ...initialFilters, query: searchParams.get('q') ?? '' }))
   const { favoriteKeys, retry, status, toggleFavorite } = useFavorites()
   const results = useMemo(
     () => filterLibraryCatalog(catalog, filters, favoriteKeys),
@@ -44,74 +46,46 @@ export default function LibraryPage({ useFavorites = useLibraryFavorites }) {
     setFilters((current) => ({ ...current, [name]: value }))
   }
 
-  if (status === 'loading') return <div className="page-frame"><LoadingState label="Memuat library" /></div>
+  if (status === 'loading') return <div className="page-frame"><LoadingState label="Memuat pustaka" /></div>
   if (status === 'error') return <LoadError onRetry={retry} />
 
   return (
-    <div className="page-frame">
-      <header className="border-b border-border pb-7 sm:pb-8">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div>
-            <div className="mb-4 flex flex-wrap items-center gap-3">
-              <span className="study-seal" aria-hidden="true">資料</span>
-              <span className="text-xs font-bold tracking-[0.16em] text-ink-muted uppercase">Reference catalogue</span>
-            </div>
-            <h1 className="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">Library</h1>
-            <p className="mt-3 max-w-2xl leading-7 text-ink-muted">
-              Temukan kembali kosakata, kanji, dan pola grammar dari satu indeks belajar.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-3 gap-px overflow-hidden rounded-xl border border-border bg-border lg:min-w-[22rem]">
-            {[
-              ['言葉', 'Vocabulary', categoryCounts.vocabulary],
-              ['漢字', 'Kanji', categoryCounts.kanji],
-              ['文法', 'Grammar', categoryCounts.grammar],
-            ].map(([japanese, label, count]) => (
-              <div key={label} className="bg-surface px-3 py-3 text-center sm:px-4">
-                <p className="font-japanese text-base font-semibold text-ink">{japanese}</p>
-                <p className="mt-1 text-[0.65rem] font-bold tracking-[0.08em] text-ink-muted uppercase">{count} {label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+    <div className="page-frame pt-4 sm:pt-8">
+      <header className="pb-1">
+        <p lang="ja" className="font-japanese text-sm font-medium text-accent">資料</p>
+        <h1 className="mt-0.5 text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">Pustaka</h1>
+        <p className="mt-1.5 max-w-xl text-sm leading-6 text-ink-muted sm:text-base">
+          Satu indeks untuk {categoryCounts.vocabulary} kosakata, {categoryCounts.kanji} kanji, dan {categoryCounts.grammar} pola tata bahasa.
+        </p>
       </header>
 
-      <div className="mt-6 grid min-w-0 gap-6 xl:grid-cols-[20rem_minmax(0,1fr)]">
-        <aside>
-          <Card quiet className="xl:sticky xl:top-6">
-            <LibraryFilters filters={filters} onChange={changeFilter} />
-            <Button variant="ghost" className="mt-4 w-full" onClick={() => setFilters(initialFilters)}>
-              <RotateCcw size={16} aria-hidden="true" /> Reset pencarian
-            </Button>
-          </Card>
-        </aside>
+      <ListToolbar
+        onQueryChange={(value) => changeFilter('query', value)}
+        placeholder="食べる, たべる, taberu, makan"
+        query={filters.query}
+        resultLabel={`${results.length} dari ${catalog.length} referensi`}
+        searchLabel="Cari referensi"
+      >
+        <LibraryFilters filters={filters} onChange={changeFilter} />
+      </ListToolbar>
 
-        <section aria-label="Hasil library" className="min-w-0">
-          <div className="mb-4 flex items-center justify-between gap-3">
-            <p aria-live="polite" className="text-sm font-semibold text-ink-muted">
-              {results.length} dari {catalog.length} referensi
-            </p>
-            <BookOpenText size={19} className="text-accent" aria-hidden="true" />
-          </div>
-
-          {results.length > 0 ? (
-            <LibraryResults
-              favoriteKeys={favoriteKeys}
-              items={results}
-              onToggleFavorite={toggleFavorite}
+      <section aria-label="Hasil pustaka" className="mt-3 min-w-0">
+        {results.length > 0 ? (
+          <LibraryResults
+            favoriteKeys={favoriteKeys}
+            items={results}
+            onToggleFavorite={toggleFavorite}
+          />
+        ) : (
+          <Card>
+            <EmptyState
+              title={filters.favoritesOnly ? 'Belum ada favorit yang cocok' : 'Referensi tidak ditemukan'}
+              description="Coba kata Jepang, kana, romaji, arti lain, atau bersihkan filter yang aktif."
+              action={<Button onClick={() => setFilters(initialFilters)}>Reset pencarian</Button>}
             />
-          ) : (
-            <Card>
-              <EmptyState
-                title={filters.favoritesOnly ? 'Belum ada favorit yang cocok' : 'Referensi tidak ditemukan'}
-                description="Coba kata Jepang, kana, romaji, arti lain, atau bersihkan filter yang aktif."
-                action={<Button onClick={() => setFilters(initialFilters)}>Reset pencarian</Button>}
-              />
-            </Card>
-          )}
-        </section>
-      </div>
+          </Card>
+        )}
+      </section>
     </div>
   )
 }
