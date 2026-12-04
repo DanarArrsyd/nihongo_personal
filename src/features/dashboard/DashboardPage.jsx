@@ -11,6 +11,7 @@ import TodayGoal from './components/TodayGoal'
 import WeeklyActivity from './components/WeeklyActivity'
 import { formatTodayLabel, getGreeting } from './services/greeting'
 import { getNextAction } from './services/nextAction'
+import useOnboarding from '../onboarding/useOnboarding'
 
 const activityTimeFormatter = new Intl.DateTimeFormat('id-ID', {
   day: 'numeric',
@@ -63,7 +64,9 @@ function createDashboardAnalytics(analytics) {
 
 export default function DashboardPage() {
   const navigate = useNavigate()
-  const { dailyGoal, profile } = dashboardData
+  const { profile } = dashboardData
+  const { dailyGoalMinutes } = useOnboarding()
+  const dailyGoal = { ...dashboardData.dailyGoal, target: dailyGoalMinutes }
   const dailyMission = useDailyMission()
   const progressAnalytics = useProgressAnalytics()
   const dashboardAnalytics = createDashboardAnalytics(progressAnalytics.analytics)

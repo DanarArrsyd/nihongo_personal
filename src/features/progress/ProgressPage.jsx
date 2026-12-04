@@ -1,4 +1,4 @@
-import { BookOpenCheck, ChevronRight, Flame, RotateCcw, ShieldCheck, TimerReset } from 'lucide-react'
+import { BookOpenCheck, ChevronRight, Compass, Flame, RotateCcw, ShieldCheck, TimerReset } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 import LoadingState from '../../components/feedback/LoadingState.jsx'
@@ -9,6 +9,7 @@ import AccuracyPanel from './components/AccuracyPanel.jsx'
 import MasteryLedger from './components/MasteryLedger.jsx'
 import StudyHistory from './components/StudyHistory.jsx'
 import WeeklyStudyChart from './components/WeeklyStudyChart.jsx'
+import useOnboarding from '../onboarding/useOnboarding.js'
 import useProgressAnalytics from './useProgressAnalytics.js'
 
 function formatAccuracy(accuracy) {
@@ -32,6 +33,7 @@ function ErrorState({ onRetry }) {
 
 export default function ProgressPage({ useAnalytics = useProgressAnalytics }) {
   const { analytics, retry, status } = useAnalytics()
+  const { startTour } = useOnboarding()
 
   if (status === 'loading') {
     return <div className="page-frame"><LoadingState label="Memuat progress belajar" /></div>
@@ -139,6 +141,23 @@ export default function ProgressPage({ useAnalytics = useProgressAnalytics }) {
         >
           Kelola cadangan <ChevronRight aria-hidden="true" size={17} />
         </Link>
+      </section>
+
+      <section aria-labelledby="guide-heading" className="mt-3 flex flex-col gap-4 rounded-3xl border border-border bg-surface p-5 sm:flex-row sm:items-center sm:p-6">
+        <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-paper-deep text-blue-muted">
+          <Compass aria-hidden="true" size={22} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <h2 id="guide-heading" className="text-lg font-semibold tracking-[-0.02em] text-ink">Panduan aplikasi</h2>
+          <p className="mt-0.5 text-sm leading-6 text-ink-muted">Lihat lagi letak menu utama dan fungsinya.</p>
+        </div>
+        <button
+          type="button"
+          onClick={startTour}
+          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-border bg-surface px-4 text-sm font-semibold text-ink transition-colors hover:bg-paper-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          Ulangi panduan
+        </button>
       </section>
     </div>
   )
