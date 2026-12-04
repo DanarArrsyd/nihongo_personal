@@ -5,6 +5,7 @@ import Badge from '../../components/ui/Badge'
 import TopBar from '../../components/ui/TopBar'
 import { getAdjacentItems } from '../../utils/listNavigation'
 import DetailNotFound from '../learn/components/DetailNotFound'
+import ItemStatusCard from '../learn/components/ItemStatusCard'
 import KanjiDataNotice from './components/KanjiDataNotice'
 import KanjiExamples from './components/KanjiExamples'
 import RelatedVocabulary from './components/RelatedVocabulary'
@@ -84,6 +85,8 @@ export default function KanjiDetailPage() {
                 </div>
               </div>
             </dl>
+
+            <ItemStatusCard key={item.id} itemId={item.id} itemType="kanji" />
 
             <section aria-labelledby="related-vocabulary-title">
               <h2 id="related-vocabulary-title" className="text-xs font-bold tracking-[0.14em] text-ink-muted uppercase">Kosakata terkait</h2>

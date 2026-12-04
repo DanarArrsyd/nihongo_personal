@@ -52,7 +52,7 @@ describe('Kana learning', () => {
       .toHaveAttribute('href', '/practice/writing/kana/hiragana/ki')
   })
 
-  it('tracks learned characters only in current session', () => {
+  it('tracks learned characters', () => {
     renderRoute('/learn/kana/hiragana/vowels')
 
     expect(screen.getByText('0 dari 104 dipelajari')).toBeVisible()

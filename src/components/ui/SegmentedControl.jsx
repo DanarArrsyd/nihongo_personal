@@ -3,8 +3,9 @@ import { useId, useRef } from 'react'
 /**
  * Single-choice control rendered as a radio group.
  * Arrow keys move and select, matching the native radio pattern.
+ * `hideLabel` keeps the label for screen readers only, for compact toolbars.
  */
-export default function SegmentedControl({ description, label, onChange, options, value }) {
+export default function SegmentedControl({ description, hideLabel = false, label, onChange, options, value }) {
   const labelId = useId()
   const descriptionId = useId()
   const buttonRefs = useRef([])
@@ -36,8 +37,8 @@ export default function SegmentedControl({ description, label, onChange, options
   }
 
   return (
-    <div className="space-y-2">
-      <div>
+    <div className={hideLabel ? '' : 'space-y-2'}>
+      <div className={hideLabel ? 'sr-only' : undefined}>
         <p id={labelId} className="text-sm font-semibold text-ink">
           {label}
         </p>

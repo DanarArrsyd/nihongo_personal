@@ -8,7 +8,7 @@ import TopBar from '../../components/ui/TopBar'
 import { getAdjacentItems } from '../../utils/listNavigation'
 import DetailNotFound from '../learn/components/DetailNotFound'
 import { speakJapanese } from '../kana/services/speech'
-import VocabularyStatusControl from './components/VocabularyStatusControl'
+import LearningStatusControl from '../learn/components/LearningStatusControl'
 import { useVocabularySession } from './VocabularySessionContext'
 import { getVocabulary } from './services/vocabularyData'
 
@@ -95,7 +95,7 @@ export default function VocabularyDetailPage() {
           {speechMessage ? <p role="status" className="mt-3 text-sm leading-6 text-ink-muted">{speechMessage}</p> : null}
 
           <div className="mt-5 rounded-2xl border border-border bg-surface p-4">
-            <VocabularyStatusControl value={getStatus(item.id)} onChange={(status) => setStatus(item.id, status)} />
+            <LearningStatusControl value={getStatus(item.id)} onChange={(status) => setStatus(item.id, status)} />
             <p className="mt-2 text-xs leading-5 text-ink-muted">Status dan favorit tersimpan otomatis di perangkat ini.</p>
           </div>
 

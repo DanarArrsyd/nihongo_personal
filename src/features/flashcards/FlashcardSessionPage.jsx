@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
 import { MODULE_LABELS } from '../../config/moduleLabels.js'
+import { getRecentItems, rememberItems, toItemKey } from '../../services/recentItems.js'
 import { createStudySession } from '../../services/studySession.js'
 import useFlashcardPersistence from '../persistence/useFlashcardPersistence.js'
 import FlashcardSession from './FlashcardSession.jsx'
@@ -11,7 +12,8 @@ import FlashcardUnavailable from './components/FlashcardUnavailable.jsx'
 const moduleNames = MODULE_LABELS
 
 function createSession(module, sessionVersion = 0) {
-  const result = createFlashcardDeck({ module })
+  const result = createFlashcardDeck({ module, recent: getRecentItems() })
+  rememberItems((result.cards ?? []).map((card) => toItemKey(card.source.module, card.source.itemId)))
 
   return {
     cards: result.cards,

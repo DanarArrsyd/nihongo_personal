@@ -5,6 +5,9 @@ import Button from '../../components/ui/Button'
 import Card from '../../components/ui/Card'
 import ListToolbar from '../../components/ui/ListToolbar'
 import Sheet from '../../components/ui/Sheet'
+import useListOrder from '../../hooks/useListOrder'
+import { applyListOrder, LIST_ORDERS } from '../../utils/listOrder'
+import ListOrderControl from '../learn/components/ListOrderControl'
 import ModulePageHeader from '../learn/components/ModulePageHeader'
 import VocabularyFilters from './components/VocabularyFilters'
 import VocabularyList from './components/VocabularyList'
@@ -12,6 +15,7 @@ import { useVocabularySession } from './VocabularySessionContext'
 import { filterVocabulary, getVocabulary, getVocabularyTypes } from './services/vocabularyData'
 
 const initialFilters = { query: '', type: 'all', status: 'all' }
+const ORDERS = [LIST_ORDERS.curriculum, LIST_ORDERS.random, LIST_ORDERS.unstudied]
 
 export default function VocabularyPage() {
   const [filters, setFilters] = useState(initialFilters)
@@ -19,7 +23,8 @@ export default function VocabularyPage() {
   const { getStatus, isFavorite } = useVocabularySession()
   const vocabulary = getVocabulary()
   const types = getVocabularyTypes(vocabulary)
-  const results = filterVocabulary(vocabulary, filters, getStatus)
+  const { order, seed, setOrder } = useListOrder('vocabulary', ORDERS)
+  const results = applyListOrder(filterVocabulary(vocabulary, filters, getStatus), order, { getStatus, seed })
   const activeFilterCount = Number(filters.type !== 'all') + Number(filters.status !== 'all')
 
   function changeFilter(name, value) {
@@ -46,7 +51,9 @@ export default function VocabularyPage() {
         query={filters.query}
         resultLabel={`${results.length} kata`}
         searchLabel="Cari kosakata"
-      />
+      >
+        <ListOrderControl onChange={setOrder} orders={ORDERS} value={order} />
+      </ListToolbar>
 
       <section aria-label="Daftar kosakata" className="mt-3">
         {results.length > 0 ? (

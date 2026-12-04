@@ -1,6 +1,6 @@
-import { LEARNING_STATUS_OPTIONS } from '../services/statusLabels'
+import { LEARNING_STATUS_OPTIONS } from '../../../config/learningStatus'
 
-export default function VocabularyStatusControl({ onChange, value }) {
+export default function LearningStatusControl({ onChange, value }) {
   return (
     <label className="block">
       <span className="text-xs font-bold tracking-[0.14em] text-ink-muted uppercase">Status belajar</span>

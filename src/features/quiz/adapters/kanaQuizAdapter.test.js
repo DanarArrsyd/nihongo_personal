@@ -103,3 +103,14 @@ describe('Kana quiz adapter', () => {
     ))).toBe(true)
   })
 })
+
+describe('createKanaQuiz recent items', () => {
+  it('avoids recently practised kana when enough others exist', () => {
+    const first = createKanaQuiz({ script: 'hiragana', mode: 'recognition' })
+    const recent = first.map((question) => `kana:${question.source.itemId}`)
+    const second = createKanaQuiz({ script: 'hiragana', mode: 'recognition', recent })
+
+    expect(second).toHaveLength(10)
+    expect(second.some((question) => recent.includes(`kana:${question.source.itemId}`))).toBe(false)
+  })
+})

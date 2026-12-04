@@ -1,7 +1,7 @@
 import { getGrammar } from '../../grammar/services/grammarData.js'
 import { getKanji } from '../../kanji/services/kanjiData.js'
 import { getVocabulary } from '../../vocabulary/services/vocabularyData.js'
-import { sampleFlashcards } from '../services/flashcardGeneration.js'
+import { selectFreshItems, toItemKey } from '../../../services/recentItems.js'
 import { createGrammarFlashcard } from './grammarFlashcardAdapter.js'
 import { createKanjiFlashcard } from './kanjiFlashcardAdapter.js'
 import { createVocabularyFlashcard } from './vocabularyFlashcardAdapter.js'
@@ -56,7 +56,7 @@ export function createFlashcardForItem({ module, itemId } = {}) {
   return isValidFlashcard(card, module) ? card : null
 }
 
-export function createFlashcardDeck({ module, count = 10, rng = Math.random, sources } = {}) {
+export function createFlashcardDeck({ module, count = 10, recent = [], rng = Math.random, sources } = {}) {
   if (!FLASHCARD_MODULES.includes(module)) {
     return { cards: [], error: 'unknown-module' }
   }
@@ -65,7 +65,13 @@ export function createFlashcardDeck({ module, count = 10, rng = Math.random, sou
   if (!Array.isArray(items)) return { cards: [], error: 'unavailable' }
 
   const cards = items.map(moduleAdapters[module]).filter(Boolean)
-  const selectedCards = sampleFlashcards(cards, { count, rng })
+  const selectedCards = selectFreshItems({
+    count,
+    getKey: (card) => toItemKey(card.source.module, card.source.itemId),
+    items: cards,
+    recent,
+    rng,
+  })
   const uniqueIds = new Set(selectedCards.map(({ id }) => id))
 
   if (selectedCards.length === 0

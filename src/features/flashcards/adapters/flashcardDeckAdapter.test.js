@@ -96,3 +96,15 @@ describe('flashcard deck adapter', () => {
     })).toEqual({ cards: [], error: 'unavailable' })
   })
 })
+
+describe('createFlashcardDeck recent items', () => {
+  it('keeps recently shown cards out of the next deck when the pool allows it', async () => {
+    const { createFlashcardDeck: createDeck } = await import('./flashcardDeckAdapter.js')
+    const first = createDeck({ module: 'vocabulary' })
+    const recent = first.cards.map((card) => `${card.source.module}:${card.source.itemId}`)
+    const second = createDeck({ module: 'vocabulary', recent })
+
+    expect(second.cards).toHaveLength(10)
+    expect(second.cards.some((card) => recent.includes(`vocabulary:${card.source.itemId}`))).toBe(false)
+  })
+})
