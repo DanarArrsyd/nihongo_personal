@@ -9,6 +9,12 @@ vi.mock('../../db/progressRepository', () => ({
   setProgressStatus: () => Promise.resolve(),
 }))
 
+// The shell's review badge reads IndexedDB, which this page test does not provide.
+vi.mock('../../db/reviewRepository', async (importOriginal) => ({
+  ...(await importOriginal()),
+  listDueReviews: () => Promise.resolve([]),
+}))
+
 vi.mock('../../db/favoritesRepository', () => ({
   listFavorites: () => Promise.resolve([]),
   setFavorite: () => Promise.resolve(),

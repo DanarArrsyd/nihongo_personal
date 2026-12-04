@@ -1,15 +1,23 @@
-export default function Brand({ compact = false }) {
+export default function Brand({ size = 'md' }) {
+  const isSmall = size === 'sm'
+
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-2.5">
       <span
         aria-hidden="true"
-        className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent font-japanese text-lg font-bold text-white shadow-[0_8px_20px_rgba(201,74,69,0.18)]"
+        className={`grid shrink-0 place-items-center bg-accent font-japanese font-bold text-white shadow-[0_6px_16px_rgba(201,74,69,0.2)] ${
+          isSmall ? 'size-8 rounded-lg text-base' : 'size-10 rounded-xl text-lg'
+        }`}
       >
         日
       </span>
-      <div className={compact ? 'sr-only' : ''}>
-        <p className="text-[0.68rem] font-bold tracking-[0.16em] text-ink-muted uppercase">Personal workspace</p>
-        <p className="mt-0.5 text-[0.98rem] font-bold tracking-[-0.02em] text-ink">Nihongo Personal</p>
+      <div>
+        {isSmall ? null : (
+          <p className="text-[0.68rem] font-bold tracking-[0.16em] text-ink-muted uppercase">Ruang belajar</p>
+        )}
+        <p className={`font-bold tracking-[-0.02em] text-ink ${isSmall ? 'text-[0.95rem]' : 'mt-0.5 text-[0.98rem]'}`}>
+          Nihongo Personal
+        </p>
       </div>
     </div>
   )

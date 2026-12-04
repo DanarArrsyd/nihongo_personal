@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import App from '../../App'
 
@@ -170,7 +170,7 @@ describe('Mixed quiz route', () => {
 
     expect(screen.getByRole('heading', { name: 'Hasil quiz' })).toBeVisible()
     expect(screen.getByText('10 dari 10')).toBeVisible()
-    expect(screen.getAllByRole('listitem')).toHaveLength(10)
+    expect(within(screen.getByRole('main')).getAllByRole('listitem')).toHaveLength(10)
     expect(onResponseMock).toHaveBeenCalledTimes(10)
     expect(onCompleteMock).toHaveBeenCalledOnce()
     expect(onCompleteMock).toHaveBeenCalledWith({

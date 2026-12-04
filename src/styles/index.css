@@ -384,7 +384,42 @@
   }
 }
 
+/* V1.5 shell: room for the mobile tab bar, toasts above it, and calm page transitions. */
+:root {
+  --tab-bar-height: 4rem;
+  --toast-offset: calc(var(--tab-bar-height) + 0.75rem);
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --toast-offset: 1.5rem;
+  }
+}
+
+@media (max-width: 63.999rem) {
+  .app-main {
+    padding-bottom: calc(var(--tab-bar-height) + env(safe-area-inset-bottom));
+  }
+
+  /* Keep the tab bar out of the way while the on-screen keyboard is open. */
+  .app-shell:has(input:is([type="text"], [type="search"], [type="email"], [type="number"], :not([type])):focus, textarea:focus)
+    .bottom-tab-bar {
+    display: none;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: var(--ease-out-soft);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+
   .flashcard-progress-rail > span,
   .flashcard-progress-rail > div {
     transition: none;

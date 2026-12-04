@@ -3,15 +3,26 @@ import {
   BookOpen,
   Dumbbell,
   GraduationCap,
-  LayoutDashboard,
+  House,
   RotateCcw,
+  ShieldCheck,
 } from 'lucide-react'
 
-export const navigationItems = [
-  { label: 'Dashboard', path: '/', icon: LayoutDashboard },
-  { label: 'Learn', path: '/learn', icon: GraduationCap },
-  { label: 'Practice', path: '/practice', icon: Dumbbell },
-  { label: 'Review', path: '/review', icon: RotateCcw },
-  { label: 'Progress', path: '/progress', icon: BarChart3 },
-  { label: 'Library', path: '/library', icon: BookOpen },
+/** The five main destinations: bottom tabs on mobile, first group in the desktop sidebar. */
+export const primaryNavigation = [
+  { label: 'Beranda', path: '/', icon: House },
+  { label: 'Belajar', path: '/learn', icon: GraduationCap },
+  { label: 'Latihan', path: '/practice', icon: Dumbbell },
+  { label: 'Review', path: '/review', icon: RotateCcw, badge: 'dueReviews' },
+  { label: 'Progres', path: '/progress', icon: BarChart3 },
 ]
+
+/** Desktop sidebar only. On mobile, Pustaka sits in the header and backup lives inside Progres. */
+export const secondaryNavigation = [
+  { label: 'Pustaka', path: '/library', icon: BookOpen },
+  { label: 'Data & cadangan', path: '/data-safety', icon: ShieldCheck },
+]
+
+export function formatBadgeCount(count) {
+  return count > 99 ? '99+' : String(count)
+}

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import App from './App'
 import PersistenceProvider from './features/persistence/PersistenceProvider'
@@ -72,22 +72,33 @@ describe('application routes', () => {
     expect(await screen.findByRole('heading', { name: heading, level: 1 })).toBeInTheDocument()
   })
 
-  it('marks the current destination in primary navigation', () => {
+  it('marks the current destination in the tab bar and the sidebar', () => {
     renderRoute('/review')
 
-    expect(screen.getByRole('link', { name: 'Review' })).toHaveAttribute('aria-current', 'page')
+    const tabBar = screen.getByRole('navigation', { name: 'Navigasi tab' })
+    const sidebar = screen.getByRole('navigation', { name: 'Navigasi utama' })
+    expect(within(tabBar).getByRole('link', { name: 'Review' })).toHaveAttribute('aria-current', 'page')
+    expect(within(sidebar).getByRole('link', { name: 'Review' })).toHaveAttribute('aria-current', 'page')
+    expect(within(tabBar).getByRole('link', { name: 'Beranda' })).not.toHaveAttribute('aria-current')
   })
 
-  it('opens and dismisses mobile navigation with the keyboard', () => {
+  it('reaches every primary destination from the mobile tab bar in one tap', () => {
     renderRoute('/')
 
-    expect(screen.queryByRole('dialog', { name: 'Mobile navigation' })).not.toBeInTheDocument()
+    const tabBar = screen.getByRole('navigation', { name: 'Navigasi tab' })
+    const links = within(tabBar).getAllByRole('link')
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(['/', '/learn', '/practice', '/review', '/progress'])
 
-    fireEvent.click(screen.getByRole('button', { name: 'Open navigation' }))
-    expect(screen.getByRole('dialog', { name: 'Mobile navigation' })).toBeInTheDocument()
+    fireEvent.click(within(tabBar).getByRole('link', { name: 'Progres' }))
+    expect(within(tabBar).getByRole('link', { name: 'Progres' })).toHaveAttribute('aria-current', 'page')
+  })
 
-    fireEvent.keyDown(document, { key: 'Escape' })
-    expect(screen.queryByRole('dialog', { name: 'Mobile navigation' })).not.toBeInTheDocument()
+  it('links the mobile header to the library and the sidebar to backups', () => {
+    renderRoute('/')
+
+    expect(screen.getByRole('link', { name: 'Cari di Pustaka' })).toHaveAttribute('href', '/library')
+    const secondary = screen.getByRole('navigation', { name: 'Navigasi lainnya' })
+    expect(within(secondary).getByRole('link', { name: 'Data & cadangan' })).toHaveAttribute('href', '/data-safety')
   })
 
   it('adds Flashcards to Practice while preserving Mixed Quiz and Kana', () => {
