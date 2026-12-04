@@ -73,9 +73,7 @@ describe('Vocabulary learning', () => {
     await renderRoute('/learn/vocabulary')
 
     fireEvent.click(screen.getByRole('button', { name: 'Filter' }))
-    fireEvent.change(screen.getByRole('combobox', { name: 'Jenis kata' }), {
-      target: { value: 'adjective' },
-    })
+    fireEvent.click(screen.getByRole('radio', { name: 'adjective' }))
 
     expect(screen.getByText('16 kata')).toBeVisible()
     expect(screen.getByRole('link', { name: 'Pelajari 大きい' })).toBeVisible()
@@ -112,16 +110,14 @@ describe('Vocabulary learning', () => {
     expect(screen.getByText('benri')).toBeVisible()
     expect(screen.getByText('praktis; mudah digunakan')).toBeVisible()
     expect(screen.getByText('このかばんは便利です。')).toBeVisible()
-    expect(screen.getByRole('combobox', { name: 'Status belajar' })).toHaveValue('new')
+    expect(screen.getByRole('radio', { name: 'Baru' })).toBeChecked()
   })
 
   it('keeps favorite and learning status during route navigation', async () => {
     await renderRoute('/learn/vocabulary/n5-vocab-001')
 
     fireEvent.click(screen.getByRole('button', { name: 'Tambah 食べる ke favorit' }))
-    fireEvent.change(screen.getByRole('combobox', { name: 'Status belajar' }), {
-      target: { value: 'learning' },
-    })
+    fireEvent.click(screen.getByRole('radio', { name: 'Sedang dipelajari' }))
     fireEvent.click(screen.getByRole('link', { name: 'Kembali ke Kosakata' }))
     fireEvent.click(screen.getByRole('link', { name: 'Pelajari 食べる' }))
 
@@ -129,7 +125,7 @@ describe('Vocabulary learning', () => {
       'aria-pressed',
       'true',
     )
-    expect(screen.getByRole('combobox', { name: 'Status belajar' })).toHaveValue('learning')
+    expect(screen.getByRole('radio', { name: 'Sedang dipelajari' })).toBeChecked()
   })
 
   it('shows pronunciation fallback without browser speech support', async () => {
@@ -156,7 +152,7 @@ describe('Vocabulary learning', () => {
     await renderRoute('/learn/vocabulary')
 
     fireEvent.click(screen.getByRole('button', { name: 'Filter' }))
-    fireEvent.change(screen.getByRole('combobox', { name: 'Status belajar' }), { target: { value: 'new' } })
+    fireEvent.click(screen.getByRole('radio', { name: 'Baru' }))
     fireEvent.click(screen.getByRole('button', { name: /^Tampilkan \d+ kata$/ }))
     expect(screen.getByRole('button', { name: 'Filter, 1 aktif' })).toBeVisible()
 

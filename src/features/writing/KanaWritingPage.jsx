@@ -7,6 +7,7 @@ import Button from '../../components/ui/Button.jsx'
 import DetailNotFound from '../learn/components/DetailNotFound.jsx'
 import { createStudySession } from '../../services/studySession.js'
 import ModeSwitcher from '../kana/components/ModeSwitcher.jsx'
+import CharacterPicker from './components/CharacterPicker.jsx'
 import WritingCanvas from './components/WritingCanvas.jsx'
 import { recordWritingCompletion } from './services/writingPersistence.js'
 import {
@@ -83,20 +84,7 @@ export default function KanaWritingPage({ persistCompletion = recordWritingCompl
             <span lang="ja" className="font-japanese text-4xl text-accent">{item.character}</span>
             <span>{item.romaji}</span>
           </h2>
-          <label className="min-w-0">
-            <span className="sr-only">Pilih karakter untuk ditulis</span>
-            <select
-              className="min-h-11 max-w-40 rounded-xl border border-border bg-surface px-3 text-base font-semibold text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              value={item.id}
-              onChange={(event) => openItem(event.target.value)}
-            >
-              {items.map((candidate) => (
-                <option key={candidate.id} value={candidate.id}>
-                  {candidate.character} · {candidate.romaji}
-                </option>
-              ))}
-            </select>
-          </label>
+          <CharacterPicker items={items} selectedId={item.id} onSelect={openItem} />
         </div>
         <p className="mb-3 text-xs text-ink-muted">{item.strokes.length} goresan · mulai dari angka yang aktif, tarik tanpa mengangkat jari.</p>
 

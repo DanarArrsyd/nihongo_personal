@@ -37,9 +37,8 @@ describe('Grammar learning', () => {
     renderRoute('/learn/grammar')
 
     fireEvent.click(screen.getByRole('button', { name: 'Filter' }))
-    fireEvent.change(screen.getByRole('combobox', { name: 'Level JLPT' }), {
-      target: { value: 'N5' },
-    })
+    fireEvent.click(screen.getByRole('radio', { name: 'N5' }))
+    expect(screen.getByRole('button', { name: 'Filter, 1 aktif' })).toBeInTheDocument()
 
     expect(screen.getAllByRole('link', { name: /^Pelajari / })).toHaveLength(30)
   })
