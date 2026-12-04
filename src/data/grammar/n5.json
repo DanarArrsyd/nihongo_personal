@@ -165,7 +165,7 @@
     "examples": [
       {
         "japanese": "毎朝パンを食べます。",
-        "reading": "まいあさぱんをたべます。",
+        "reading": "まいあさパンをたべます。",
         "meaning": "Saya makan roti setiap pagi."
       },
       {
@@ -216,7 +216,7 @@
     "examples": [
       {
         "japanese": "私はコーヒーを飲みません。",
-        "reading": "わたしはこーひーをのみません。",
+        "reading": "わたしはコーヒーをのみません。",
         "meaning": "Saya tidak minum kopi."
       },
       {
@@ -317,12 +317,12 @@
     "examples": [
       {
         "japanese": "昨日はテレビを見ませんでした。",
-        "reading": "きのうはてれびをみませんでした。",
+        "reading": "きのうはテレビをみませんでした。",
         "meaning": "Kemarin saya tidak menonton televisi."
       },
       {
         "japanese": "今朝はパンを食べませんでした。",
-        "reading": "けさはぱんをたべませんでした。",
+        "reading": "けさはパンをたべませんでした。",
         "meaning": "Tadi pagi saya tidak makan roti."
       }
     ],
@@ -955,7 +955,7 @@
         "distractors": [
           "まで",
           "を",
-          "の"
+          "に"
         ]
       }
     ]
@@ -970,7 +970,7 @@
     "examples": [
       {
         "japanese": "電車はバスより速いです。",
-        "reading": "でんしゃはばすよりはやいです。",
+        "reading": "でんしゃはバスよりはやいです。",
         "meaning": "Kereta lebih cepat daripada bus."
       },
       {
@@ -1019,7 +1019,7 @@
     "examples": [
       {
         "japanese": "バスより電車のほうが速いです。",
-        "reading": "ばすよりでんしゃのほうがはやいです。",
+        "reading": "バスよりでんしゃのほうがはやいです。",
         "meaning": "Kereta lebih cepat daripada bus."
       },
       {

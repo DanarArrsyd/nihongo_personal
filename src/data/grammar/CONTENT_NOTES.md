@@ -29,6 +29,7 @@ These are usage references, not copied curriculum. Explanations, Indonesian tran
 - `て`-form suffixes can use `で`, as in `読んでください`.
 - Comparison `ほうが` here is noun comparison, not the separate advice construction `たほうがいい`.
 - Japanese readings preserve standard written particle spellings は, へ, and を.
+- Japanese readings keep katakana loanwords in katakana (パン, コーヒー, テレビ, バス), matching the vocabulary convention. Legacy record `n5-grammar-006` still writes ぱん in hiragana because the original 12 records stay unchanged.
 
 ## Curated completion exercises
 
