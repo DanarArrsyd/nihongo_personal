@@ -12,6 +12,7 @@ import WeeklyActivity from './components/WeeklyActivity'
 import { formatTodayLabel, getGreeting } from './services/greeting'
 import { getNextAction } from './services/nextAction'
 import useOnboarding from '../onboarding/useOnboarding'
+import useCourse from '../course/useCourse'
 
 const activityTimeFormatter = new Intl.DateTimeFormat('id-ID', {
   day: 'numeric',
@@ -66,6 +67,7 @@ export default function DashboardPage() {
   const navigate = useNavigate()
   const { profile } = dashboardData
   const { dailyGoalMinutes } = useOnboarding()
+  const { nextLesson } = useCourse()
   const dailyGoal = { ...dashboardData.dailyGoal, target: dailyGoalMinutes }
   const dailyMission = useDailyMission()
   const progressAnalytics = useProgressAnalytics()
@@ -79,6 +81,7 @@ export default function DashboardPage() {
     dueReviewCount: dashboardAnalytics.dueReviewCount,
     mission,
     missionProgress,
+    nextLesson,
   })
 
   async function handleAction() {

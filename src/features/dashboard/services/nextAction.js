@@ -1,8 +1,8 @@
 /**
  * Chooses the single hero action on Beranda.
- * Priority: unfinished daily mission, then due reviews, then new material.
+ * Priority: unfinished daily mission, then due reviews, then the next Jalur Belajar lesson, then new material.
  */
-export function getNextAction({ dueReviewCount = 0, mission = null, missionProgress = null }) {
+export function getNextAction({ dueReviewCount = 0, mission = null, missionProgress = null, nextLesson = null }) {
   if (mission && mission.status !== 'completed') {
     const isStarted = mission.status === 'in_progress'
     const remaining = missionProgress ? missionProgress.total - missionProgress.completed : null
@@ -26,6 +26,17 @@ export function getNextAction({ dueReviewCount = 0, mission = null, missionProgr
       description: 'Ulangi sekarang selagi ingatanmu masih hangat.',
       actionLabel: 'Mulai review',
       to: '/review',
+    }
+  }
+
+  if (nextLesson) {
+    return {
+      kind: 'lesson',
+      eyebrow: mission ? 'Misi selesai · Jalur Belajar' : 'Jalur Belajar',
+      title: `Lanjutkan Pelajaran ${nextLesson.number}`,
+      description: nextLesson.title,
+      actionLabel: 'Lanjutkan',
+      to: `/learn/path/${nextLesson.id}`,
     }
   }
 

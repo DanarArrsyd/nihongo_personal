@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Outlet } from 'react-router-dom'
 import PersistenceNotice from '../../features/persistence/PersistenceNotice'
+import CourseProvider from '../../features/course/CourseProvider'
 import OnboardingProvider from '../../features/onboarding/OnboardingProvider'
 import PwaStatus from '../../features/pwa/PwaStatus'
 import useDueReviewCount from '../../features/review/useDueReviewCount'
@@ -16,6 +17,7 @@ export default function AppShell() {
   return (
     <FocusModeContext.Provider value={setFocusMode}>
       <OnboardingProvider suppressed={isFocusMode}>
+      <CourseProvider>
       <div className="app-shell min-h-screen bg-paper text-ink" data-focus={isFocusMode ? 'true' : undefined}>
         <a href="#main-content" className="skip-link">Lewati ke konten</a>
         <Sidebar dueReviewCount={dueReviewCount} />
@@ -27,6 +29,7 @@ export default function AppShell() {
         </main>
         <BottomTabBar dueReviewCount={dueReviewCount} />
       </div>
+      </CourseProvider>
       </OnboardingProvider>
     </FocusModeContext.Provider>
   )

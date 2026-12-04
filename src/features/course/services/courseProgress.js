@@ -1,0 +1,64 @@
+export const COURSE_SETTING_KEY = 'course'
+export const PASS_SCORE = 80
+
+const START_CHAPTER = { beginner: 'hiragana', hiragana: 'katakana', kana: 'n5-01' }
+
+export function isPassingScore(score) {
+  return Number.isFinite(score) && score >= PASS_SCORE
+}
+
+/** Normalises the stored `course` record. */
+export function readCourseProgress(value) {
+  const lessons = value && typeof value === 'object' && value.lessons && typeof value.lessons === 'object' ? value.lessons : {}
+  return {
+    lessons: Object.fromEntries(Object.entries(lessons).filter(([, entry]) => entry && typeof entry === 'object').map(([id, entry]) => [id, {
+      bestScore: Number.isFinite(entry.bestScore) ? entry.bestScore : null,
+      completedAt: typeof entry.completedAt === 'string' ? entry.completedAt : null,
+    }])),
+  }
+}
+
+/** Records an attempt: keeps the best score and the first time the lesson passed. */
+export function recordLessonResult(progress, lessonId, score, now = new Date()) {
+  const current = progress.lessons[lessonId] ?? { bestScore: null, completedAt: null }
+  return {
+    ...progress,
+    lessons: {
+      ...progress.lessons,
+      [lessonId]: {
+        bestScore: Math.max(current.bestScore ?? 0, Number.isFinite(score) ? score : 0),
+        completedAt: current.completedAt ?? (isPassingScore(score) ? now.toISOString() : null),
+      },
+    },
+  }
+}
+
+export function isLessonComplete(progress, lessonId) {
+  return Boolean(progress.lessons[lessonId]?.completedAt)
+}
+
+function getStartIndex(lessons, level) {
+  const chapterId = START_CHAPTER[level]
+  const index = chapterId ? lessons.findIndex((lesson) => lesson.chapterId === chapterId) : 0
+  return Math.max(index, 0)
+}
+
+/** The recommended lesson: first unfinished one from the level's start chapter, then any earlier gap. */
+export function getNextLesson(lessons, progress, level) {
+  const start = getStartIndex(lessons, level)
+  return lessons.slice(start).find((lesson) => !isLessonComplete(progress, lesson.id))
+    ?? lessons.slice(0, start).find((lesson) => !isLessonComplete(progress, lesson.id))
+    ?? null
+}
+
+/** done, next, skipped (before the start chapter and unfinished), or open. */
+export function getLessonStatus(lesson, { lessons, level, nextLessonId, progress }) {
+  if (isLessonComplete(progress, lesson.id)) return 'done'
+  if (lesson.id === nextLessonId) return 'next'
+  const index = lessons.findIndex((candidate) => candidate.id === lesson.id)
+  return index < getStartIndex(lessons, level) ? 'skipped' : 'open'
+}
+
+export function countCompleted(lessons, progress) {
+  return lessons.filter((lesson) => isLessonComplete(progress, lesson.id)).length
+}

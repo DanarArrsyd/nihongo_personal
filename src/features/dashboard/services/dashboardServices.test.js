@@ -46,3 +46,12 @@ describe('getNextAction', () => {
     expect(getNextAction({})).toMatchObject({ kind: 'learn', title: 'Tambah materi baru' })
   })
 })
+
+describe('getNextAction with Jalur Belajar', () => {
+  it('points to the next lesson when nothing else is waiting', async () => {
+    const { getNextAction } = await import('./nextAction')
+    const action = getNextAction({ dueReviewCount: 0, mission: null, nextLesson: { id: 'hiragana-02', number: 2, title: 'Hiragana · Baris K dan S' } })
+    expect(action).toMatchObject({ kind: 'lesson', title: 'Lanjutkan Pelajaran 2', to: '/learn/path/hiragana-02', description: 'Hiragana · Baris K dan S' })
+    expect(getNextAction({ dueReviewCount: 3, nextLesson: { id: 'x', number: 1, title: 'x' } }).kind).toBe('review')
+  })
+})

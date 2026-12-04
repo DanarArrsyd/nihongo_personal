@@ -5,6 +5,7 @@ import PersistenceProvider from '../persistence/PersistenceProvider'
 
 vi.mock('../../db/progressRepository', () => ({
   listAllProgress: () => Promise.resolve([]),
+  getProgress: () => Promise.resolve(null),
   listProgress: () => Promise.resolve([]),
   setProgressStatus: () => Promise.resolve(),
 }))

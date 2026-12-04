@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { Route, Routes } from 'react-router-dom'
+import { Route, Routes, useParams } from 'react-router-dom'
 import AppShell from './components/layout/AppShell'
 import LoadingState from './components/feedback/LoadingState'
 import DashboardPage from './features/dashboard/DashboardPage'
@@ -12,6 +12,8 @@ import KanaPracticePage from './features/kana/KanaPracticePage'
 import KanjiDetailPage from './features/kanji/KanjiDetailPage'
 import KanjiPage from './features/kanji/KanjiPage'
 import LearnPage from './features/learn/LearnPage'
+import LearningPathPage from './features/course/LearningPathPage'
+import LessonPage from './features/course/LessonPage'
 import PracticePage from './features/practice/PracticePage'
 import MixedQuizPage from './features/quiz/MixedQuizPage'
 import ReviewPage from './features/review/ReviewPage'
@@ -26,12 +28,19 @@ const KanaWritingPage = lazy(() => import('./features/writing/KanaWritingPage'))
 const LibraryPage = lazy(() => import('./features/library/LibraryPage'))
 const ProgressPage = lazy(() => import('./features/progress/ProgressPage'))
 
+function KeyedLessonPage() {
+  const { lessonId } = useParams()
+  return <LessonPage key={lessonId} />
+}
+
 export default function App() {
   return (
     <Routes>
       <Route element={<AppShell />}>
         <Route path="/" element={<DashboardPage />} />
         <Route path="/learn" element={<LearnPage />} />
+        <Route path="/learn/path" element={<LearningPathPage />} />
+        <Route path="/learn/path/:lessonId" element={<KeyedLessonPage />} />
         <Route
           path="/mission"
           element={(

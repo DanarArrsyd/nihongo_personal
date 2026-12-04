@@ -5,6 +5,7 @@ import ProgressBar from '../../components/ui/ProgressBar'
 import { getGrammar } from '../grammar/services/grammarData'
 import { getAllKana } from '../kana/services/kanaData'
 import { getKanji } from '../kanji/services/kanjiData'
+import LearningPathCard from '../course/components/LearningPathCard'
 import useProgressAnalytics from '../progress/useProgressAnalytics'
 import { getVocabulary } from '../vocabulary/services/vocabularyData'
 
@@ -107,6 +108,8 @@ export default function LearnPage() {
         <h1 className="mt-1 text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">Belajar</h1>
         <p className="mt-2 max-w-xl text-base text-ink-muted">Pilih materi, atau cari kata, kanji, dan pola yang kamu ingat.</p>
       </header>
+
+      <div className="mt-5 max-w-2xl"><LearningPathCard /></div>
 
       <form role="search" onSubmit={openLibrary} className="mt-5 flex max-w-2xl gap-2">
         <label htmlFor="learn-search" className="sr-only">Cari materi di Pustaka</label>

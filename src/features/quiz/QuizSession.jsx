@@ -24,6 +24,8 @@ export default function QuizSession({
   onResponse,
   onRestart,
   now,
+  resultBanner = null,
+  resultFooter = null,
   title = 'Quiz',
 }) {
   const validation = validateQuiz(questions)
@@ -87,7 +89,7 @@ export default function QuizSession({
       <FocusSessionLayout
         {...layoutProps}
         progress={{ current: state.questions.length, total: state.questions.length, label: 'Kemajuan quiz' }}
-        footer={(
+        footer={resultFooter ?? (
           <div className="grid grid-cols-2 gap-2">
             <Button block size="lg" variant="secondary" onClick={onRestart}>
               <RotateCcw aria-hidden="true" size={17} />
@@ -100,6 +102,7 @@ export default function QuizSession({
           </div>
         )}
       >
+        {resultBanner}
         <QuizResults state={state} />
       </FocusSessionLayout>
     )
