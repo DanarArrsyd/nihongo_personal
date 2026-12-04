@@ -1,5 +1,5 @@
 # Handoff
-Updated: 2026-12-04 by Claude Code (Opus 5.5), styled pickers on branch
+Updated: 2026-12-04 by Claude Code (Opus 5.5), styled pickers merged and pushed
 ## Goal
 Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 through V1.4 are done and content-reviewed. Current: V1.5 mobile-first UI/UX redesign.
 ## Done
@@ -23,7 +23,7 @@ Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 throug
 - PWA update prompt on phones merged to main (85863d6): `src/features/pwa/updateChecks.js` calls `registration.update()` when the app returns to the foreground (min 5 min gap), when back online, and hourly; wired via `onRegisteredSW` in `PwaStatus`. Prompt "Versi baru tersedia" sits at the top on phones, bottom-right from `sm`.
 - Smart selection Tahap A merged to main (51c424f; plan `docs/superpowers/plans/2026-12-04-smart-selection.md`): `src/services/recentItems.js` (last 80 shown items in localStorage, `selectFreshItems`) used by flashcards and kana practice; list order Kurikulum/Acak (+Belum dipelajari for Kosakata) via `useListOrder`; mission tasks link to chosen items (`missions/services/missionItems.js`); Kanji/Grammar status via `useItemProgress` + `ItemStatusCard`; kana learned marks persisted (`useKanaLearned`, progress status `learning`).
 ## Next step
-1. Ask Danar to merge/push `feat/styled-pickers`: native selects replaced by `ChoiceChips` (filters, Status belajar) and `CharacterPicker` sheet (writing page). No `<select>` left in src.
+1. Done: styled pickers merged to main (2b71196). `ChoiceChips` for filters and Status belajar, `CharacterPicker` sheet on the writing page; no `<select>` left in src.
 2. Tahap B: content expansion in validated batches (vocab ~300 with 2 examples, kanji ~100, grammar ~50 + exercises); write spec first.
 3. Danar tests on a real phone after deploy: gestures, Shiori icon, update prompt.
 4. Optional: delete merged `codex/*` branches and stale worktrees in `~/.codex/worktrees` (needs Danar's OK).
