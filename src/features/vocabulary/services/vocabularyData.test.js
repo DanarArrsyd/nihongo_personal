@@ -7,6 +7,9 @@ import {
   getVocabularyTypes,
 } from './vocabularyData'
 
+// Hash of ids 001-100 before Tahap B; additions must never change them.
+const LEGACY_100_HASH = '2a1ba7edf33ff6dd6bca379ea25a0d0cbf795fd34fbd000c2b88735d61c12648'
+
 describe('vocabulary data service', () => {
   it('preserves all original 30 entries for existing progress and backups', () => {
     const originalEntries = getVocabulary().slice(0, 30)
@@ -14,18 +17,19 @@ describe('vocabulary data service', () => {
       .toBe('5631cd7e572ba68b5f2e22554439a72c91b630a65921d2fb44d1f356cf2c9d8c')
   })
 
-  it('provides 100 complete, uniquely identified N5 entries', () => {
+  it('provides 150 complete, uniquely identified N5 entries', () => {
     const items = getVocabulary()
 
-    expect(items).toHaveLength(100)
-    expect(new Set(items.map((item) => item.id)).size).toBe(100)
-    expect(new Set(items.map((item) => item.word)).size).toBe(100)
+    expect(items).toHaveLength(150)
+    expect(new Set(items.map((item) => item.id)).size).toBe(150)
+    expect(new Set(items.map((item) => item.word)).size).toBe(150)
     for (const item of items) {
       for (const field of ['word', 'reading', 'romaji', 'meaning', 'type']) {
         expect(item[field].trim().length).toBeGreaterThan(0)
       }
       expect(item.jlpt).toBe('N5')
       expect(item.reading).toMatch(/^[ぁ-ゖァ-ヺー]+$/u)
+      expect(item.romaji).toMatch(/^[a-z' ]+$/)
       expect(item.examples[0].japanese).toMatch(/[ぁ-ゖァ-ヺ一-龯]/u)
       for (const value of Object.values(item.examples[0])) {
         expect(value.trim().length).toBeGreaterThan(0)
@@ -40,7 +44,28 @@ describe('vocabulary data service', () => {
       type: 'verb',
       jlpt: 'N5',
     })
-    expect(items.every((item) => item.examples.length === 1)).toBe(true)
+    expect(items.slice(0, 100).every((item) => item.examples.length === 1)).toBe(true)
+  })
+
+  it('keeps ids 001-100 unchanged and appends batch 1 in order', () => {
+    const items = getVocabulary()
+    expect(createHash('sha256').update(JSON.stringify(items.slice(0, 100))).digest('hex'))
+      .toBe(LEGACY_100_HASH)
+    items.slice(100).forEach((item, index) => {
+      expect(item.id).toBe(`n5-vocab-${String(101 + index).padStart(3, '0')}`)
+    })
+  })
+
+  it('gives every batch word two complete examples that contain the word', () => {
+    for (const item of getVocabulary().slice(100)) {
+      expect(item.examples).toHaveLength(2)
+      expect(new Set(item.examples.map((example) => example.japanese)).size).toBe(2)
+      for (const example of item.examples) {
+        for (const value of Object.values(example)) expect(value.trim().length).toBeGreaterThan(0)
+        expect(example.japanese).toContain(item.word)
+        expect(example.reading).toMatch(/^[ぁ-ゖァ-ヺー、。？]+$/u)
+      }
+    }
   })
 
   it('returns an item by ID and null for unknown IDs', () => {

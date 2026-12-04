@@ -43,7 +43,7 @@ export default function VocabularyDetailPage() {
   }
 
   const favorite = isFavorite(item.id)
-  const example = item.examples[0]
+  const examples = item.examples ?? []
   const speechMessage = speech.itemId === item.id ? speech.message : ''
 
   function pronounce() {
@@ -99,14 +99,18 @@ export default function VocabularyDetailPage() {
             <p className="mt-2 text-xs leading-5 text-ink-muted">Status dan favorit tersimpan otomatis di perangkat ini.</p>
           </div>
 
-          {example ? (
+          {examples.length > 0 ? (
             <section className="mt-5" aria-labelledby="example-title">
               <h2 id="example-title" className="text-xs font-bold tracking-[0.14em] text-ink-muted uppercase">Contoh kalimat</h2>
-              <div className="mt-2 rounded-2xl border border-border bg-paper-deep/60 p-5">
-                <p lang="ja" className="font-japanese break-words text-xl font-medium leading-relaxed text-ink [overflow-wrap:anywhere]">{example.japanese}</p>
-                <p lang="ja" className="font-japanese mt-2 break-words text-sm leading-7 text-ink-muted [overflow-wrap:anywhere]">{example.reading}</p>
-                <p className="mt-1 text-sm font-medium leading-6 text-ink">{example.meaning}</p>
-              </div>
+              <ul className="mt-2 space-y-3">
+                {examples.map((example) => (
+                  <li key={example.japanese} className="rounded-2xl border border-border bg-paper-deep/60 p-5">
+                    <p lang="ja" className="font-japanese break-words text-xl font-medium leading-relaxed text-ink [overflow-wrap:anywhere]">{example.japanese}</p>
+                    <p lang="ja" className="font-japanese mt-2 break-words text-sm leading-7 text-ink-muted [overflow-wrap:anywhere]">{example.reading}</p>
+                    <p className="mt-1 text-sm font-medium leading-6 text-ink">{example.meaning}</p>
+                  </li>
+                ))}
+              </ul>
             </section>
           ) : null}
         </article>

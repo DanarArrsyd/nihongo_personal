@@ -1,5 +1,5 @@
 # Handoff
-Updated: 2026-12-04 by Claude Code (Opus 5.5), Tahap B spec drafted
+Updated: 2026-12-05 by Claude Code (Opus 5.5), Tahap B vocab batch 1 merged
 ## Goal
 Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 through V1.4 are done and content-reviewed. Current: V1.5 mobile-first UI/UX redesign.
 ## Done
@@ -25,7 +25,7 @@ Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 throug
 - Onboarding merged to main (5424eb5; plan `docs/superpowers/plans/2026-12-04-onboarding.md`): `src/features/onboarding/` — `OnboardingProvider` in AppShell (settings key `onboarding`), `WelcomeFlow` (4 steps: welcome, level, daily goal, tour or study), `LayoutTour` (spotlight on `data-tour` nav links, 5 steps), replay "Ulangi panduan" in sidebar and Progres; Beranda daily goal from settings.
 - Jalur Belajar merged to main (14d2988; plan `docs/superpowers/plans/2026-12-04-learning-path.md`): 44 lessons from data order (Hiragana 7, Katakana 7, Dasar N5 1–10 × vocab 10/kanji 6/grammar 3); lesson = study → 10-question check (pass 80%) → result; passing marks items `learning`; soft lock; level picks start chapter.
 ## Next step
-1. Tahap B: spec drafted at `docs/superpowers/specs/2026-12-04-content-expansion-design.md`; waiting for Danar on targets, review per batch, second examples, vocab-only tail stages. Then batch 1 (50 words) with a review sheet in `docs/content-review/`.
+1. Tahap B (spec `docs/superpowers/specs/2026-12-04-content-expansion-design.md`): vocab batch 1 (`n5-vocab-101`–`150`, numbers/counters/time/days, 2 examples each) approved by Danar and merged to main (not pushed). Next: batch 2 (`n5-vocab-151`–`200`: family, food and drink, places and transport) with review sheet `docs/content-review/vocab-batch-2.md`, same checks. Jalur Belajar now 49 lessons (stages 11–15 vocab only).
 2. Done: styled pickers merged to main (2b71196). `ChoiceChips` for filters and Status belajar, `CharacterPicker` sheet on the writing page; no `<select>` left in src.
 3. Danar tests on a real phone after deploy: gestures, Shiori icon, update prompt.
 4. Optional: delete merged `codex/*` branches and stale worktrees in `~/.codex/worktrees` (needs Danar's OK).

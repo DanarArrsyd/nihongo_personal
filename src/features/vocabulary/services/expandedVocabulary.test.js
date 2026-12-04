@@ -11,7 +11,7 @@ const additions = getVocabulary().slice(30)
 describe('expanded vocabulary integration', () => {
   it('exposes every added word in Library search and its detail route', () => {
     const catalog = createLibraryCatalog()
-    expect(catalog.filter((item) => item.category === 'vocabulary')).toHaveLength(100)
+    expect(catalog.filter((item) => item.category === 'vocabulary')).toHaveLength(150)
     for (const item of additions) {
       const results = filterLibraryCatalog(catalog, { category: 'vocabulary', query: item.word })
       expect(results).toEqual(expect.arrayContaining([
@@ -20,13 +20,13 @@ describe('expanded vocabulary integration', () => {
     }
   })
 
-  it('includes all 100 words in flashcards and resolves all additions for SRS', () => {
-    const deck = createFlashcardDeck({ module: 'vocabulary', count: 100, rng: () => 0 })
+  it('includes all 150 words in flashcards and resolves all additions for SRS', () => {
+    const deck = createFlashcardDeck({ module: 'vocabulary', count: 150, rng: () => 0 })
     expect(deck.error).toBeNull()
-    expect(deck.cards).toHaveLength(100)
+    expect(deck.cards).toHaveLength(150)
     const reviews = additions.map((item) => ({ itemType: 'vocabulary', itemId: item.id }))
     const cards = createReviewDeck(reviews)
-    expect(cards).toHaveLength(70)
+    expect(cards).toHaveLength(additions.length)
     expect(cards.map((card) => card.source.itemId)).toEqual(additions.map((item) => item.id))
     cards.forEach((card, index) => {
       expect(card.front.primary.text).toBe(additions[index].word)
