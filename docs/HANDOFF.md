@@ -6,12 +6,12 @@ Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 throug
 - Milestones 0–16: foundation, Kana, Vocab, Kanji, Grammar, quiz engine, flashcards, IndexedDB persistence, SRS, daily missions, analytics, library, PWA, Vercel deploy (`c982fbc`, `c234ce9`)
 - V1.1 data backup/restore (`7210877`), V1.2 kana writing (`7ed2405`), V1.3 practice variety (`99dce02`), PWA stale asset fix (`616a46e`)
 - V1.4 content expansion (merged in `0c876ad`): vocab 100 (`42df9ed`), kanji 60 (`40a1709`), grammar 30 patterns + 36 completion exercises (`741a2e3`)
-- Housekeeping (branch `chore/v1-4-housekeeping`): version 1.4.0, README deployment/docs links, this file
+- Housekeeping merged into `main` (`f002534`): version 1.4.0, README deployment/docs links, this file. Not pushed yet.
 - Verified 2026-12-04: lint clean, 463/463 tests pass, build OK
 ## In progress
 - None
 ## Next step
-1. Merge `chore/v1-4-housekeeping` into `main` (Danar approves).
+1. Push `main` to origin when Danar approves (Vercel may auto-deploy from it).
 2. Content accuracy review: spot-check ~20% of `src/data/{vocabulary,kanji,grammar}/n5.json`, especially Indonesian meanings, example sentences, and grammar completion distractors. Fix as `fix(data): ...` without changing IDs.
 3. Optional: delete merged `codex/*` branches and stale worktrees in `~/.codex/worktrees` (needs Danar's OK).
 4. V2 candidate: Mistake Book (reuses quiz history + progress; no new curriculum data). Write spec in `docs/superpowers/specs/` first.
