@@ -90,7 +90,11 @@ npm audit --audit-level=high
 npm run preview
 ```
 
-The deployable static output is generated in `dist/`. Hosting and production deployment are intentionally handled in the next milestone.
+The deployable static output is generated in `dist/`.
+
+## Deployment
+
+Production is hosted on Vercel at [nihongopersonal.vercel.app](https://nihongopersonal.vercel.app). Vercel runs `npm run build` and serves `dist/`. [`vercel.json`](vercel.json) rewrites every non-asset path to `index.html`, so refreshing a nested route such as `/learn/vocabulary` keeps working.
 
 ## Scripts
 
@@ -106,5 +110,9 @@ npm run build
 - [Requirements](PROJECT_REQUIREMENTS.md)
 - [Roadmap](ROADMAP.md)
 - [Contributor instructions](AGENTS.md)
-- [Milestone 4 design](docs/superpowers/specs/2026-08-28-milestone-4-vocabulary-design.md)
-- [Milestone 4 implementation plan](docs/superpowers/plans/2026-08-28-milestone-4-vocabulary.md)
+- [Agent handoff and current status](docs/HANDOFF.md)
+- [Third-party notices](THIRD_PARTY_NOTICES.md)
+- Milestone designs: [`docs/superpowers/specs/`](docs/superpowers/specs/) (Milestones 1 and 3–9)
+- Milestone implementation plans: [`docs/superpowers/plans/`](docs/superpowers/plans/) (Milestones 1 and 3–9)
+
+Milestones 10 to V1.4 have no separate spec files; their scope and acceptance criteria are recorded in [`ROADMAP.md`](ROADMAP.md).
