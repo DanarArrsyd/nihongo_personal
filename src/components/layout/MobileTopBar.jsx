@@ -9,7 +9,7 @@ export default function MobileTopBar() {
         <Link
           to="/"
           viewTransition
-          aria-label="Nihongo Personal, ke Beranda"
+          aria-label="Shiori, ke Beranda"
           className="rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <Brand size="sm" />

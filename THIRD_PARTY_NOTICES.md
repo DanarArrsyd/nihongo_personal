@@ -2,7 +2,7 @@
 
 ## KanjiVG
 
-Kana stroke paths used by Nihongo Personal are derived from the
+Kana stroke paths used by Shiori are derived from the
 [KanjiVG project](https://kanjivg.tagaini.net/), copyright Ulrich Apel.
 
 The source data is distributed under the

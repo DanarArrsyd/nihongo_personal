@@ -31,7 +31,7 @@ function downloadDataBackup(backup) {
   const url = URL.createObjectURL(blob)
   const anchor = document.createElement('a')
   anchor.href = url
-  anchor.download = `nihongo-personal-backup-${backup.exportedAt.slice(0, 10)}.json`
+  anchor.download = `shiori-cadangan-${backup.exportedAt.slice(0, 10)}.json`
   document.body.append(anchor)
   anchor.click()
   anchor.remove()

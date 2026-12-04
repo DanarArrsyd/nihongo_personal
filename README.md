@@ -1,6 +1,6 @@
-# Nihongo Personal
+# Shiori（栞）
 
-Nihongo Personal is a private, single-user Japanese learning workspace built for structured, calm, and measurable study.
+Shiori is a private, single-user Japanese learning workspace built for structured, calm, and measurable study. The name means "bookmark": it keeps your place and shows the next step. The project was previously called Nihongo Personal; the repository, package name, local database, and production URL keep that name so existing data and links keep working.
 
 Production: [nihongopersonal.vercel.app](https://nihongopersonal.vercel.app)
 
