@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
+import { getRecentItems, rememberItems, toItemKey } from '../../services/recentItems.js'
 import { createStudySession } from '../../services/studySession.js'
 import useQuizPersistence from '../persistence/useQuizPersistence.js'
 import QuizSession from '../quiz/QuizSession'
@@ -19,8 +20,11 @@ const modeGuidance = {
 }
 
 function createSession(script, mode, sessionVersion = 0) {
+  const questions = createKanaQuiz({ script, mode, recent: getRecentItems() })
+  rememberItems(questions.map((question) => toItemKey(question.source.module, question.source.itemId)))
+
   return {
-    questions: createKanaQuiz({ script, mode }),
+    questions,
     sessionVersion,
     studySession: createStudySession({
       kind: 'quiz',

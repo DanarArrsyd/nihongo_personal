@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { getMissionItemLinks } from './services/missionItems.js'
 
 import LoadingState from '../../components/feedback/LoadingState.jsx'
 import Button from '../../components/ui/Button.jsx'
@@ -155,15 +156,31 @@ export default function DailyMissionPage({ useMission = useDailyMission }) {
                   <p className="mt-2 text-sm text-ink-muted">
                     Target: <strong className="font-semibold text-ink">{task.target} {task.unit}</strong>
                   </p>
-                  {task.itemIds.length > 0 ? (
-                    <p className="mt-1 text-xs text-ink-muted">Materi dipilih dari progres lokalmu.</p>
+                  {getMissionItemLinks(task).length > 0 ? (
+                    <div className="mt-3">
+                      <p className="text-xs text-ink-muted">Dipilih dari materi yang belum kamu pelajari:</p>
+                      <ul aria-label={`Materi ${task.title}`} className="mt-2 flex flex-wrap gap-2">
+                        {getMissionItemLinks(task).map((item) => (
+                          <li key={item.id}>
+                            <Link
+                              to={item.to}
+                              viewTransition
+                              className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border bg-surface px-3 text-sm text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                            >
+                              <span lang="ja" className="font-japanese text-base font-semibold">{item.label}</span>
+                              <span className="max-w-32 truncate text-xs text-ink-muted">{item.hint}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   ) : null}
                 </div>
 
                 <div className="flex flex-col gap-2 sm:flex-row lg:justify-end">
                   {!task.completed && task.target > 0 ? (
                     <Link
-                      to={task.route}
+                      to={getMissionItemLinks(task)[0]?.to ?? task.route}
                       className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-ink hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       Buka materi <ArrowUpRight aria-hidden="true" size={16} />

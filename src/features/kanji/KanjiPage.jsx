@@ -3,14 +3,20 @@ import EmptyState from '../../components/feedback/EmptyState'
 import Button from '../../components/ui/Button'
 import Card from '../../components/ui/Card'
 import ListToolbar from '../../components/ui/ListToolbar'
+import useListOrder from '../../hooks/useListOrder'
+import { applyListOrder, LIST_ORDERS } from '../../utils/listOrder'
+import ListOrderControl from '../learn/components/ListOrderControl'
 import ModulePageHeader from '../learn/components/ModulePageHeader'
 import KanjiDataNotice from './components/KanjiDataNotice'
 import KanjiGrid from './components/KanjiGrid'
 import { filterKanji, getKanji } from './services/kanjiData'
 
+const ORDERS = [LIST_ORDERS.curriculum, LIST_ORDERS.random]
+
 export default function KanjiPage() {
   const [query, setQuery] = useState('')
-  const results = filterKanji(getKanji(), query)
+  const { order, seed, setOrder } = useListOrder('kanji', ORDERS)
+  const results = applyListOrder(filterKanji(getKanji(), query), order, { seed })
 
   return (
     <div className="page-frame pt-4 sm:pt-8">
@@ -26,7 +32,9 @@ export default function KanjiPage() {
         query={query}
         resultLabel={`${results.length} kanji`}
         searchLabel="Cari kanji"
-      />
+      >
+        <ListOrderControl onChange={setOrder} orders={ORDERS} value={order} />
+      </ListToolbar>
 
       <section aria-label="Koleksi kanji" className="mt-3">
         {results.length > 0 ? (

@@ -5,6 +5,7 @@ import Badge from '../../components/ui/Badge'
 import TopBar from '../../components/ui/TopBar'
 import { getAdjacentItems } from '../../utils/listNavigation'
 import DetailNotFound from '../learn/components/DetailNotFound'
+import ItemStatusCard from '../learn/components/ItemStatusCard'
 import GrammarFormula from './components/GrammarFormula'
 import RelatedGrammar from './components/RelatedGrammar'
 import { getGrammar, getRelatedGrammar } from './services/grammarData'
@@ -61,6 +62,8 @@ export default function GrammarDetailPage() {
               <div className="mt-3"><GrammarFormula structure={item.structure} /></div>
             </div>
           </section>
+
+          <ItemStatusCard key={item.id} itemId={item.id} itemType="grammar" />
 
           {item.explanation ? (
             <section aria-labelledby="explanation-title">

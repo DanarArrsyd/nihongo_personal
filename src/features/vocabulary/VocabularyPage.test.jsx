@@ -167,5 +167,19 @@ describe('Vocabulary learning', () => {
     expect(screen.getAllByText('2 dari 100').length).toBeGreaterThan(0)
     expect(screen.getByRole('link', { name: 'Sebelumnya: 食べる' })).toBeVisible()
   })
+
+  it('remembers the list order and shuffles on Acak', async () => {
+    await renderRoute('/learn/vocabulary')
+
+    fireEvent.click(screen.getByRole('radio', { name: 'Acak' }))
+    expect(screen.getByRole('radio', { name: 'Acak' })).toHaveAttribute('aria-checked', 'true')
+    expect(window.localStorage.getItem('nihongo-list-order:vocabulary')).toBe('random')
+    expect(screen.getByText('100 kata')).toBeVisible()
+
+    fireEvent.click(screen.getByRole('radio', { name: 'Kurikulum' }))
+    const firstLink = screen.getAllByRole('link', { name: /^Pelajari / })[0]
+    expect(firstLink).toHaveAccessibleName('Pelajari 食べる')
+    window.localStorage.removeItem('nihongo-list-order:vocabulary')
+  })
 })
 

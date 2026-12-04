@@ -107,7 +107,7 @@ describe('FlashcardSessionPage', () => {
     renderRoute(`/practice/flashcards/${module}`)
 
     expect(createFlashcardDeck).toHaveBeenCalledOnce()
-    expect(createFlashcardDeck).toHaveBeenCalledWith({ module })
+    expect(createFlashcardDeck).toHaveBeenCalledWith(expect.objectContaining({ module }))
     expect(createStudySession).toHaveBeenCalledWith({ kind: 'flashcard', module })
     expect(useFlashcardPersistence).toHaveBeenCalledWith({
       sessionId: 'flashcard-session-1',
@@ -170,7 +170,7 @@ describe('FlashcardSessionPage', () => {
     fireEvent.click(screen.getByRole('link', { name: 'Buka Grammar' }))
 
     expect(createFlashcardDeck).toHaveBeenCalledTimes(2)
-    expect(createFlashcardDeck).toHaveBeenLastCalledWith({ module: 'grammar' })
+    expect(createFlashcardDeck).toHaveBeenLastCalledWith(expect.objectContaining({ module: 'grammar' }))
     expect(screen.getByRole('heading', { name: 'Flashcard Tata bahasa', level: 1 })).toBeVisible()
     expect(screen.getByRole('heading', { name: '～たい' })).toBeVisible()
   })

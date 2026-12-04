@@ -1,6 +1,6 @@
 import { ChevronRight, Heart } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { LEARNING_STATUS_LABELS } from '../services/statusLabels'
+import { LEARNING_STATUS_LABELS } from '../../../config/learningStatus'
 
 const statusDotClasses = {
   new: 'border border-ink-muted/50 bg-transparent',

@@ -1,4 +1,4 @@
-import { LEARNING_STATUS_OPTIONS } from '../services/statusLabels'
+import { LEARNING_STATUS_OPTIONS } from '../../../config/learningStatus'
 
 const selectClassName =
   'mt-2 min-h-12 w-full rounded-xl border border-border bg-surface px-3 text-base text-ink outline-none focus:border-accent focus:ring-2 focus:ring-accent-soft'

@@ -3,18 +3,23 @@ import { useState } from 'react'
 import Button from '../../components/ui/Button'
 import ListToolbar from '../../components/ui/ListToolbar'
 import Sheet from '../../components/ui/Sheet'
+import useListOrder from '../../hooks/useListOrder'
+import { applyListOrder, LIST_ORDERS } from '../../utils/listOrder'
+import ListOrderControl from '../learn/components/ListOrderControl'
 import ModulePageHeader from '../learn/components/ModulePageHeader'
 import GrammarFilters from './components/GrammarFilters'
 import GrammarList from './components/GrammarList'
 import { filterGrammar, getGrammar, getGrammarLevels } from './services/grammarData'
 
 const initialFilters = { level: 'all', query: '' }
+const ORDERS = [LIST_ORDERS.curriculum, LIST_ORDERS.random]
 
 export default function GrammarPage() {
   const [filters, setFilters] = useState(initialFilters)
   const [filtersOpen, setFiltersOpen] = useState(false)
   const levels = getGrammarLevels()
-  const results = filterGrammar(getGrammar(), filters)
+  const { order, seed, setOrder } = useListOrder('grammar', ORDERS)
+  const results = applyListOrder(filterGrammar(getGrammar(), filters), order, { seed })
 
   function changeFilter(name, value) {
     setFilters((current) => ({ ...current, [name]: value }))
@@ -36,7 +41,9 @@ export default function GrammarPage() {
         query={filters.query}
         resultLabel={`${results.length} pola`}
         searchLabel="Cari pola tata bahasa"
-      />
+      >
+        <ListOrderControl onChange={setOrder} orders={ORDERS} value={order} />
+      </ListToolbar>
 
       <section aria-label="Daftar pola tata bahasa" className="mt-3">
         <GrammarList items={results} />

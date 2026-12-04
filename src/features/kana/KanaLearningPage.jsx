@@ -12,6 +12,7 @@ import KanaDetail from './components/KanaDetail'
 import KanaGrid from './components/KanaGrid'
 import ScriptSwitcher from './components/ScriptSwitcher'
 import { getAllKana, getKanaGroups, isSupportedScript } from './services/kanaData'
+import useKanaLearned from './useKanaLearned'
 
 const scripts = {
   hiragana: { name: 'Hiragana', japanese: 'ひらがな' },
@@ -33,7 +34,7 @@ export default function KanaLearningPage() {
   const { index, next, previous } = getAdjacentItems(groups, groupId)
   const group = groups[index]
   const [selection, setSelection] = useState({ groupId: null, itemId: null })
-  const [learnedIds, setLearnedIds] = useState(() => new Set())
+  const { learnedIds, toggleLearned } = useKanaLearned(script)
   const swipeHandlers = useSwipeNavigation({
     nextTo: toPagerItem(script, next)?.to,
     previousTo: toPagerItem(script, previous)?.to,
@@ -56,15 +57,6 @@ export default function KanaLearningPage() {
   const learnedCount = learnedIds.size
   const progress = Math.round((learnedCount / allKana.length) * 100)
   const scriptInfo = scripts[script]
-
-  function toggleLearned(id) {
-    setLearnedIds((current) => {
-      const nextIds = new Set(current)
-      if (nextIds.has(id)) nextIds.delete(id)
-      else nextIds.add(id)
-      return nextIds
-    })
-  }
 
   return (
     <div className="page-frame pt-4 sm:pt-8">
@@ -111,7 +103,7 @@ export default function KanaLearningPage() {
 
             <div className="mt-5 rounded-2xl border border-border bg-surface p-4">
               <ProgressBar label={`Kemajuan ${scriptInfo.name} sesi ini`} value={progress} />
-              <p className="mt-2 text-xs leading-5 text-ink-muted">Tanda dipelajari hanya berlaku selama halaman ini terbuka.</p>
+              <p className="mt-2 text-xs leading-5 text-ink-muted">Tanda dipelajari tersimpan di perangkat ini.</p>
               <Link
                 to={`/practice/kana/${script}/recognition`}
                 viewTransition
