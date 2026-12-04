@@ -77,7 +77,7 @@ function validateExportedAt(value) {
 
 export function validateDataBackup(backup, supportedDatabaseVersion = DATABASE_VERSION) {
   if (!isRecord(backup) || backup.format !== BACKUP_FORMAT) {
-    throw new Error('File ini bukan backup Nihongo Personal.')
+    throw new Error('File ini bukan cadangan Shiori.')
   }
 
   if (backup.backupVersion !== BACKUP_VERSION) {

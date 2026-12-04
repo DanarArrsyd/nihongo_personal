@@ -9,14 +9,14 @@ export default function Brand({ size = 'md' }) {
           isSmall ? 'size-8 rounded-lg text-base' : 'size-10 rounded-xl text-lg'
         }`}
       >
-        日
+        栞
       </span>
       <div>
         {isSmall ? null : (
-          <p className="text-[0.68rem] font-bold tracking-[0.16em] text-ink-muted uppercase">Ruang belajar</p>
+          <p className="text-[0.68rem] font-bold tracking-[0.16em] text-ink-muted uppercase">Belajar bahasa Jepang</p>
         )}
         <p className={`font-bold tracking-[-0.02em] text-ink ${isSmall ? 'text-[0.95rem]' : 'mt-0.5 text-[0.98rem]'}`}>
-          Nihongo Personal
+          Shiori
         </p>
       </div>
     </div>

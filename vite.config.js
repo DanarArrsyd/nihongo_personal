@@ -12,9 +12,9 @@ export default defineConfig({
       registerType: 'prompt',
       manifest: {
         id: '/',
-        name: 'Nihongo Personal',
-        short_name: 'Nihongo',
-        description: 'A personal workspace for structured Japanese study.',
+        name: 'Shiori · Belajar bahasa Jepang',
+        short_name: 'Shiori',
+        description: 'Penanda belajar bahasa Jepangmu: kana, kosakata, kanji, tata bahasa, dan review terjadwal.',
         lang: 'id',
         theme_color: '#F8F5EF',
         background_color: '#F8F5EF',
@@ -43,9 +43,9 @@ export default defineConfig({
           },
         ],
         shortcuts: [
-          { name: 'Daily Mission', short_name: 'Mission', url: '/mission' },
+          { name: 'Misi harian', short_name: 'Misi', url: '/mission' },
           { name: 'Review', short_name: 'Review', url: '/review' },
-          { name: 'Library', short_name: 'Library', url: '/library' },
+          { name: 'Pustaka', short_name: 'Pustaka', url: '/library' },
         ],
       },
       workbox: {

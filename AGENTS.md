@@ -2,9 +2,9 @@
 
 ## Project Overview
 
-Project Name: Nihongo Personal
+Project Name: Shiori (栞), formerly Nihongo Personal
 
-Nihongo Personal is a private, single-user Japanese learning web application.
+Shiori is a private, single-user Japanese learning web application.
 
 The application is intended to provide structured Japanese learning through:
 
@@ -129,6 +129,20 @@ Visual characteristics:
 - premium
 - modern
 - readable
+
+---
+
+# Brand
+
+Name: Shiori (栞, "bookmark").
+
+Tagline: "Shiori — penanda belajar bahasa Jepangmu."
+
+Logo: red hanko square (#C94A45) with 栞 drawn in surface white. Source SVGs live in `public/` (`pwa-icon.svg`, `favicon.svg`, `pwa-maskable.svg`).
+
+Voice: casual Indonesian with "kamu", short sentences, never preachy.
+
+Keep technical identifiers unchanged (`nihongo-personal` database, backup format, package name, production URL) so existing data and links keep working.
 
 ---
 

@@ -1,6 +1,6 @@
 # ROADMAP.md
 
-# Nihongo Personal Development Roadmap
+# Shiori Development Roadmap
 
 The application must be developed incrementally.
 

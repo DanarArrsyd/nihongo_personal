@@ -1,6 +1,6 @@
 # PROJECT_REQUIREMENTS.md
 
-# Nihongo Personal
+# Shiori (formerly Nihongo Personal)
 
 Version: 1.3
 
