@@ -1,5 +1,5 @@
 # Handoff
-Updated: 2026-12-04 by Claude Code (Opus 5.5), V1.5 merged to main and pushed (16b5907)
+Updated: 2026-12-04 by Claude Code (Opus 5.5), Shiori rebrand merged and pushed
 ## Goal
 Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 through V1.4 are done and content-reviewed. Current: V1.5 mobile-first UI/UX redesign.
 ## Done
@@ -19,9 +19,9 @@ Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 throug
 - Phase 6 Belajar & Pustaka done (plan: `docs/superpowers/plans/2026-12-04-v1-5-phase-6-belajar-library.md`): Belajar hub (search → `/library?q=`, 2-col module grid with mastered progress), shared `ListToolbar`/`SearchField`, `ItemPager` + `useSwipeNavigation` (`src/components/navigation/`), `ModulePageHeader`/`DetailNotFound` (`features/learn/components/`). Vocabulary/Kanji/Grammar lists: sticky search, filters in a Sheet (vocab type/status, grammar level), new `filterKanji`/`filterGrammar`. Details: TopBar + pager + swipe. Kana: swipe between sound groups. Pustaka: chips under sticky search. All these screens Indonesian. `useSwipeGesture` now captures the pointer only after movement, so taps on buttons still work.
 - Phase 7 Latihan/Progres done (plan: `docs/superpowers/plans/2026-12-04-v1-5-phase-7-practice-progress.md`): Latihan quick-start tiles (`/practice/mixed?mulai=1` starts 10 mixed questions), kana mode links; Mixed Quiz setup = summary + "Mulai" + options in a Sheet (`MixedQuizOptions`, constants in `practice/services/mixedQuizConfig.js`); `AnswerOption` marks correct/wrong pick with icon + sr text (`quiz/services/optionState.js`), big Japanese prompts; Progres summary ring + stats, details in `CollapsibleSection` (`<details>`), components take `embedded`; Data & cadangan header; Kana writing in `FocusSessionLayout` with `ModeSwitcher` (now in `kana/components/`).
 - Phase 8 Polish done (plan: `docs/superpowers/plans/2026-12-04-v1-5-phase-8-polish.md`): shared `src/config/moduleLabels.js` (Kosakata, Tata bahasa); Indonesian copy sweep (404s, loading, speech fallback, "Misi harian", "kamu" instead of "Anda"); Review hero due count; Flashcard deck picker and Pustaka rows restyled; browser check of 21 routes: one h1 each, no unlabeled controls, no horizontal overflow at 375/768/1280. Version 1.5.0, README/ROADMAP/spec updated.
-- Rebrand to Shiori (栞) on branch `feat/shiori-brand`: Brand/top bar, title, `lang="id"`, PWA manifest + shortcuts, 栞 hanko icons (SVG in `public/`, PNGs rendered with ImageMagick draw primitives), backup filename `shiori-cadangan-*.json`, docs + AGENTS.md Brand section. DB name, backup format, package name, and URL stay `nihongo-personal`.
+- Rebrand to Shiori (栞) merged to main (66b9b94): Brand/top bar, title, `lang="id"`, PWA manifest + shortcuts, 栞 hanko icons (SVG in `public/`, PNGs rendered with ImageMagick draw primitives), backup filename `shiori-cadangan-*.json`, docs + AGENTS.md Brand section. DB name, backup format, package name, and URL stay `nihongo-personal`.
 ## Next step
-1. Ask Danar to merge and push `feat/shiori-brand`; then test V1.5 + new icon on a real phone (reinstall PWA to refresh the icon).
+1. Danar tests V1.5 + Shiori icon on a real phone after Vercel deploy (reinstall PWA to refresh the icon); fix any feedback.
 2. Optional: delete merged `codex/*` branches and stale worktrees in `~/.codex/worktrees` (needs Danar's OK).
 3. V2 candidate: Mistake Book (reuses quiz history + progress; no new curriculum data). Write spec in `docs/superpowers/specs/` first.
 ## Decisions
