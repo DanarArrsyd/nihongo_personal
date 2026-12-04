@@ -1,5 +1,5 @@
 # Handoff
-Updated: 2026-12-04 by Claude Code (Opus 5.5), smart selection Tahap A
+Updated: 2026-12-04 by Claude Code (Opus 5.5), smart selection merged and pushed
 ## Goal
 Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 through V1.4 are done and content-reviewed. Current: V1.5 mobile-first UI/UX redesign.
 ## Done
@@ -21,9 +21,9 @@ Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 throug
 - Phase 8 Polish done (plan: `docs/superpowers/plans/2026-12-04-v1-5-phase-8-polish.md`): shared `src/config/moduleLabels.js` (Kosakata, Tata bahasa); Indonesian copy sweep (404s, loading, speech fallback, "Misi harian", "kamu" instead of "Anda"); Review hero due count; Flashcard deck picker and Pustaka rows restyled; browser check of 21 routes: one h1 each, no unlabeled controls, no horizontal overflow at 375/768/1280. Version 1.5.0, README/ROADMAP/spec updated.
 - Rebrand to Shiori (栞) merged to main (66b9b94): Brand/top bar, title, `lang="id"`, PWA manifest + shortcuts, 栞 hanko icons (SVG in `public/`, PNGs rendered with ImageMagick draw primitives), backup filename `shiori-cadangan-*.json`, docs + AGENTS.md Brand section. DB name, backup format, package name, and URL stay `nihongo-personal`.
 - PWA update prompt on phones merged to main (85863d6): `src/features/pwa/updateChecks.js` calls `registration.update()` when the app returns to the foreground (min 5 min gap), when back online, and hourly; wired via `onRegisteredSW` in `PwaStatus`. Prompt "Versi baru tersedia" sits at the top on phones, bottom-right from `sm`.
-- Smart selection Tahap A (branch `feat/smart-selection`, plan `docs/superpowers/plans/2026-12-04-smart-selection.md`): `src/services/recentItems.js` (last 80 shown items in localStorage, `selectFreshItems`) used by flashcards and kana practice; list order Kurikulum/Acak (+Belum dipelajari for Kosakata) via `useListOrder`; mission tasks link to chosen items (`missions/services/missionItems.js`); Kanji/Grammar status via `useItemProgress` + `ItemStatusCard`; kana learned marks persisted (`useKanaLearned`, progress status `learning`).
+- Smart selection Tahap A merged to main (51c424f; plan `docs/superpowers/plans/2026-12-04-smart-selection.md`): `src/services/recentItems.js` (last 80 shown items in localStorage, `selectFreshItems`) used by flashcards and kana practice; list order Kurikulum/Acak (+Belum dipelajari for Kosakata) via `useListOrder`; mission tasks link to chosen items (`missions/services/missionItems.js`); Kanji/Grammar status via `useItemProgress` + `ItemStatusCard`; kana learned marks persisted (`useKanaLearned`, progress status `learning`).
 ## Next step
-1. Ask Danar to merge/push `feat/smart-selection`. Then Tahap B: content expansion in validated batches (vocab ~300 with 2 examples, kanji ~100, grammar ~50 + exercises); write spec first.
+1. Tahap B: content expansion in validated batches (vocab ~300 with 2 examples, kanji ~100, grammar ~50 + exercises); write spec first.
 2. Danar tests on a real phone after deploy: gestures, Shiori icon, update prompt.
 2. Optional: delete merged `codex/*` branches and stale worktrees in `~/.codex/worktrees` (needs Danar's OK).
 3. V2 candidate: Mistake Book (reuses quiz history + progress; no new curriculum data). Write spec in `docs/superpowers/specs/` first.
