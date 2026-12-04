@@ -1,5 +1,5 @@
 # Handoff
-Updated: 2026-12-04 by Claude Code (Opus 5.5), smart selection merged and pushed
+Updated: 2026-12-04 by Claude Code (Opus 5.5), queued styled dropdown task
 ## Goal
 Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 through V1.4 are done and content-reviewed. Current: V1.5 mobile-first UI/UX redesign.
 ## Done
@@ -23,10 +23,11 @@ Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 throug
 - PWA update prompt on phones merged to main (85863d6): `src/features/pwa/updateChecks.js` calls `registration.update()` when the app returns to the foreground (min 5 min gap), when back online, and hourly; wired via `onRegisteredSW` in `PwaStatus`. Prompt "Versi baru tersedia" sits at the top on phones, bottom-right from `sm`.
 - Smart selection Tahap A merged to main (51c424f; plan `docs/superpowers/plans/2026-12-04-smart-selection.md`): `src/services/recentItems.js` (last 80 shown items in localStorage, `selectFreshItems`) used by flashcards and kana practice; list order Kurikulum/Acak (+Belum dipelajari for Kosakata) via `useListOrder`; mission tasks link to chosen items (`missions/services/missionItems.js`); Kanji/Grammar status via `useItemProgress` + `ItemStatusCard`; kana learned marks persisted (`useKanaLearned`, progress status `learning`).
 ## Next step
-1. Tahap B: content expansion in validated batches (vocab ~300 with 2 examples, kanji ~100, grammar ~50 + exercises); write spec first.
-2. Danar tests on a real phone after deploy: gestures, Shiori icon, update prompt.
-2. Optional: delete merged `codex/*` branches and stale worktrees in `~/.codex/worktrees` (needs Danar's OK).
-3. V2 candidate: Mistake Book (reuses quiz history + progress; no new curriculum data). Write spec in `docs/superpowers/specs/` first.
+1. NEXT (Danar request 2026-12-04): replace native `<select>` dropdowns with a styled picker (Sheet on mobile, popover on desktop; keyboard + screen reader support) in `KanaWritingPage.jsx` (character picker), `VocabularyFilters.jsx`, `GrammarFilters.jsx`, `LearningStatusControl.jsx`. Also sweep other bare controls (native confirm/alert: none found; check checkboxes/inputs) so every small control matches the design.
+2. Tahap B: content expansion in validated batches (vocab ~300 with 2 examples, kanji ~100, grammar ~50 + exercises); write spec first.
+3. Danar tests on a real phone after deploy: gestures, Shiori icon, update prompt.
+4. Optional: delete merged `codex/*` branches and stale worktrees in `~/.codex/worktrees` (needs Danar's OK).
+5. V2 candidate: Mistake Book (reuses quiz history + progress; no new curriculum data). Write spec in `docs/superpowers/specs/` first.
 ## Decisions
 - Recent-items cache and list order live in localStorage: non-critical UI memory, not in backups; progress stays in IndexedDB.
 - Phase 5: swipe up = Easy dropped (collides with page scroll on touch); card swipes horizontal only, Easy/Hard stay buttons. Item-to-item swipe moved to Phase 6.
