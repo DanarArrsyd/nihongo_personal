@@ -1,5 +1,5 @@
 # Handoff
-Updated: 2026-12-04 by Claude Code (Opus 5.5), Jalur Belajar merged and pushed
+Updated: 2026-12-04 by Claude Code (Opus 5.5), Tahap B spec drafted
 ## Goal
 Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 through V1.4 are done and content-reviewed. Current: V1.5 mobile-first UI/UX redesign.
 ## Done
@@ -25,7 +25,7 @@ Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 throug
 - Onboarding merged to main (5424eb5; plan `docs/superpowers/plans/2026-12-04-onboarding.md`): `src/features/onboarding/` — `OnboardingProvider` in AppShell (settings key `onboarding`), `WelcomeFlow` (4 steps: welcome, level, daily goal, tour or study), `LayoutTour` (spotlight on `data-tour` nav links, 5 steps), replay "Ulangi panduan" in sidebar and Progres; Beranda daily goal from settings.
 - Jalur Belajar merged to main (14d2988; plan `docs/superpowers/plans/2026-12-04-learning-path.md`): 44 lessons from data order (Hiragana 7, Katakana 7, Dasar N5 1–10 × vocab 10/kanji 6/grammar 3); lesson = study → 10-question check (pass 80%) → result; passing marks items `learning`; soft lock; level picks start chapter.
 ## Next step
-1. Tahap B: content expansion in validated batches (vocab ~300 with 2 examples, kanji ~100, grammar ~50 + exercises); write spec first. New content extends Dasar N5 stages automatically.
+1. Tahap B: spec drafted at `docs/superpowers/specs/2026-12-04-content-expansion-design.md`; waiting for Danar on targets, review per batch, second examples, vocab-only tail stages. Then batch 1 (50 words) with a review sheet in `docs/content-review/`.
 2. Done: styled pickers merged to main (2b71196). `ChoiceChips` for filters and Status belajar, `CharacterPicker` sheet on the writing page; no `<select>` left in src.
 3. Danar tests on a real phone after deploy: gestures, Shiori icon, update prompt.
 4. Optional: delete merged `codex/*` branches and stale worktrees in `~/.codex/worktrees` (needs Danar's OK).
