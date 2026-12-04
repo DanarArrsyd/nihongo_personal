@@ -1,7 +1,7 @@
 # Handoff
-Updated: 2026-12-04 by Claude Code (Opus 5.5), after content review
+Updated: 2026-12-04 by Claude Code (Opus 5.5), V1.5 redesign spec
 ## Goal
-Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 through V1.4 are done and content-reviewed; next is V2.
+Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 through V1.4 are done and content-reviewed. Current: V1.5 mobile-first UI/UX redesign.
 ## Done
 - Milestones 0–16: foundation, Kana, Vocab, Kanji, Grammar, quiz engine, flashcards, IndexedDB persistence, SRS, daily missions, analytics, library, PWA, Vercel deploy (`c982fbc`, `c234ce9`)
 - V1.1 data backup/restore (`7210877`), V1.2 kana writing (`7ed2405`), V1.3 practice variety (`99dce02`), PWA stale asset fix (`616a46e`)
@@ -10,11 +10,13 @@ Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 throug
 - V1.4 content review (`4e41b73`, merged to `main` and pushed): full pass over 100 vocab, 60 kanji, 30 grammar + 36 completion exercises. Kanji strokes/readings all correct. Fixed: katakana loanwords in 6 grammar example readings, 1 ambiguous completion distractor (家の駅), 2 Indonesian vocab translations.
 - Verified 2026-12-04: lint clean, 463/463 tests pass, build OK
 ## In progress
-- None
+- V1.5 redesign spec on branch `feat/v1-5-mobile-redesign`: `docs/superpowers/specs/2026-12-04-v1-5-mobile-redesign-design.md`. Waiting for Danar's approval; no UI code changed yet.
 ## Next step
-1. Optional: delete merged `codex/*` branches and stale worktrees in `~/.codex/worktrees` (needs Danar's OK).
-2. V2 candidate: Mistake Book (reuses quiz history + progress; no new curriculum data). Write spec in `docs/superpowers/specs/` first.
+1. After spec approval: write the Phase 1 (Foundation) implementation plan, then build phase by phase (8 phases listed in the spec).
+2. Optional: delete merged `codex/*` branches and stale worktrees in `~/.codex/worktrees` (needs Danar's OK).
+3. V2 candidate: Mistake Book (reuses quiz history + progress; no new curriculum data). Write spec in `docs/superpowers/specs/` first.
 ## Decisions
+- V1.5 redesign: keep AGENTS.md palette and fonts; mobile bottom tab bar (Beranda, Belajar, Latihan, Review, Progres); all UI copy Indonesian; gestures + calm motion + focus sessions + calm motivation; no new deps.
 - Static learning data in `src/data/*.json`; user data only in IndexedDB. Never change existing item IDs (progress keys depend on them).
 - SRS logic stays in `src/services/srs.js`, decoupled from UI so FSRS can replace it later.
 - Kana strokes from KanjiVG, kanji readings from KANJIDIC2 (see THIRD_PARTY_NOTICES.md).
