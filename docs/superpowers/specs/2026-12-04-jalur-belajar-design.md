@@ -1,6 +1,6 @@
 # Jalur Belajar (Learning Path) — Design
 
-Status: draft, waiting for Danar's approval.
+Status: approved 2026-12-04 (soft lock, 80% pass mark, interleaved stages).
 
 ## Problem
 

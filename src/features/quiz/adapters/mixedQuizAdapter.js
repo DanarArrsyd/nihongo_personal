@@ -84,11 +84,12 @@ function createKanaPool(kanaSources, rng) {
   ))
 }
 
-function createVocabularyPool(items, rng) {
+/** Questions for every valid item (or only `targetIds`), with distractors from the whole list. */
+export function createVocabularyPool(items, rng, targetIds) {
   if (!Array.isArray(items)) return []
   const validItems = items.filter((item) => item?.id && item.word && item.reading && item.romaji && item.meaning)
 
-  return validItems.flatMap((item) => {
+  return validItems.filter((item) => !targetIds || targetIds.includes(item.id)).flatMap((item) => {
     const falseTruthItem = selectFalseTruthItem(validItems, item, (candidate) => candidate.meaning, rng)
     const questions = [
       ['multiple_choice', selectDistractors(validItems, item, 'meaning', rng)],
@@ -107,13 +108,14 @@ function createVocabularyPool(items, rng) {
   })
 }
 
-function createKanjiPool(items, rng) {
+/** Questions for every valid item (or only `targetIds`), with distractors from the whole list. */
+export function createKanjiPool(items, rng, targetIds) {
   if (!Array.isArray(items)) return []
   const validItems = items.filter((item) => (
     item?.id && item.kanji && item.meaning?.[0] && item.onyomi?.[0] && Array.isArray(item.kunyomi)
   ))
 
-  return validItems.flatMap((item) => {
+  return validItems.filter((item) => !targetIds || targetIds.includes(item.id)).flatMap((item) => {
     const falseTruthItem = selectFalseTruthItem(validItems, item, (candidate) => candidate.meaning[0], rng)
     const questions = [createKanjiQuestion({ item, type: 'typing', rng })]
     if (falseTruthItem) {
@@ -123,11 +125,12 @@ function createKanjiPool(items, rng) {
   })
 }
 
-function createGrammarPool(items, rng) {
+/** Questions for every valid item (or only `targetIds`), with distractors from the whole list. */
+export function createGrammarPool(items, rng, targetIds) {
   if (!Array.isArray(items)) return []
   const validItems = items.filter((item) => item?.id && item.pattern && item.meaning)
 
-  return validItems.flatMap((item) => {
+  return validItems.filter((item) => !targetIds || targetIds.includes(item.id)).flatMap((item) => {
     const falseTruthItem = selectFalseTruthItem(validItems, item, (candidate) => candidate.meaning, rng)
     const completionIndexes = Array.isArray(item.completionExercises)
       ? item.completionExercises.map((_, index) => index)

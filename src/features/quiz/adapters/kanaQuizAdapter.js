@@ -1,6 +1,6 @@
 import { selectFreshItems, toItemKey } from '../../../services/recentItems.js'
 import { getAllKana, isSupportedScript } from '../../kana/services/kanaData.js'
-import { buildOptions, sampleUnique } from '../services/quizGeneration.js'
+import { buildOptions, sampleUnique, shuffle } from '../services/quizGeneration.js'
 
 const supportedModes = new Set(['recognition', 'reverse', 'typing'])
 
@@ -57,7 +57,7 @@ function createQuestion(item, script, mode, items, rng) {
   return question
 }
 
-export function createKanaQuiz({ script, mode, count = 10, recent = [], rng = Math.random, items } = {}) {
+export function createKanaQuiz({ script, mode, count = 10, recent = [], rng = Math.random, items, targetIds } = {}) {
   if (!isSupportedScript(script) || !supportedModes.has(mode) || !Number.isInteger(count) || count < 1) {
     return []
   }
@@ -65,13 +65,15 @@ export function createKanaQuiz({ script, mode, count = 10, recent = [], rng = Ma
   const sourceItems = items ?? getAllKana(script)
   if (!Array.isArray(sourceItems)) return []
 
-  const selectedItems = selectFreshItems({
-    count,
-    getKey: (item) => toItemKey('kana', `${script}:${item.id}`),
-    items: sourceItems,
-    recent,
-    rng,
-  })
+  const selectedItems = Array.isArray(targetIds)
+    ? shuffle(sourceItems.filter((item) => targetIds.includes(item.id)), rng)
+    : selectFreshItems({
+      count,
+      getKey: (item) => toItemKey('kana', `${script}:${item.id}`),
+      items: sourceItems,
+      recent,
+      rng,
+    })
 
   if (selectedItems.length !== count) return []
 
