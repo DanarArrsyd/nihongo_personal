@@ -1,27 +1,36 @@
-import { ArrowRight, Flame, Sparkles } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import Badge from '../../components/ui/Badge'
-import Button from '../../components/ui/Button'
-import Card from '../../components/ui/Card'
-import ProgressBar from '../../components/ui/ProgressBar'
 import { dashboardData } from '../../data/dashboard/dashboardData'
-import DailyMission from './components/DailyMission'
-import LearningStatistics from './components/LearningStatistics'
-import RecentActivity from './components/RecentActivity'
-import WeeklyActivity from './components/WeeklyActivity'
 import useDailyMission from '../missions/useDailyMission.js'
+import { getMissionGroups, getMissionProgress } from '../missions/services/dailyMission.js'
 import useProgressAnalytics from '../progress/useProgressAnalytics.js'
+import NextActionCard from './components/NextActionCard'
+import RecentActivity from './components/RecentActivity'
+import StatChips from './components/StatChips'
+import TodayGoal from './components/TodayGoal'
+import WeeklyActivity from './components/WeeklyActivity'
+import { formatTodayLabel, getGreeting } from './services/greeting'
+import { getNextAction } from './services/nextAction'
 
 const activityTimeFormatter = new Intl.DateTimeFormat('id-ID', {
-  dateStyle: 'medium',
-  timeStyle: 'short',
+  day: 'numeric',
+  month: 'short',
+  hour: '2-digit',
+  minute: '2-digit',
 })
+
+function getActivityType(session) {
+  if (session.module === 'review') return 'Review'
+  return session.kind === 'quiz' ? 'Latihan' : 'Belajar'
+}
 
 function createDashboardAnalytics(analytics) {
   if (!analytics) {
     return {
       dailyMinutes: 0,
+      dueReviewCount: 0,
       recentActivity: [],
+      sessionsToday: 0,
       statistics: [],
       streak: 0,
       weeklyActivity: [],
@@ -32,18 +41,20 @@ function createDashboardAnalytics(analytics) {
 
   return {
     dailyMinutes: analytics.today.minutes,
+    dueReviewCount: analytics.dueReviewCount,
     recentActivity: analytics.history.slice(0, 3).map((session) => ({
-      detail: `${session.itemCount} item${session.accuracy === null ? '' : ` · ${session.accuracy}% accuracy`}`,
+      detail: `${session.itemCount} item${session.accuracy === null ? '' : ` · akurasi ${session.accuracy}%`}`,
       id: session.id,
       time: activityTimeFormatter.format(new Date(session.date)),
       title: session.label,
-      type: session.module === 'review' ? 'Review' : (session.kind === 'quiz' ? 'Practice' : 'Learn'),
+      type: getActivityType(session),
     })),
+    sessionsToday: analytics.today.sessions ?? 0,
     statistics: [
-      { id: 'vocabulary', label: 'Vocabulary mastered', value: moduleById.vocabulary.mastered },
-      { id: 'kanji', label: 'Kanji mastered', value: moduleById.kanji.mastered },
-      { id: 'grammar', label: 'Grammar mastered', value: moduleById.grammar.mastered },
-      { id: 'reviews', label: 'Reviews due today', value: analytics.dueReviewCount },
+      { id: 'vocabulary', japanese: '言葉', label: 'Kosakata dikuasai', value: moduleById.vocabulary.mastered, to: '/learn/vocabulary' },
+      { id: 'kanji', japanese: '漢字', label: 'Kanji dikuasai', value: moduleById.kanji.mastered, to: '/learn/kanji' },
+      { id: 'grammar', japanese: '文法', label: 'Pola tata bahasa', value: moduleById.grammar.mastered, to: '/learn/grammar' },
+      { id: 'reviews', japanese: '復習', label: 'Review jatuh tempo', value: analytics.dueReviewCount, to: '/review' },
     ],
     streak: analytics.streak.current,
     weeklyActivity: analytics.weeklyActivity,
@@ -56,75 +67,67 @@ export default function DashboardPage() {
   const dailyMission = useDailyMission()
   const progressAnalytics = useProgressAnalytics()
   const dashboardAnalytics = createDashboardAnalytics(progressAnalytics.analytics)
-  const goalPercentage = Math.min(100, Math.round((dashboardAnalytics.dailyMinutes / dailyGoal.target) * 100))
+  const now = new Date()
+  const greeting = getGreeting(now)
 
-  async function openMission() {
-    if (dailyMission.mission?.status === 'not_started') {
+  const mission = dailyMission.status === 'ready' ? dailyMission.mission : null
+  const missionProgress = mission ? getMissionProgress(mission) : null
+  const action = getNextAction({
+    dueReviewCount: dashboardAnalytics.dueReviewCount,
+    mission,
+    missionProgress,
+  })
+
+  async function handleAction() {
+    if (action.kind !== 'mission') {
+      navigate(action.to, { viewTransition: true })
+      return
+    }
+
+    if (mission.status === 'not_started') {
       const started = await dailyMission.start()
       if (!started) return
     }
 
-    navigate('/mission')
+    navigate('/mission', { viewTransition: true })
   }
 
   return (
-    <div className="page-frame dashboard-page">
-      <Card className="relative overflow-hidden p-0 sm:p-0">
-        <div className="absolute inset-y-0 right-0 hidden w-[34%] bg-paper-deep/70 xl:block" aria-hidden="true" />
-        <div className="relative grid min-w-0 gap-8 p-5 sm:p-8 xl:grid-cols-[minmax(0,1fr)_auto] xl:items-center xl:p-10">
-          <div className="min-w-0 max-w-2xl">
-            <div className="flex flex-wrap items-center gap-3">
-              <Badge variant="accent">{profile.level}</Badge>
-              <span className="flex items-center gap-1.5 text-xs font-semibold text-ink-muted">
-                <Sparkles aria-hidden="true" size={14} className="text-gold" />
-                Today’s study
-              </span>
-            </div>
-            <h1 aria-label="Dashboard" className="mt-6 break-words font-japanese text-[clamp(1.45rem,7vw,2.75rem)] font-semibold tracking-[-0.04em] text-ink">
-              {profile.greeting}
-            </h1>
-            <p className="mt-3 text-base text-ink-muted">{profile.welcome}</p>
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <Button onClick={() => navigate('/learn')}>
-                Continue learning
-                <ArrowRight aria-hidden="true" size={17} />
-              </Button>
-              <div className="flex items-center gap-2 text-sm text-ink-muted">
-                <Flame aria-hidden="true" size={17} className="text-accent" />
-                <span><strong className="font-semibold text-ink">{dashboardAnalytics.streak} days</strong> current streak</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="relative z-10 flex min-w-0 flex-col items-start gap-5 min-[360px]:flex-row min-[360px]:items-center sm:max-w-md xl:min-w-64 xl:justify-center">
-            <div
-              className="goal-enso"
-              style={{ '--goal-progress': `${goalPercentage * 3.6}deg` }}
-              aria-hidden="true"
-            >
-              <span className="text-2xl font-semibold tracking-[-0.04em] text-ink">{dashboardAnalytics.dailyMinutes}</span>
-              <span className="text-[0.62rem] font-bold tracking-[0.12em] text-ink-muted uppercase">minutes</span>
-            </div>
-            <div className="w-full min-w-0 flex-1 min-[360px]:min-w-32 xl:max-w-36">
-              <ProgressBar label="Daily goal" value={goalPercentage} />
-              <p className="mt-2 text-xs text-ink-muted">{dashboardAnalytics.dailyMinutes} / {dailyGoal.target} {dailyGoal.unit}</p>
-            </div>
-          </div>
+    <div className="page-frame dashboard-page pt-6 sm:pt-10">
+      <header className="animate-fade-up">
+        <h1 className="sr-only">Beranda</h1>
+        <div className="flex flex-wrap items-center gap-2">
+          <p className="text-sm text-ink-muted first-letter:uppercase">{formatTodayLabel(now)}</p>
+          <Badge variant="accent">{profile.level}</Badge>
         </div>
-      </Card>
+        <p lang="ja" className="mt-3 font-japanese text-[clamp(1.6rem,7vw,2.5rem)] leading-tight font-semibold tracking-[-0.03em] text-ink">
+          {greeting.japanese}
+        </p>
+        <p className="mt-1 text-base text-ink-muted">{greeting.meaning}. Siap belajar hari ini?</p>
+      </header>
 
-      <div className="mt-6 grid gap-6 xl:grid-cols-12">
-        <div className="xl:col-span-7">
-          <DailyMission
-            mission={dailyMission.mission}
-            status={dailyMission.status}
-            onOpen={openMission}
+      <div className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-4 sm:gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:items-start">
+        <div className="min-w-0 space-y-4 sm:space-y-5">
+          <NextActionCard
+            action={action}
+            groups={mission ? getMissionGroups(mission) : null}
+            missionCompleted={mission?.status === 'completed'}
+            missionStatus={dailyMission.status}
+            onAction={handleAction}
             onRetry={dailyMission.retry}
           />
+          <WeeklyActivity activity={dashboardAnalytics.weeklyActivity} />
         </div>
-        <div className="xl:col-span-5"><LearningStatistics statistics={dashboardAnalytics.statistics} /></div>
-        <div className="xl:col-span-7"><WeeklyActivity activity={dashboardAnalytics.weeklyActivity} /></div>
-        <div className="xl:col-span-5"><RecentActivity activities={dashboardAnalytics.recentActivity} /></div>
+        <div className="min-w-0 space-y-4 sm:space-y-5">
+          <TodayGoal
+            goal={dailyGoal}
+            minutes={dashboardAnalytics.dailyMinutes}
+            sessions={dashboardAnalytics.sessionsToday}
+            streak={dashboardAnalytics.streak}
+          />
+          <StatChips statistics={dashboardAnalytics.statistics} />
+          <RecentActivity activities={dashboardAnalytics.recentActivity} />
+        </div>
       </div>
     </div>
   )

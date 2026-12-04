@@ -150,15 +150,15 @@ export function getMissionGroups(mission) {
     },
     {
       id: 'learn',
-      label: 'Learn',
+      label: 'Belajar',
       description: 'Tambah materi baru dalam porsi kecil.',
       completed: learnTasks.every((task) => task.completed),
       items: learnTasks,
     },
     {
       id: 'practice',
-      label: 'Practice',
-      description: 'Tutup sesi dengan active recall.',
+      label: 'Latihan',
+      description: 'Tutup dengan latihan mengingat aktif.',
       completed: Boolean(getTask('practice')?.completed),
       items: [getTask('practice')].filter(Boolean),
     },

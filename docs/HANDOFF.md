@@ -1,5 +1,5 @@
 # Handoff
-Updated: 2026-12-04 by Claude Code (Opus 5.5), V1.5 Phase 2 done
+Updated: 2026-12-04 by Claude Code (Opus 5.5), V1.5 Phase 3 done
 ## Goal
 Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 through V1.4 are done and content-reviewed. Current: V1.5 mobile-first UI/UX redesign.
 ## Done
@@ -8,13 +8,14 @@ Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 throug
 - V1.4 content expansion (merged in `0c876ad`): vocab 100 (`42df9ed`), kanji 60 (`40a1709`), grammar 30 patterns + 36 completion exercises (`741a2e3`)
 - Housekeeping merged into `main` (`f002534`): version 1.4.0, README deployment/docs links, this file. Pushed to origin (`c39e4bd`).
 - V1.4 content review (`4e41b73`, merged to `main` and pushed): full pass over 100 vocab, 60 kanji, 30 grammar + 36 completion exercises. Kanji strokes/readings all correct. Fixed: katakana loanwords in 6 grammar example readings, 1 ambiguous completion distractor (家の駅), 2 Indonesian vocab translations.
-- Verified 2026-12-04 after Phase 2: lint clean, 484/484 tests pass, build OK; shell checked in browser at 375px, 768px, 1280px.
+- Verified 2026-12-04 after Phase 3: lint clean, 494/494 tests pass, build OK; Beranda checked in browser at 375px and 1280px (no horizontal overflow).
 ## In progress
 - V1.5 redesign on branch `feat/v1-5-mobile-redesign` (spec approved: `docs/superpowers/specs/2026-12-04-v1-5-mobile-redesign-design.md`).
 - Phase 1 Foundation done (plan: `docs/superpowers/plans/2026-12-04-v1-5-phase-1-foundation.md`): motion tokens/keyframes + `pt-safe`/`pb-safe` in `src/styles/index.css`; `useReducedMotion`; Button `size`/`block`; ProgressBar `tone`/`hideValue`; new TopBar, Sheet, SegmentedControl, ProgressRing (`src/components/ui/`), ToastProvider/useToast (`src/components/feedback/`, mounted in `main.jsx`). Not used by pages yet.
 - Phase 2 Shell done (plan: `docs/superpowers/plans/2026-12-04-v1-5-phase-2-shell.md`): mobile BottomTabBar (Beranda, Belajar, Latihan, Review, Progres) with due-review badge (`useDueReviewCount`), MobileTopBar (brand + Pustaka search), Indonesian sidebar with primary/secondary groups, view transitions, `--toast-offset`/tab-bar spacing in CSS. Hamburger drawer (`MobileHeader`) removed. Nav config: `primaryNavigation`/`secondaryNavigation` in `src/config/navigation.js`.
+- Phase 3 Beranda done (plan: `docs/superpowers/plans/2026-12-04-v1-5-phase-3-beranda.md`): time-based greeting (`dashboard/services/greeting.js`), next-action hero (`nextAction.js`: mission → due reviews → learn) with mission stepper and 完了 stamp, TodayGoal ring + streak, StatChips links, compact weekly strip, recent activity. Mission group labels now Review/Belajar/Latihan. Old DailyMission/LearningStatistics/SectionHeading and `.goal-enso` CSS removed.
 ## Next step
-1. Phase 3 Beranda: write plan, then rebuild the dashboard (next-action hero, mission stepper, stat chips, weekly strip) with Indonesian copy and motivation moments (streak, goal ring, hanko stamp).
+1. Phase 4 Focus sessions: write plan, then a shared full-screen session layout (close + progress on top, answers in thumb zone, exit confirmation sheet, answer feedback animation, summary screen) for Mixed Quiz, Flashcards, Review, Kana practice, and Mission; hide the tab bar inside sessions.
 2. Optional: delete merged `codex/*` branches and stale worktrees in `~/.codex/worktrees` (needs Danar's OK).
 3. V2 candidate: Mistake Book (reuses quiz history + progress; no new curriculum data). Write spec in `docs/superpowers/specs/` first.
 ## Decisions

@@ -58,7 +58,7 @@ function renderRoute(path) {
 
 describe('application routes', () => {
   it.each([
-    ['/', 'Dashboard'],
+    ['/', 'Beranda'],
     ['/learn', 'Learn'],
     ['/practice', 'Practice'],
     ['/review', 'Review'],
@@ -118,6 +118,6 @@ describe('application routes', () => {
 
     expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('link', { name: 'Back to dashboard' }))
-    expect(screen.getByRole('heading', { name: 'Dashboard', level: 1 })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Beranda', level: 1 })).toBeInTheDocument()
   })
 })

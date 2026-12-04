@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { clampProgress } from '../../utils/progress'
 
 const tones = {
@@ -9,12 +10,31 @@ const tones = {
 /**
  * Circular progress with an accessible progressbar role.
  * `children` renders in the centre, for example a number and unit.
+ * `animateOnMount` draws the ring from 0 on first render; later changes always animate.
  */
-export default function ProgressRing({ children, label, size = 120, strokeWidth = 10, tone = 'accent', value = 0 }) {
+export default function ProgressRing({
+  animateOnMount = false,
+  children,
+  label,
+  size = 120,
+  strokeWidth = 10,
+  tone = 'accent',
+  trackClassName = 'stroke-paper-deep',
+  value = 0,
+}) {
   const safeValue = clampProgress(value)
+  const [hasMounted, setHasMounted] = useState(!animateOnMount)
+
+  useEffect(() => {
+    if (hasMounted) return undefined
+    const frame = requestAnimationFrame(() => setHasMounted(true))
+    return () => cancelAnimationFrame(frame)
+  }, [hasMounted])
+
+  const drawnValue = hasMounted ? safeValue : 0
   const radius = (size - strokeWidth) / 2
   const circumference = 2 * Math.PI * radius
-  const offset = circumference * (1 - safeValue / 100)
+  const offset = circumference * (1 - drawnValue / 100)
 
   return (
     <div
@@ -33,7 +53,7 @@ export default function ProgressRing({ children, label, size = 120, strokeWidth 
           r={radius}
           fill="none"
           strokeWidth={strokeWidth}
-          className="stroke-paper-deep"
+          className={trackClassName}
         />
         <circle
           cx={size / 2}

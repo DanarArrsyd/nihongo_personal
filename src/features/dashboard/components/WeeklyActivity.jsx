@@ -1,40 +1,40 @@
-import Card from '../../../components/ui/Card'
-import SectionHeading from './SectionHeading'
-
 export default function WeeklyActivity({ activity }) {
   const maxMinutes = Math.max(...activity.map((entry) => entry.minutes), 1)
   const totalMinutes = activity.reduce((total, entry) => total + entry.minutes, 0)
+  const lastIndex = activity.length - 1
 
   return (
-    <figure aria-label="Weekly learning activity">
-      <Card>
-        <SectionHeading
-          eyebrow="Last 7 days"
-          title="Weekly activity"
-          trailing={
-            <p className="text-right">
-              <span className="block text-lg font-semibold tabular-nums text-ink">{totalMinutes}</span>
-              <span className="text-[0.65rem] font-bold tracking-[0.12em] text-ink-muted uppercase">minutes</span>
-            </p>
-          }
-        />
-        <div className="mt-8 grid h-52 grid-cols-7 items-end gap-1.5 sm:gap-4">
-          {activity.map((entry) => (
-            <div key={entry.day} className="flex h-full flex-col justify-end gap-3 text-center">
-              <div className="group relative flex flex-1 items-end justify-center rounded-t-lg bg-paper-deep/70">
-                <span className="sr-only">{entry.minutes} minutes</span>
-                <div
-                  className="w-full rounded-t-lg bg-matcha transition-[height,background-color] duration-300 group-hover:bg-[#62795A] motion-reduce:transition-none"
-                  style={{ height: `${Math.max(12, (entry.minutes / maxMinutes) * 100)}%` }}
-                  aria-hidden="true"
+    <figure aria-label="Aktivitas 7 hari terakhir" className="rounded-3xl border border-border bg-surface p-5">
+      <div className="flex items-baseline justify-between">
+        <figcaption className="text-sm font-semibold text-ink">7 hari terakhir</figcaption>
+        <p className="text-xs text-ink-muted">
+          <span className="text-base font-semibold tabular-nums text-ink">{totalMinutes}</span> menit
+        </p>
+      </div>
+      <ol className="mt-4 grid h-24 grid-cols-7 items-end gap-2">
+        {activity.map((entry, index) => {
+          const isToday = index === lastIndex
+
+          return (
+            <li key={entry.date ?? entry.day} className="flex h-full flex-col items-center justify-end gap-1.5">
+              <span className="sr-only">
+                {entry.day}: {entry.minutes} menit
+              </span>
+              <span aria-hidden="true" className="flex w-full flex-1 items-end rounded-md bg-paper-deep/70">
+                <span
+                  className={`block w-full rounded-md transition-[height] duration-500 ease-out-soft motion-reduce:transition-none ${
+                    isToday ? 'bg-accent' : 'bg-matcha'
+                  } ${entry.minutes === 0 ? 'opacity-30' : ''}`}
+                  style={{ height: `${Math.max(8, (entry.minutes / maxMinutes) * 100)}%` }}
                 />
-              </div>
-              <span className="text-[0.68rem] font-semibold text-ink-muted">{entry.day}</span>
-            </div>
-          ))}
-        </div>
-        <figcaption className="sr-only">Minutes studied each day during the last seven days.</figcaption>
-      </Card>
+              </span>
+              <span aria-hidden="true" className={`text-[0.65rem] font-semibold ${isToday ? 'text-accent' : 'text-ink-muted'}`}>
+                {entry.day}
+              </span>
+            </li>
+          )
+        })}
+      </ol>
     </figure>
   )
 }
