@@ -5,7 +5,7 @@ export default function NavigationLinks({ dueReviewCount = 0, items, label }) {
   return (
     <nav aria-label={label}>
       <ul className="flex flex-col gap-1">
-        {items.map(({ badge, icon: Icon, label: itemLabel, path }) => {
+        {items.map(({ badge, icon: Icon, label: itemLabel, path, tourId }) => {
           const badgeCount = badge === 'dueReviews' ? dueReviewCount : 0
 
           return (
@@ -14,6 +14,7 @@ export default function NavigationLinks({ dueReviewCount = 0, items, label }) {
                 to={path}
                 end={path === '/'}
                 viewTransition
+                data-tour={tourId}
                 aria-label={badgeCount > 0 ? `${itemLabel}, ${badgeCount} jatuh tempo` : undefined}
                 className={({ isActive }) =>
                   `group flex min-h-11 items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-[background-color,color] duration-150 ease-out-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${

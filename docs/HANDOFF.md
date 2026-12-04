@@ -1,5 +1,5 @@
 # Handoff
-Updated: 2026-12-04 by Claude Code (Opus 5.5), styled pickers merged and pushed
+Updated: 2026-12-04 by Claude Code (Opus 5.5), onboarding on branch
 ## Goal
 Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 through V1.4 are done and content-reviewed. Current: V1.5 mobile-first UI/UX redesign.
 ## Done
@@ -22,12 +22,14 @@ Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 throug
 - Rebrand to Shiori (栞) merged to main (66b9b94): Brand/top bar, title, `lang="id"`, PWA manifest + shortcuts, 栞 hanko icons (SVG in `public/`, PNGs rendered with ImageMagick draw primitives), backup filename `shiori-cadangan-*.json`, docs + AGENTS.md Brand section. DB name, backup format, package name, and URL stay `nihongo-personal`.
 - PWA update prompt on phones merged to main (85863d6): `src/features/pwa/updateChecks.js` calls `registration.update()` when the app returns to the foreground (min 5 min gap), when back online, and hourly; wired via `onRegisteredSW` in `PwaStatus`. Prompt "Versi baru tersedia" sits at the top on phones, bottom-right from `sm`.
 - Smart selection Tahap A merged to main (51c424f; plan `docs/superpowers/plans/2026-12-04-smart-selection.md`): `src/services/recentItems.js` (last 80 shown items in localStorage, `selectFreshItems`) used by flashcards and kana practice; list order Kurikulum/Acak (+Belum dipelajari for Kosakata) via `useListOrder`; mission tasks link to chosen items (`missions/services/missionItems.js`); Kanji/Grammar status via `useItemProgress` + `ItemStatusCard`; kana learned marks persisted (`useKanaLearned`, progress status `learning`).
+- Onboarding (branch `feat/onboarding`, plan `docs/superpowers/plans/2026-12-04-onboarding.md`): `src/features/onboarding/` — `OnboardingProvider` in AppShell (settings key `onboarding`), `WelcomeFlow` (4 steps: welcome, level, daily goal, tour or study), `LayoutTour` (spotlight on `data-tour` nav links, 5 steps), replay "Ulangi panduan" in sidebar and Progres; Beranda daily goal from settings.
 ## Next step
-1. Done: styled pickers merged to main (2b71196). `ChoiceChips` for filters and Status belajar, `CharacterPicker` sheet on the writing page; no `<select>` left in src.
-2. Tahap B: content expansion in validated batches (vocab ~300 with 2 examples, kanji ~100, grammar ~50 + exercises); write spec first.
-3. Danar tests on a real phone after deploy: gestures, Shiori icon, update prompt.
-4. Optional: delete merged `codex/*` branches and stale worktrees in `~/.codex/worktrees` (needs Danar's OK).
-5. V2 candidate: Mistake Book (reuses quiz history + progress; no new curriculum data). Write spec in `docs/superpowers/specs/` first.
+1. Ask Danar to merge/push `feat/onboarding`. Then Jalur Belajar spec (structured course units) before Tahap B content.
+2. Done: styled pickers merged to main (2b71196). `ChoiceChips` for filters and Status belajar, `CharacterPicker` sheet on the writing page; no `<select>` left in src.
+3. Tahap B: content expansion in validated batches (vocab ~300 with 2 examples, kanji ~100, grammar ~50 + exercises); write spec first.
+4. Danar tests on a real phone after deploy: gestures, Shiori icon, update prompt.
+5. Optional: delete merged `codex/*` branches and stale worktrees in `~/.codex/worktrees` (needs Danar's OK).
+6. V2 candidate: Mistake Book (reuses quiz history + progress; no new curriculum data). Write spec in `docs/superpowers/specs/` first.
 ## Decisions
 - Recent-items cache and list order live in localStorage: non-critical UI memory, not in backups; progress stays in IndexedDB.
 - Phase 5: swipe up = Easy dropped (collides with page scroll on touch); card swipes horizontal only, Easy/Hard stay buttons. Item-to-item swipe moved to Phase 6.

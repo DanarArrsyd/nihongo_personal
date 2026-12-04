@@ -10,11 +10,11 @@ import {
 
 /** The five main destinations: bottom tabs on mobile, first group in the desktop sidebar. */
 export const primaryNavigation = [
-  { label: 'Beranda', path: '/', icon: House },
-  { label: 'Belajar', path: '/learn', icon: GraduationCap },
-  { label: 'Latihan', path: '/practice', icon: Dumbbell },
-  { label: 'Review', path: '/review', icon: RotateCcw, badge: 'dueReviews' },
-  { label: 'Progres', path: '/progress', icon: BarChart3 },
+  { label: 'Beranda', path: '/', icon: House, tourId: 'home' },
+  { label: 'Belajar', path: '/learn', icon: GraduationCap, tourId: 'learn' },
+  { label: 'Latihan', path: '/practice', icon: Dumbbell, tourId: 'practice' },
+  { label: 'Review', path: '/review', icon: RotateCcw, badge: 'dueReviews', tourId: 'review' },
+  { label: 'Progres', path: '/progress', icon: BarChart3, tourId: 'progress' },
 ]
 
 /** Desktop sidebar only. On mobile, Pustaka sits in the header and backup lives inside Progres. */

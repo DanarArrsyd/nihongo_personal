@@ -8,7 +8,7 @@ export default function BottomTabBar({ dueReviewCount = 0 }) {
       className="bottom-tab-bar pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-border/80 bg-surface/95 backdrop-blur-md lg:hidden"
     >
       <ul className="mx-auto grid h-16 max-w-xl grid-cols-5">
-        {primaryNavigation.map(({ badge, icon: Icon, label, path }) => {
+        {primaryNavigation.map(({ badge, icon: Icon, label, path, tourId }) => {
           const badgeCount = badge === 'dueReviews' ? dueReviewCount : 0
 
           return (
@@ -17,6 +17,7 @@ export default function BottomTabBar({ dueReviewCount = 0 }) {
                 to={path}
                 end={path === '/'}
                 viewTransition
+                data-tour={tourId}
                 aria-label={badgeCount > 0 ? `${label}, ${badgeCount} jatuh tempo` : label}
                 className="group flex h-full flex-col items-center justify-center gap-1 text-[0.68rem] font-semibold focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-accent"
               >
