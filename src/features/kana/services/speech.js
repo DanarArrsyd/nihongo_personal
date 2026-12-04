@@ -1,4 +1,4 @@
-const unavailableMessage = 'Japanese pronunciation is not available in this browser.'
+const unavailableMessage = 'Pelafalan bahasa Jepang belum tersedia di browser ini.'
 
 export function speakJapanese(text) {
   const engine = globalThis.speechSynthesis

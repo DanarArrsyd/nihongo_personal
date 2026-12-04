@@ -6,8 +6,10 @@ Production: [nihongopersonal.vercel.app](https://nihongopersonal.vercel.app)
 
 ## Current features
 
-- Responsive application shell for desktop, tablet, and smartphone
-- Dashboard with structured study overview data
+- Mobile-first layout (V1.5): bottom tab bar on phones, sidebar on desktop, all UI copy in Indonesian
+- Beranda with one next action, daily goal ring, streak, and weekly activity
+- Full-screen focus sessions for quizzes, flashcards, review, and kana writing
+- Touch gestures: swipe flashcards to rate (right = Good, left = Again), swipe between detail items and kana groups, drag sheets down to close; every gesture has a button alternative
 - Complete shared Hiragana and Katakana learning architecture
 - Kana recognition, reverse-recognition, and typing practice
 - Curated N5 vocabulary collection with 100 structured entries and Indonesian meanings
@@ -112,7 +114,7 @@ npm run build
 - [Contributor instructions](AGENTS.md)
 - [Agent handoff and current status](docs/HANDOFF.md)
 - [Third-party notices](THIRD_PARTY_NOTICES.md)
-- Milestone designs: [`docs/superpowers/specs/`](docs/superpowers/specs/) (Milestones 1 and 3–9)
-- Milestone implementation plans: [`docs/superpowers/plans/`](docs/superpowers/plans/) (Milestones 1 and 3–9)
+- Milestone designs: [`docs/superpowers/specs/`](docs/superpowers/specs/) (Milestones 1 and 3–9, V1.5 redesign)
+- Milestone implementation plans: [`docs/superpowers/plans/`](docs/superpowers/plans/) (Milestones 1 and 3–9, V1.5 phases 1–8)
 
 Milestones 10 to V1.4 have no separate spec files; their scope and acceptance criteria are recorded in [`ROADMAP.md`](ROADMAP.md).

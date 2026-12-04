@@ -18,7 +18,7 @@ const tableLabels = {
   studySessions: 'Sesi belajar',
   favorites: 'Favorit',
   settings: 'Pengaturan',
-  dailyMissions: 'Daily Mission',
+  dailyMissions: 'Misi harian',
 }
 
 const dateFormatter = new Intl.DateTimeFormat('id-ID', {
@@ -183,7 +183,7 @@ export default function DataSafetyPage({
           </span>
           <h2 id="export-heading" className="mt-5 text-2xl font-semibold tracking-[-0.035em] text-ink">Unduh backup</h2>
           <p className="mt-2 text-sm leading-6 text-ink-muted">
-            Simpan progress, review, quiz, sesi belajar, favorit, pengaturan, dan Daily Mission dalam satu file JSON.
+            Simpan progres, review, quiz, sesi belajar, favorit, pengaturan, dan misi harian dalam satu file JSON.
           </p>
           <Button className="mt-7 w-full sm:w-auto" disabled={isBusy} onClick={exportBackup}>
             <Download aria-hidden="true" size={17} /> {isBusy ? 'Memproses…' : 'Unduh backup sekarang'}
@@ -196,7 +196,7 @@ export default function DataSafetyPage({
           </span>
           <h2 id="restore-heading" className="mt-5 text-2xl font-semibold tracking-[-0.035em] text-ink">Pulihkan data</h2>
           <p className="mt-2 text-sm leading-6 text-ink-muted">
-            File diperiksa sebelum restore. Data browser saat ini baru diganti setelah Anda mengonfirmasi.
+            File diperiksa sebelum restore. Data browser saat ini baru diganti setelah kamu mengonfirmasi.
           </p>
 
           <input

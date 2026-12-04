@@ -852,6 +852,20 @@ Document editorial conventions and validate schema, legacy compatibility, relati
 
 ---
 
+# V1.5 — MOBILE-FIRST REDESIGN
+
+Goal:
+
+Rebuild the interface mobile-first with calm interaction, keeping the palette, data, and learning logic unchanged.
+
+Implemented in eight phases (spec: `docs/superpowers/specs/2026-12-04-v1-5-mobile-redesign-design.md`):
+
+Foundation (motion tokens, sheet, toast, top bar, progress ring), shell (bottom tab bar with due-review badge, Indonesian navigation), Beranda (next action, daily goal, streak), focus sessions, gestures, Belajar and Pustaka (sticky search, filter sheets, swipe paging), Latihan and Progres (quick starts, setup sheet, collapsible analytics), polish (Indonesian copy, accessibility pass, docs).
+
+No new dependencies; every gesture has a button alternative; motion respects reduced-motion settings.
+
+---
+
 # FUTURE V2
 
 Sentence Builder

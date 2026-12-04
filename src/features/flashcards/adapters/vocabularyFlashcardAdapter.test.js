@@ -25,7 +25,7 @@ describe('createVocabularyFlashcard', () => {
       id: 'flashcard-vocabulary-n5-vocab-001',
       source: { module: 'vocabulary', itemId: 'n5-vocab-001' },
       front: {
-        eyebrow: 'Vocabulary',
+        eyebrow: 'Kosakata',
         primary: { text: '食べる', lang: 'ja' },
         hint: 'Ingat bacaan dan artinya.',
       },
@@ -60,7 +60,7 @@ describe('createVocabularyFlashcard', () => {
       id: 'flashcard-vocabulary-n5-vocab-001',
       source: { module: 'vocabulary', itemId: 'n5-vocab-001' },
       front: {
-        eyebrow: 'Vocabulary',
+        eyebrow: 'Kosakata',
         primary: { text: '食べる', lang: 'ja' },
         hint: 'Ingat bacaan dan artinya.',
       },

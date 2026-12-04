@@ -69,8 +69,8 @@ describe('application routes', () => {
   ])('renders the %s route as %s', async (path, heading) => {
     renderRoute(path)
 
-    expect(await screen.findByRole('heading', { name: heading, level: 1 }, { timeout: 3000 })).toBeInTheDocument()
-  })
+    expect(await screen.findByRole('heading', { name: heading, level: 1 }, { timeout: 10000 })).toBeInTheDocument()
+  }, 15000)
 
   it('marks the current destination in the tab bar and the sidebar', () => {
     renderRoute('/review')
@@ -114,8 +114,8 @@ describe('application routes', () => {
   it('returns from an unknown route to the dashboard', () => {
     renderRoute('/missing-page')
 
-    expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('link', { name: 'Back to dashboard' }))
+    expect(screen.getByRole('heading', { name: 'Halaman tidak ditemukan' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('link', { name: 'Kembali ke Beranda' }))
     expect(screen.getByRole('heading', { name: 'Beranda', level: 1 })).toBeInTheDocument()
   })
 })

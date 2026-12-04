@@ -58,7 +58,7 @@ export default function DailyMissionPage({ useMission = useDailyMission }) {
   if (dailyMission.status === 'loading') {
     return (
       <div className="page-frame max-w-6xl">
-        <LoadingState label="Memuat Daily Mission" />
+        <LoadingState label="Memuat misi harian" />
       </div>
     )
   }
@@ -67,7 +67,7 @@ export default function DailyMissionPage({ useMission = useDailyMission }) {
     return (
       <div className="page-frame max-w-6xl">
         <Card>
-          <h1 className="text-2xl font-semibold text-ink">Daily Mission belum tersedia</h1>
+          <h1 className="text-2xl font-semibold text-ink">Misi harian belum tersedia</h1>
           <p className="mt-3 text-sm leading-6 text-ink-muted">
             Penyimpanan lokal belum dapat menyiapkan misi hari ini.
           </p>
@@ -98,8 +98,8 @@ export default function DailyMissionPage({ useMission = useDailyMission }) {
               {statusLabel(mission.status)}
             </span>
           </div>
-          <h1 className="mt-4 text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl">
-            Daily Mission
+          <h1 className="mt-3 text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">
+            Misi harian
           </h1>
           <p className="mt-3 text-sm text-ink-muted">{formatMissionDate(mission.date)}</p>
         </div>
@@ -126,7 +126,7 @@ export default function DailyMissionPage({ useMission = useDailyMission }) {
           <div>
             <h2 className="text-xl font-semibold text-ink">Mulai dari langkah pertama</h2>
             <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-muted">
-              Progres tersimpan di perangkat ini. Anda dapat berhenti dan melanjutkan lagi hari ini.
+              Progres tersimpan di perangkat ini. Kamu bisa berhenti dan lanjut lagi hari ini.
             </p>
           </div>
           <Button disabled={starting} onClick={startMission}>
@@ -156,7 +156,7 @@ export default function DailyMissionPage({ useMission = useDailyMission }) {
                     Target: <strong className="font-semibold text-ink">{task.target} {task.unit}</strong>
                   </p>
                   {task.itemIds.length > 0 ? (
-                    <p className="mt-1 text-xs text-ink-muted">Materi dipilih dari progres lokal Anda.</p>
+                    <p className="mt-1 text-xs text-ink-muted">Materi dipilih dari progres lokalmu.</p>
                   ) : null}
                 </div>
 

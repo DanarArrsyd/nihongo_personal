@@ -192,12 +192,12 @@ describe('VocabularySessionProvider', () => {
 
     renderProvider(stores)
 
-    expect(screen.getByRole('status')).toHaveTextContent('Loading vocabulary')
+    expect(screen.getByRole('status')).toHaveTextContent('Memuat kosakata')
     expect(screen.queryByText('Status: new')).not.toBeInTheDocument()
 
     progressRead.resolve([{ itemId: vocabularyId, status: 'familiar' }])
     await progressRead.promise
-    expect(screen.getByRole('status')).toHaveTextContent('Loading vocabulary')
+    expect(screen.getByRole('status')).toHaveTextContent('Memuat kosakata')
 
     favoritesRead.resolve([{ itemId: vocabularyId }])
     expect(await screen.findByText('Status: familiar')).toBeVisible()

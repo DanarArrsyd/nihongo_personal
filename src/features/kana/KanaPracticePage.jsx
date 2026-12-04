@@ -1,11 +1,11 @@
-import { ArrowLeft } from 'lucide-react'
 import { useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
 import { createStudySession } from '../../services/studySession.js'
 import useQuizPersistence from '../persistence/useQuizPersistence.js'
 import QuizSession from '../quiz/QuizSession'
 import { createKanaQuiz } from '../quiz/adapters/kanaQuizAdapter.js'
 import { validateQuiz } from '../quiz/services/questionValidation.js'
+import DetailNotFound from '../learn/components/DetailNotFound'
 import ModeSwitcher from './components/ModeSwitcher'
 import { isSupportedScript } from './services/kanaData'
 
@@ -62,14 +62,12 @@ export default function KanaPracticePage() {
 
   if (!isSupportedScript(script) || !supportedModes.has(mode)) {
     return (
-      <div className="page-frame">
-        <p className="text-sm font-semibold tracking-[0.14em] text-accent uppercase">404 / Practice</p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-[-0.04em]">Practice path not found</h1>
-        <p className="mt-4 text-ink-muted">This script or practice mode is not available.</p>
-        <Link to="/practice" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-3 text-sm font-semibold text-white">
-          <ArrowLeft size={17} aria-hidden="true" /> Back to Practice
-        </Link>
-      </div>
+      <DetailNotFound
+        backLabel="Kembali ke Latihan"
+        backTo="/practice"
+        description="Jenis huruf atau mode latihan ini tidak tersedia."
+        title="Latihan tidak ditemukan"
+      />
     )
   }
 

@@ -203,15 +203,15 @@ describe('QuizSession', () => {
 
     const reviews = screen.getAllByRole('listitem')
     expect(reviews).toHaveLength(2)
-    expect(within(reviews[0]).getByText('Vocabulary')).toBeVisible()
+    expect(within(reviews[0]).getByText('Kosakata')).toBeVisible()
     expect(within(reviews[0]).getByText('食べる')).toHaveAttribute('lang', 'ja')
-    expect(within(reviews[0]).getByText('Jawaban Anda: makan')).toBeVisible()
+    expect(within(reviews[0]).getByText('Jawabanmu: makan')).toBeVisible()
     expect(within(reviews[0]).getByText('Jawaban benar: makan')).toBeVisible()
     const correctStatus = within(reviews[0]).getByText('Benar')
     expect(correctStatus).toHaveClass('text-ink')
     expect(correctStatus.querySelector('svg')).toHaveClass('text-matcha')
     expect(within(reviews[1]).getByText('Kanji')).toBeVisible()
-    expect(within(reviews[1]).getByText('Jawaban Anda: Salah')).toBeVisible()
+    expect(within(reviews[1]).getByText('Jawabanmu: Salah')).toBeVisible()
     expect(within(reviews[1]).getByText('Jawaban benar: Benar')).toBeVisible()
     const incorrectStatus = within(reviews[1]).getByText('Belum tepat')
     expect(incorrectStatus).toHaveClass('text-ink')
@@ -271,7 +271,7 @@ describe('QuizSession', () => {
     expect(within(reviews[0]).getByText('あ')).toHaveAttribute('lang', 'ja')
     expect(within(reviews[1]).getByText('のむ')).toHaveAttribute('lang', 'ja')
     expect(within(reviews[1]).getByText('のむ')).toHaveClass('font-japanese')
-    expect(within(reviews[1]).getByText('Jawaban Anda: nomu')).not.toHaveAttribute('lang')
+    expect(within(reviews[1]).getByText('Jawabanmu: nomu')).not.toHaveAttribute('lang')
   })
 
   it('calls the restart callback from results', () => {
@@ -290,7 +290,7 @@ describe('QuizSession', () => {
     renderSession({ questions: [] })
 
     expect(screen.getByRole('heading', { name: 'Quiz belum tersedia' })).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Kembali ke Practice' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Kembali ke Latihan' })).toHaveAttribute(
       'href',
       '/practice',
     )

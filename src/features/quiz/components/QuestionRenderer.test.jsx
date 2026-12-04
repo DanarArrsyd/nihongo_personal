@@ -193,7 +193,7 @@ describe('QuestionRenderer', () => {
     renderQuestion({ ...baseQuestion, type: 'matching' })
 
     expect(screen.getByRole('heading', { name: 'Tipe soal tidak didukung' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Kembali ke Practice' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Kembali ke Latihan' })).toHaveAttribute(
       'href',
       '/practice',
     )

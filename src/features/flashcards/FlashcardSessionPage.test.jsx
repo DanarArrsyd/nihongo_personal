@@ -100,9 +100,9 @@ describe('FlashcardSessionPage', () => {
   })
 
   it.each([
-    ['vocabulary', 'Vocabulary Flashcards', '食べる'],
-    ['kanji', 'Kanji Flashcards', '飲'],
-    ['grammar', 'Grammar Flashcards', '～たい'],
+    ['vocabulary', 'Flashcard Kosakata', '食べる'],
+    ['kanji', 'Flashcard Kanji', '飲'],
+    ['grammar', 'Flashcard Tata bahasa', '～たい'],
   ])('starts one %s deck for its route', (module, heading, front) => {
     renderRoute(`/practice/flashcards/${module}`)
 
@@ -171,7 +171,7 @@ describe('FlashcardSessionPage', () => {
 
     expect(createFlashcardDeck).toHaveBeenCalledTimes(2)
     expect(createFlashcardDeck).toHaveBeenLastCalledWith({ module: 'grammar' })
-    expect(screen.getByRole('heading', { name: 'Grammar Flashcards', level: 1 })).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'Flashcard Tata bahasa', level: 1 })).toBeVisible()
     expect(screen.getByRole('heading', { name: '～たい' })).toBeVisible()
   })
 
@@ -180,9 +180,9 @@ describe('FlashcardSessionPage', () => {
 
     expect(createFlashcardDeck).not.toHaveBeenCalled()
     expect(screen.getByRole('heading', { name: 'Deck tidak ditemukan' })).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Pilih deck Flashcards' }))
+    expect(screen.getByRole('link', { name: 'Pilih deck flashcard' }))
       .toHaveAttribute('href', '/practice/flashcards')
-    expect(screen.getByRole('link', { name: 'Kembali ke Practice' }))
+    expect(screen.getByRole('link', { name: 'Kembali ke Latihan' }))
       .toHaveAttribute('href', '/practice')
   })
 
@@ -191,9 +191,9 @@ describe('FlashcardSessionPage', () => {
     renderRoute('/practice/flashcards/kanji')
 
     expect(screen.getByRole('heading', { name: 'Flashcard belum tersedia' })).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Pilih deck Flashcards' }))
+    expect(screen.getByRole('link', { name: 'Pilih deck flashcard' }))
       .toHaveAttribute('href', '/practice/flashcards')
-    expect(screen.getByRole('link', { name: 'Kembali ke Practice' }))
+    expect(screen.getByRole('link', { name: 'Kembali ke Latihan' }))
       .toHaveAttribute('href', '/practice')
     expect(onResponseMock).not.toHaveBeenCalled()
     expect(onCompleteMock).not.toHaveBeenCalled()

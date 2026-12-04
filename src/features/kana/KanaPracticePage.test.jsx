@@ -190,8 +190,8 @@ describe('Kana practice', () => {
   it('shows safe recovery for an invalid practice path', () => {
     renderRoute('/practice/kana/hiragana/matching')
 
-    expect(screen.getByRole('heading', { name: 'Practice path not found' })).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Back to Practice' })).toHaveAttribute('href', '/practice')
+    expect(screen.getByRole('heading', { name: 'Latihan tidak ditemukan' })).toBeVisible()
+    expect(screen.getByRole('link', { name: 'Kembali ke Latihan' })).toHaveAttribute('href', '/practice')
     expect(createKanaQuizMock).not.toHaveBeenCalled()
   })
 })

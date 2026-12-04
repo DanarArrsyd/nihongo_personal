@@ -138,7 +138,7 @@ describe('Vocabulary learning', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Dengarkan 食べる' }))
 
     expect(screen.getByRole('status')).toHaveTextContent(
-      'Japanese pronunciation is not available in this browser.',
+      'Pelafalan bahasa Jepang belum tersedia di browser ini.',
     )
   })
 

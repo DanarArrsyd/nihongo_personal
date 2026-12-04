@@ -11,12 +11,12 @@ describe('FlashcardsPage', () => {
       </MemoryRouter>,
     )
 
-    expect(screen.getByRole('heading', { name: 'Flashcards', level: 1 })).toBeVisible()
-    expect(screen.getByRole('link', { name: /Vocabulary/ }))
+    expect(screen.getByRole('heading', { name: 'Pilih deck', level: 1 })).toBeVisible()
+    expect(screen.getByRole('link', { name: /Kosakata/ }))
       .toHaveAttribute('href', '/practice/flashcards/vocabulary')
     expect(screen.getByRole('link', { name: /Kanji/ }))
       .toHaveAttribute('href', '/practice/flashcards/kanji')
-    expect(screen.getByRole('link', { name: /Grammar/ }))
+    expect(screen.getByRole('link', { name: /Tata bahasa/ }))
       .toHaveAttribute('href', '/practice/flashcards/grammar')
     expect(screen.getAllByRole('link')).toHaveLength(4)
   })

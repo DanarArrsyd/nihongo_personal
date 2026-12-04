@@ -1,6 +1,6 @@
 # V1.5 Mobile-First Redesign Design
 
-Status: draft, waiting for Danar's approval.
+Status: approved and implemented (phases 1–8). Deviations: swipe up = Easy dropped (conflicts with page scrolling); Pustaka filters are chips instead of a sheet.
 
 ## Goal
 

@@ -1,17 +1,14 @@
 import { useCallback, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 
+import { MODULE_LABELS } from '../../config/moduleLabels.js'
 import { createStudySession } from '../../services/studySession.js'
 import useFlashcardPersistence from '../persistence/useFlashcardPersistence.js'
 import FlashcardSession from './FlashcardSession.jsx'
 import { createFlashcardDeck, FLASHCARD_MODULES } from './adapters/flashcardDeckAdapter.js'
 import FlashcardUnavailable from './components/FlashcardUnavailable.jsx'
 
-const moduleNames = {
-  vocabulary: 'Vocabulary',
-  kanji: 'Kanji',
-  grammar: 'Grammar',
-}
+const moduleNames = MODULE_LABELS
 
 function createSession(module, sessionVersion = 0) {
   const result = createFlashcardDeck({ module })
@@ -54,8 +51,8 @@ function SessionHost({ module, moduleName }) {
     return (
       <div className="page-frame max-w-6xl">
         <FlashcardUnavailable
-          primaryAction={<RecoveryLink primary to="/practice/flashcards">Pilih deck Flashcards</RecoveryLink>}
-          secondaryAction={<RecoveryLink to="/practice">Kembali ke Practice</RecoveryLink>}
+          primaryAction={<RecoveryLink primary to="/practice/flashcards">Pilih deck flashcard</RecoveryLink>}
+          secondaryAction={<RecoveryLink to="/practice">Kembali ke Latihan</RecoveryLink>}
         />
       </div>
     )
@@ -66,9 +63,9 @@ function SessionHost({ module, moduleName }) {
       key={session.sessionVersion}
       autoFocus={session.sessionVersion > 0}
       cards={session.cards}
-      eyebrow="暗記カード · Flashcards"
+      eyebrow="暗記カード · Flashcard"
       exitTo="/practice/flashcards"
-      title={`${moduleName} Flashcards`}
+      title={`Flashcard ${moduleName}`}
       onComplete={onComplete}
       onResponse={onResponse}
       onRestart={restart}
@@ -84,9 +81,9 @@ export default function FlashcardSessionPage() {
       <div className="page-frame max-w-6xl">
         <FlashcardUnavailable
           title="Deck tidak ditemukan"
-          description="Pilih Vocabulary, Kanji, atau Grammar untuk memulai sesi Flashcards."
-          primaryAction={<RecoveryLink primary to="/practice/flashcards">Pilih deck Flashcards</RecoveryLink>}
-          secondaryAction={<RecoveryLink to="/practice">Kembali ke Practice</RecoveryLink>}
+          description="Pilih Kosakata, Kanji, atau Tata bahasa untuk memulai sesi flashcard."
+          primaryAction={<RecoveryLink primary to="/practice/flashcards">Pilih deck flashcard</RecoveryLink>}
+          secondaryAction={<RecoveryLink to="/practice">Kembali ke Latihan</RecoveryLink>}
         />
       </div>
     )

@@ -27,7 +27,7 @@ export function createVocabularyFlashcard(item) {
     id: `flashcard-vocabulary-${item.id}`,
     source: { module: 'vocabulary', itemId: item.id },
     front: {
-      eyebrow: 'Vocabulary',
+      eyebrow: 'Kosakata',
       primary: { text: item.word, lang: 'ja' },
       hint: 'Ingat bacaan dan artinya.',
     },

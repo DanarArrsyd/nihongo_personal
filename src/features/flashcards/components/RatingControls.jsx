@@ -3,7 +3,7 @@ import { RATING_OPTIONS } from './ratingOptions.js'
 export default function RatingControls({ disabled = false, onRate }) {
   return (
     <section aria-labelledby="flashcard-rating-heading" className="flashcard-rating-controls">
-      <h2 id="flashcard-rating-heading" className="sr-only">Nilai ingatan Anda</h2>
+      <h2 id="flashcard-rating-heading" className="sr-only">Nilai ingatanmu</h2>
       <div className="flashcard-rating-grid">
         {RATING_OPTIONS.map((option) => {
           const Icon = option.icon

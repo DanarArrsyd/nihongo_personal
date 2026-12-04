@@ -1,5 +1,5 @@
 # Handoff
-Updated: 2026-12-04 by Claude Code (Opus 5.5), V1.5 Phase 7 done
+Updated: 2026-12-04 by Claude Code (Opus 5.5), V1.5 Phase 8 done (redesign complete)
 ## Goal
 Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 through V1.4 are done and content-reviewed. Current: V1.5 mobile-first UI/UX redesign.
 ## Done
@@ -18,8 +18,9 @@ Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 throug
 - Phase 5 Gestures done (plan: `docs/superpowers/plans/2026-12-04-v1-5-phase-5-gestures.md`): `src/utils/swipe.js` + `src/hooks/useSwipeGesture.js` (pointer capture, tap, flick, cancel, skips buttons/links). `SwipeableStudyCard` in FlashcardSession (tap flips; revealed card swipe right=Good, left=Again, tilt + label, `touch-pan-y`). `Sheet` drag-down-to-close on handle/header for touch/pen (animation moved to a wrapper so the drag transform works).
 - Phase 6 Belajar & Pustaka done (plan: `docs/superpowers/plans/2026-12-04-v1-5-phase-6-belajar-library.md`): Belajar hub (search → `/library?q=`, 2-col module grid with mastered progress), shared `ListToolbar`/`SearchField`, `ItemPager` + `useSwipeNavigation` (`src/components/navigation/`), `ModulePageHeader`/`DetailNotFound` (`features/learn/components/`). Vocabulary/Kanji/Grammar lists: sticky search, filters in a Sheet (vocab type/status, grammar level), new `filterKanji`/`filterGrammar`. Details: TopBar + pager + swipe. Kana: swipe between sound groups. Pustaka: chips under sticky search. All these screens Indonesian. `useSwipeGesture` now captures the pointer only after movement, so taps on buttons still work.
 - Phase 7 Latihan/Progres done (plan: `docs/superpowers/plans/2026-12-04-v1-5-phase-7-practice-progress.md`): Latihan quick-start tiles (`/practice/mixed?mulai=1` starts 10 mixed questions), kana mode links; Mixed Quiz setup = summary + "Mulai" + options in a Sheet (`MixedQuizOptions`, constants in `practice/services/mixedQuizConfig.js`); `AnswerOption` marks correct/wrong pick with icon + sr text (`quiz/services/optionState.js`), big Japanese prompts; Progres summary ring + stats, details in `CollapsibleSection` (`<details>`), components take `embedded`; Data & cadangan header; Kana writing in `FocusSessionLayout` with `ModeSwitcher` (now in `kana/components/`).
+- Phase 8 Polish done (plan: `docs/superpowers/plans/2026-12-04-v1-5-phase-8-polish.md`): shared `src/config/moduleLabels.js` (Kosakata, Tata bahasa); Indonesian copy sweep (404s, loading, speech fallback, "Misi harian", "kamu" instead of "Anda"); Review hero due count; Flashcard deck picker and Pustaka rows restyled; browser check of 21 routes: one h1 each, no unlabeled controls, no horizontal overflow at 375/768/1280. Version 1.5.0, README/ROADMAP/spec updated.
 ## Next step
-1. Phase 8 Polish: write plan, then Indonesian copy sweep (analytics module labels "Vocabulary/Grammar", speech fallback message, Flashcards/Review/Mission pages, Library result cards "BUKA DETAIL"), accessibility pass, tablet/desktop check, docs (README, spec status), version bump 1.5.0.
+1. Ask Danar: push branch `feat/v1-5-mobile-redesign` and merge to `main` (Vercel deploys main). Test on a real phone after deploy (gestures were only tested with simulated pointer events).
 2. Optional: delete merged `codex/*` branches and stale worktrees in `~/.codex/worktrees` (needs Danar's OK).
 3. V2 candidate: Mistake Book (reuses quiz history + progress; no new curriculum data). Write spec in `docs/superpowers/specs/` first.
 ## Decisions

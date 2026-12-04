@@ -104,6 +104,6 @@ export default function VocabularySessionProvider({
       {children}
     </VocabularySessionContext.Provider>
   ) : (
-    <LoadingState label="Loading vocabulary" />
+    <LoadingState label="Memuat kosakata" />
   )
 }

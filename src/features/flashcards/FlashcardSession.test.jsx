@@ -383,14 +383,14 @@ describe('FlashcardSession', () => {
         title="Deck tidak ditemukan"
         description="Pilih deck flashcard yang tersedia."
         primaryAction={<button type="button">Pilih deck</button>}
-        secondaryAction={<button type="button">Kembali ke Practice</button>}
+        secondaryAction={<button type="button">Kembali ke Latihan</button>}
       />,
     )
 
     expect(screen.getByRole('heading', { name: 'Deck tidak ditemukan' })).toBeVisible()
     expect(screen.getByText('Pilih deck flashcard yang tersedia.')).toBeVisible()
     expect(screen.getByRole('button', { name: 'Pilih deck' })).toBeVisible()
-    expect(screen.getByRole('button', { name: 'Kembali ke Practice' })).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Kembali ke Latihan' })).toBeVisible()
   })
 
   it('keeps controls touch-sized with visible focus styles', () => {

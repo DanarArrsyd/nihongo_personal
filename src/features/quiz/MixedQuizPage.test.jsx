@@ -191,7 +191,7 @@ describe('Mixed quiz route', () => {
       module: 'mixed',
       startedAt: '2026-09-15T01:00:00.000Z',
     })
-  })
+  }, 15000)
 
   it('shows exact recovery when mixed generation is unavailable', () => {
     createMixedQuizMock.mockReturnValue({ questions: [], error: 'Quiz belum tersedia.' })

@@ -27,7 +27,7 @@ describe('Japanese pronunciation', () => {
 
     expect(speakJapanese('あ')).toEqual({
       ok: false,
-      message: 'Japanese pronunciation is not available in this browser.',
+      message: 'Pelafalan bahasa Jepang belum tersedia di browser ini.',
     })
   })
 })

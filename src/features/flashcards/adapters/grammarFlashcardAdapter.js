@@ -25,7 +25,7 @@ export function createGrammarFlashcard(item) {
     id: `flashcard-grammar-${item.id}`,
     source: { module: 'grammar', itemId: item.id },
     front: {
-      eyebrow: 'Grammar',
+      eyebrow: 'Tata bahasa',
       primary: { text: item.pattern, lang: 'ja' },
       hint: 'Ingat arti dan polanya.',
     },

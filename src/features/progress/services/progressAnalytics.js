@@ -1,18 +1,20 @@
+import { MODULE_LABELS } from '../../../config/moduleLabels.js'
+
 const MODULE_ORDER = ['kana', 'vocabulary', 'kanji', 'grammar']
 
 const MODULE_META = {
-  kana: { label: 'Kana', japanese: 'かな' },
-  vocabulary: { label: 'Vocabulary', japanese: '言葉' },
-  kanji: { label: 'Kanji', japanese: '漢字' },
-  grammar: { label: 'Grammar', japanese: '文法' },
+  kana: { label: MODULE_LABELS.kana, japanese: 'かな' },
+  vocabulary: { label: MODULE_LABELS.vocabulary, japanese: '言葉' },
+  kanji: { label: MODULE_LABELS.kanji, japanese: '漢字' },
+  grammar: { label: MODULE_LABELS.grammar, japanese: '文法' },
 }
 
 const SESSION_MODULE_LABELS = {
-  grammar: 'Grammar',
-  kanji: 'Kanji',
+  grammar: MODULE_LABELS.grammar,
+  kanji: MODULE_LABELS.kanji,
   mixed: 'Mixed Quiz',
   review: 'Review',
-  vocabulary: 'Vocabulary',
+  vocabulary: MODULE_LABELS.vocabulary,
 }
 
 function percentage(value, total) {

@@ -35,7 +35,7 @@ export default function App() {
         <Route
           path="/mission"
           element={(
-            <Suspense fallback={<div className="page-frame"><LoadingState label="Memuat Daily Mission" /></div>}>
+            <Suspense fallback={<div className="page-frame"><LoadingState label="Memuat misi harian" /></div>}>
               <DailyMissionPage />
             </Suspense>
           )}
