@@ -25,12 +25,11 @@ Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 throug
 - Onboarding merged to main (5424eb5; plan `docs/superpowers/plans/2026-12-04-onboarding.md`): `src/features/onboarding/` — `OnboardingProvider` in AppShell (settings key `onboarding`), `WelcomeFlow` (4 steps: welcome, level, daily goal, tour or study), `LayoutTour` (spotlight on `data-tour` nav links, 5 steps), replay "Ulangi panduan" in sidebar and Progres; Beranda daily goal from settings.
 - Jalur Belajar merged to main (14d2988; plan `docs/superpowers/plans/2026-12-04-learning-path.md`): 44 lessons from data order (Hiragana 7, Katakana 7, Dasar N5 1–10 × vocab 10/kanji 6/grammar 3); lesson = study → 10-question check (pass 80%) → result; passing marks items `learning`; soft lock; level picks start chapter.
 ## Next step
-1. Tahap B: content expansion in validated batches (spec first); new content extends Dasar N5 stages automatically.
+1. Tahap B: content expansion in validated batches (vocab ~300 with 2 examples, kanji ~100, grammar ~50 + exercises); write spec first. New content extends Dasar N5 stages automatically.
 2. Done: styled pickers merged to main (2b71196). `ChoiceChips` for filters and Status belajar, `CharacterPicker` sheet on the writing page; no `<select>` left in src.
-3. Tahap B: content expansion in validated batches (vocab ~300 with 2 examples, kanji ~100, grammar ~50 + exercises); write spec first.
-4. Danar tests on a real phone after deploy: gestures, Shiori icon, update prompt.
-5. Optional: delete merged `codex/*` branches and stale worktrees in `~/.codex/worktrees` (needs Danar's OK).
-6. V2 candidate: Mistake Book (reuses quiz history + progress; no new curriculum data). Write spec in `docs/superpowers/specs/` first.
+3. Danar tests on a real phone after deploy: gestures, Shiori icon, update prompt.
+4. Optional: delete merged `codex/*` branches and stale worktrees in `~/.codex/worktrees` (needs Danar's OK).
+5. V2 candidate: Mistake Book (reuses quiz history + progress; no new curriculum data). Write spec in `docs/superpowers/specs/` first.
 ## Decisions
 - Recent-items cache and list order live in localStorage: non-critical UI memory, not in backups; progress stays in IndexedDB.
 - Phase 5: swipe up = Easy dropped (collides with page scroll on touch); card swipes horizontal only, Easy/Hard stay buttons. Item-to-item swipe moved to Phase 6.
