@@ -4,9 +4,17 @@ const variants = {
   ghost: 'text-ink-muted hover:bg-paper-deep hover:text-ink',
 }
 
+const sizes = {
+  sm: 'min-h-9 rounded-lg px-3 py-1.5 text-[0.8rem]',
+  md: 'min-h-11 rounded-xl px-4 py-2.5 text-sm',
+  lg: 'min-h-13 rounded-2xl px-5 py-3 text-base',
+}
+
 export default function Button({
+  block = false,
   children,
   className = '',
+  size = 'md',
   type = 'button',
   variant = 'primary',
   ...props
@@ -14,7 +22,7 @@ export default function Button({
   return (
     <button
       type={type}
-      className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 ${variants[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 font-semibold transition-[background-color,border-color,color,transform] duration-150 ease-out-soft select-none active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100 ${sizes[size]} ${block ? 'w-full' : ''} ${variants[variant]} ${className}`}
       {...props}
     >
       {children}

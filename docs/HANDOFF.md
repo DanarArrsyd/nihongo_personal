@@ -1,5 +1,5 @@
 # Handoff
-Updated: 2026-12-04 by Claude Code (Opus 5.5), V1.5 redesign spec
+Updated: 2026-12-04 by Claude Code (Opus 5.5), V1.5 Phase 1 done
 ## Goal
 Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 through V1.4 are done and content-reviewed. Current: V1.5 mobile-first UI/UX redesign.
 ## Done
@@ -8,11 +8,12 @@ Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 throug
 - V1.4 content expansion (merged in `0c876ad`): vocab 100 (`42df9ed`), kanji 60 (`40a1709`), grammar 30 patterns + 36 completion exercises (`741a2e3`)
 - Housekeeping merged into `main` (`f002534`): version 1.4.0, README deployment/docs links, this file. Pushed to origin (`c39e4bd`).
 - V1.4 content review (`4e41b73`, merged to `main` and pushed): full pass over 100 vocab, 60 kanji, 30 grammar + 36 completion exercises. Kanji strokes/readings all correct. Fixed: katakana loanwords in 6 grammar example readings, 1 ambiguous completion distractor (家の駅), 2 Indonesian vocab translations.
-- Verified 2026-12-04: lint clean, 463/463 tests pass, build OK
+- Verified 2026-12-04 after Phase 1: lint clean, 478/478 tests pass, build OK; components checked in browser at 375px and desktop.
 ## In progress
-- V1.5 redesign spec on branch `feat/v1-5-mobile-redesign`: `docs/superpowers/specs/2026-12-04-v1-5-mobile-redesign-design.md`. Waiting for Danar's approval; no UI code changed yet.
+- V1.5 redesign on branch `feat/v1-5-mobile-redesign` (spec approved: `docs/superpowers/specs/2026-12-04-v1-5-mobile-redesign-design.md`).
+- Phase 1 Foundation done (plan: `docs/superpowers/plans/2026-12-04-v1-5-phase-1-foundation.md`): motion tokens/keyframes + `pt-safe`/`pb-safe` in `src/styles/index.css`; `useReducedMotion`; Button `size`/`block`; ProgressBar `tone`/`hideValue`; new TopBar, Sheet, SegmentedControl, ProgressRing (`src/components/ui/`), ToastProvider/useToast (`src/components/feedback/`, mounted in `main.jsx`). Not used by pages yet.
 ## Next step
-1. After spec approval: write the Phase 1 (Foundation) implementation plan, then build phase by phase (8 phases listed in the spec).
+1. Phase 2 Shell: write plan, then bottom tab bar (Beranda, Belajar, Latihan, Review, Progres), TopBar usage, desktop sidebar restyle, page transitions. Set `--toast-offset` above the tab bar.
 2. Optional: delete merged `codex/*` branches and stale worktrees in `~/.codex/worktrees` (needs Danar's OK).
 3. V2 candidate: Mistake Book (reuses quiz history + progress; no new curriculum data). Write spec in `docs/superpowers/specs/` first.
 ## Decisions
