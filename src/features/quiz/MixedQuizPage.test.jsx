@@ -137,17 +137,18 @@ describe('Mixed quiz route', () => {
   it('adds a primary Mixed Quiz entry to Practice while keeping Kana practice', () => {
     renderRoute('/practice')
 
-    expect(screen.getByRole('link', { name: 'Atur Mixed Quiz' })).toHaveAttribute('href', '/practice/mixed')
-    expect(screen.getByRole('link', { name: 'Practice Hiragana' })).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Practice Katakana' })).toBeVisible()
+    expect(screen.getByRole('link', { name: /10 soal campuran/ })).toHaveAttribute('href', '/practice/mixed?mulai=1')
+    expect(screen.getByRole('link', { name: /Atur Mixed Quiz sendiri/ })).toHaveAttribute('href', '/practice/mixed')
+    expect(screen.getByRole('link', { name: 'Hiragana Pengenalan' })).toHaveAttribute('href', '/practice/kana/hiragana/recognition')
+    expect(screen.getByRole('link', { name: 'Katakana Mengetik' })).toHaveAttribute('href', '/practice/kana/katakana/typing')
   })
 
   it('completes ten questions, reviews every answer, and restarts a fresh session', () => {
     renderRoute('/practice/mixed')
 
-    expect(screen.getByRole('heading', { name: 'Racik sesi belajarmu' })).toBeVisible()
-    expect(screen.getByRole('radio', { name: /10 soal/ })).toBeChecked()
-    fireEvent.click(screen.getByRole('button', { name: 'Mulai sesi' }))
+    expect(screen.getByRole('heading', { name: 'Siap mulai?' })).toBeVisible()
+    expect(screen.getByText('10 soal')).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: 'Mulai' }))
 
     expect(createStudySessionMock).toHaveBeenCalledWith({ kind: 'quiz', module: 'mixed' })
     expect(useQuizPersistenceMock).toHaveBeenCalledWith({
@@ -196,9 +197,32 @@ describe('Mixed quiz route', () => {
     createMixedQuizMock.mockReturnValue({ questions: [], error: 'Quiz belum tersedia.' })
 
     renderRoute('/practice/mixed')
-    fireEvent.click(screen.getByRole('button', { name: 'Mulai sesi' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Mulai' }))
 
     expect(screen.getByRole('alert')).toHaveTextContent('Kombinasi ini belum punya cukup soal unik')
-    expect(screen.getByRole('heading', { name: 'Racik sesi belajarmu' })).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'Siap mulai?' })).toBeVisible()
+  })
+
+  it('starts ten questions straight away from the quick-start link', () => {
+    renderRoute('/practice/mixed?mulai=1')
+
+    expect(screen.getByRole('heading', { name: 'Soal 1 dari 10' })).toBeVisible()
+    expect(createMixedQuizMock).toHaveBeenCalledWith(expect.objectContaining({ count: 10 }))
+  })
+
+  it('changes options in a sheet and starts from it', () => {
+    renderRoute('/practice/mixed')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Ubah pengaturan' }))
+    const dialog = screen.getByRole('dialog', { name: 'Atur Mixed Quiz' })
+    fireEvent.click(within(dialog).getByRole('radio', { name: '20 soal' }))
+    fireEvent.click(within(dialog).getByRole('checkbox', { name: /Kana/ }))
+    expect(screen.getByText('20 soal')).toBeVisible()
+
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Mulai' }))
+    expect(createMixedQuizMock).toHaveBeenLastCalledWith(expect.objectContaining({
+      count: 20,
+      modules: ['vocabulary', 'kanji', 'grammar'],
+    }))
   })
 })

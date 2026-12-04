@@ -32,6 +32,7 @@ function renderPage(useFavorites = useReadyFavorites, initialEntries = ['/librar
   )
 }
 
+// The full catalogue renders 190 cards; allow extra time when the whole suite runs in parallel.
 describe('LibraryPage', () => {
   it('searches Japanese learning content by romaji and resets the result', () => {
     renderPage()
@@ -45,7 +46,7 @@ describe('LibraryPage', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Hapus pencarian' }))
     expect(screen.getByRole('heading', { name: '飲む' })).toBeVisible()
-  })
+  }, 15000)
 
   it('filters by content type and current favorites', () => {
     renderPage()
@@ -60,7 +61,7 @@ describe('LibraryPage', () => {
 
     expect(screen.getByRole('heading', { name: '食べる' })).toBeVisible()
     expect(screen.queryByRole('heading', { name: '飲む' })).not.toBeInTheDocument()
-  })
+  }, 15000)
 
   it('starts with the query from the Belajar search', () => {
     renderPage(useReadyFavorites, ['/library?q=taberu'])

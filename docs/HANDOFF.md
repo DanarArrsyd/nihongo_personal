@@ -1,5 +1,5 @@
 # Handoff
-Updated: 2026-12-04 by Claude Code (Opus 5.5), V1.5 Phase 6 done
+Updated: 2026-12-04 by Claude Code (Opus 5.5), V1.5 Phase 7 done
 ## Goal
 Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 through V1.4 are done and content-reviewed. Current: V1.5 mobile-first UI/UX redesign.
 ## Done
@@ -17,8 +17,9 @@ Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 throug
 - Phase 4 Focus sessions done (plan: `docs/superpowers/plans/2026-12-04-v1-5-phase-4-focus-sessions.md`): `FocusSessionLayout` (`src/components/session/`) + `useFocusMode` (shell `data-focus` hides sidebar/top bar/tab bar). QuizSession and FlashcardSession take `title`/`eyebrow`/`exitTo`/`headerAction`, render full-screen with top progress, thumb-zone footer, exit confirmation sheet, pop/shake feedback, results with accuracy ring + Mulai lagi/Selesai. Mixed Quiz, Kana practice (mode switch in a sheet), Flashcards, Review use it. `FlashcardProgress` removed.
 - Phase 5 Gestures done (plan: `docs/superpowers/plans/2026-12-04-v1-5-phase-5-gestures.md`): `src/utils/swipe.js` + `src/hooks/useSwipeGesture.js` (pointer capture, tap, flick, cancel, skips buttons/links). `SwipeableStudyCard` in FlashcardSession (tap flips; revealed card swipe right=Good, left=Again, tilt + label, `touch-pan-y`). `Sheet` drag-down-to-close on handle/header for touch/pen (animation moved to a wrapper so the drag transform works).
 - Phase 6 Belajar & Pustaka done (plan: `docs/superpowers/plans/2026-12-04-v1-5-phase-6-belajar-library.md`): Belajar hub (search → `/library?q=`, 2-col module grid with mastered progress), shared `ListToolbar`/`SearchField`, `ItemPager` + `useSwipeNavigation` (`src/components/navigation/`), `ModulePageHeader`/`DetailNotFound` (`features/learn/components/`). Vocabulary/Kanji/Grammar lists: sticky search, filters in a Sheet (vocab type/status, grammar level), new `filterKanji`/`filterGrammar`. Details: TopBar + pager + swipe. Kana: swipe between sound groups. Pustaka: chips under sticky search. All these screens Indonesian. `useSwipeGesture` now captures the pointer only after movement, so taps on buttons still work.
+- Phase 7 Latihan/Progres done (plan: `docs/superpowers/plans/2026-12-04-v1-5-phase-7-practice-progress.md`): Latihan quick-start tiles (`/practice/mixed?mulai=1` starts 10 mixed questions), kana mode links; Mixed Quiz setup = summary + "Mulai" + options in a Sheet (`MixedQuizOptions`, constants in `practice/services/mixedQuizConfig.js`); `AnswerOption` marks correct/wrong pick with icon + sr text (`quiz/services/optionState.js`), big Japanese prompts; Progres summary ring + stats, details in `CollapsibleSection` (`<details>`), components take `embedded`; Data & cadangan header; Kana writing in `FocusSessionLayout` with `ModeSwitcher` (now in `kana/components/`).
 ## Next step
-1. Phase 7 Latihan, Progres, Data & cadangan: write plan, then quick-start tiles, Mixed Quiz setup sheet, collapsible Progres sections with backup inside, Kana writing focus mode, quiz option styling (wrong pick highlight, larger Japanese prompt).
+1. Phase 8 Polish: write plan, then Indonesian copy sweep (analytics module labels "Vocabulary/Grammar", speech fallback message, Flashcards/Review/Mission pages, Library result cards "BUKA DETAIL"), accessibility pass, tablet/desktop check, docs (README, spec status), version bump 1.5.0.
 2. Optional: delete merged `codex/*` branches and stale worktrees in `~/.codex/worktrees` (needs Danar's OK).
 3. V2 candidate: Mistake Book (reuses quiz history + progress; no new curriculum data). Write spec in `docs/superpowers/specs/` first.
 ## Decisions
@@ -29,6 +30,7 @@ Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 throug
 - Kana strokes from KanjiVG, kanji readings from KANJIDIC2 (see THIRD_PARTY_NOTICES.md).
 - No backend, auth, TypeScript, or new deps without approval (AGENTS.md).
 ## Open issues / risks
+- Under full-suite load, heavy page tests (Library, lazy routes) can exceed default timeouts; they now have longer per-test timeouts.
 - Quiz choice styling: the wrongly chosen option is not highlighted, and the Japanese prompt is small; fix in Phase 7/8 with QuestionRenderer restyle.
 - Kana writing focus mode deferred to Phase 7; Daily Mission page stays a normal page (hub, not a session).
 - Page tests that render `App` without IndexedDB now hit the review badge query; mock `listDueReviews` (see `VocabularyPage.test.jsx`) if a test asserts on `role=status`.

@@ -10,15 +10,17 @@ function formatDate(value) {
   return Number.isNaN(date.getTime()) ? 'Waktu tidak tersedia' : formatter.format(date)
 }
 
-export default function StudyHistory({ history }) {
+export default function StudyHistory({ embedded = false, history }) {
   return (
-    <section aria-labelledby="history-heading" className="rounded-2xl border border-border bg-surface">
-      <header className="border-b border-border px-5 py-5 sm:px-7">
+    <section aria-labelledby="history-heading" className={embedded ? '' : 'rounded-2xl border border-border bg-surface'}>
+      {embedded ? null : (
+        <header className="border-b border-border px-5 py-5 sm:px-7">
         <p className="font-japanese text-sm font-semibold text-accent">履歴</p>
         <h2 id="history-heading" className="mt-1 text-xl font-semibold tracking-[-0.03em] text-ink">
           Riwayat belajar
         </h2>
       </header>
+      )}
 
       {history.length ? (
         <ol className="divide-y divide-border">

@@ -98,11 +98,11 @@ describe('Kana practice', () => {
   it('keeps Hiragana and Katakana practice entries on the overview', () => {
     renderRoute('/practice')
 
-    expect(screen.getByRole('link', { name: 'Practice Hiragana' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Hiragana Pengenalan' })).toHaveAttribute(
       'href',
       '/practice/kana/hiragana/recognition',
     )
-    expect(screen.getByRole('link', { name: 'Practice Katakana' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Katakana Pengenalan' })).toHaveAttribute(
       'href',
       '/practice/kana/katakana/recognition',
     )
@@ -117,7 +117,7 @@ describe('Kana practice', () => {
     fireEvent.click(screen.getByRole('button', { name: 'a' }))
 
     expect(screen.getByRole('status')).toHaveTextContent('Benar')
-    expect(screen.getByRole('button', { name: 'a' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'a, jawaban benar' })).toBeDisabled()
     fireEvent.click(screen.getByRole('button', { name: 'Soal berikutnya' }))
     expect(screen.getByText('い')).toBeVisible()
   })
@@ -129,7 +129,7 @@ describe('Kana practice', () => {
     fireEvent.click(screen.getByRole('button', { name: 'あ' }))
 
     expect(screen.getByRole('status')).toHaveTextContent('Benar')
-    expect(screen.getByRole('button', { name: 'あ' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'あ, jawaban benar' })).toBeDisabled()
     fireEvent.click(screen.getByRole('button', { name: 'Soal berikutnya' }))
     expect(screen.getByText('i')).toBeVisible()
   })

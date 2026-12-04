@@ -144,27 +144,22 @@ export default function DataSafetyPage({
   }
 
   return (
-    <div className="page-frame">
+    <div className="page-frame pt-4 sm:pt-8">
       <Link
         to="/progress"
-        className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink-muted transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        viewTransition
+        className="-ml-2 inline-flex min-h-11 items-center gap-1 rounded-xl px-2 text-sm font-semibold text-ink-muted transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
-        <ArrowLeft aria-hidden="true" size={17} /> Kembali ke Progress
+        <ArrowLeft aria-hidden="true" size={17} /> Progres
       </Link>
 
-      <header className="mt-7 max-w-3xl">
-        <div className="flex items-center gap-3">
-          <span className="grid size-11 place-items-center rounded-xl bg-matcha-soft text-matcha">
-            <ShieldCheck aria-hidden="true" size={22} />
-          </span>
-          <div>
-            <p className="font-japanese text-sm font-semibold text-accent">データ保護</p>
-            <p className="text-xs font-bold tracking-[0.14em] text-ink-muted uppercase">V1.1 Data Safety</p>
-          </div>
-        </div>
-        <h1 className="mt-6 text-4xl font-semibold tracking-[-0.055em] text-ink sm:text-5xl">Backup & restore</h1>
-        <p className="mt-4 max-w-2xl text-sm leading-6 text-ink-muted sm:text-base sm:leading-7">
-          Progress hanya tersimpan di browser ini. Unduh backup secara berkala agar riwayat belajar dapat dipulihkan jika perangkat atau penyimpanan browser berubah.
+      <header className="mt-2 max-w-3xl">
+        <p lang="ja" className="font-japanese text-sm font-medium text-accent">データ保護</p>
+        <h1 className="mt-0.5 flex items-center gap-2 text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">
+          <ShieldCheck aria-hidden="true" size={26} className="shrink-0 text-matcha" /> Data & cadangan
+        </h1>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-muted sm:text-base sm:leading-7">
+          Progres hanya tersimpan di browser ini. Unduh cadangan secara berkala agar riwayat belajar bisa dipulihkan jika perangkat atau penyimpanan browser berubah.
         </p>
       </header>
 

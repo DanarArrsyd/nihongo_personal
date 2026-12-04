@@ -105,7 +105,7 @@ describe('QuizSession', () => {
     expect(feedback).toHaveTextContent('Benar')
     expect(feedback).toHaveClass('text-ink')
     expect(feedback.querySelector('svg')).toHaveClass('text-matcha')
-    expect(screen.getByRole('button', { name: 'makan' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'makan, jawaban benar' })).toBeDisabled()
     expect(screen.getByRole('button', { name: 'minum' })).toBeDisabled()
     expect(next).toBeEnabled()
   })
@@ -165,12 +165,12 @@ describe('QuizSession', () => {
 
     expect(screen.getByRole('heading', { name: 'Soal 1 dari 3', level: 2 })).toHaveFocus()
     expect(screen.getByRole('status')).toHaveTextContent('Benar')
-    expect(screen.getByRole('button', { name: 'makan' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'makan, jawaban benar' })).toBeDisabled()
 
     fireEvent.click(screen.getByRole('button', { name: 'Soal 2, benar' }))
 
     expect(screen.getByRole('heading', { name: 'Soal 2 dari 3', level: 2 })).toHaveFocus()
-    expect(screen.getByRole('button', { name: 'Benar' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'Benar, jawaban benar' })).toBeDisabled()
     expect(screen.getByRole('button', { name: 'Soal 3, belum dijawab' })).toBeDisabled()
   })
 

@@ -67,7 +67,7 @@ export default function App() {
         <Route
           path="/data-safety"
           element={(
-            <Suspense fallback={<div className="page-frame"><LoadingState label="Memuat Data Safety" /></div>}>
+            <Suspense fallback={<div className="page-frame"><LoadingState label="Memuat Data & cadangan" /></div>}>
               <DataSafetyPage />
             </Suspense>
           )}

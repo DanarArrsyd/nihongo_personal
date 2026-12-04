@@ -172,6 +172,7 @@ export default function QuizSession({
               question={question}
               disabled={Boolean(response)}
               onAnswer={answerQuestion}
+              response={response}
             />
           </div>
           <AnswerFeedback key={question.id} question={question} response={response} />

@@ -1,6 +1,7 @@
-import Button from '../../../components/ui/Button'
+import { getOptionState } from '../services/optionState'
+import AnswerOption from './AnswerOption'
 
-export default function SentenceCompletionQuestion({ question, disabled = false, onAnswer }) {
+export default function SentenceCompletionQuestion({ question, disabled = false, onAnswer, response }) {
   const headingId = `question-${question.id}`
 
   return (
@@ -24,16 +25,14 @@ export default function SentenceCompletionQuestion({ question, disabled = false,
       <ul className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label="Pilihan jawaban">
         {question.options.map((option) => (
           <li key={`${typeof option.value}:${String(option.value)}`}>
-            <Button
-              type="button"
-              variant="secondary"
+            <AnswerOption
               disabled={disabled}
-              onClick={() => onAnswer(option.value)}
+              label={option.label}
               lang={option.lang}
-              className="w-full px-5 py-3.5 font-japanese text-lg sm:min-h-14"
-            >
-              {option.label}
-            </Button>
+              onSelect={() => onAnswer(option.value)}
+              state={getOptionState(option.value, response)}
+              className="font-japanese text-lg"
+            />
           </li>
         ))}
       </ul>

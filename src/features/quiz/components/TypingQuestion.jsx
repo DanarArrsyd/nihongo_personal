@@ -17,13 +17,15 @@ export default function TypingQuestion({ question, disabled = false, onAnswer })
       <h2
         id={headingId}
         lang={question.content.lang}
-        className={`mt-3 text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl ${
-          question.content.lang === 'ja' ? 'font-japanese' : ''
+        className={`mt-3 font-semibold text-ink ${
+          question.content.lang === 'ja'
+            ? 'font-japanese py-2 text-center text-6xl leading-tight sm:text-7xl'
+            : 'text-3xl tracking-[-0.035em] sm:text-4xl'
         }`}
       >
         {question.content.text}
       </h2>
-      <form aria-label="Kirim jawaban" className="mt-8" onSubmit={submitAnswer}>
+      <form aria-label="Kirim jawaban" className="mt-6" onSubmit={submitAnswer}>
         <label htmlFor={inputId} className="block text-sm font-semibold text-ink">
           Jawaban
         </label>

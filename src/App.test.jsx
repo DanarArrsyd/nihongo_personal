@@ -60,16 +60,16 @@ describe('application routes', () => {
   it.each([
     ['/', 'Beranda'],
     ['/learn', 'Belajar'],
-    ['/practice', 'Practice'],
+    ['/practice', 'Latihan'],
     ['/review', 'Review'],
-    ['/progress', 'Progress'],
-    ['/data-safety', 'Backup & restore'],
-    ['/practice/writing/kana/hiragana/o', 'Hiragana writing'],
+    ['/progress', 'Progres'],
+    ['/data-safety', 'Data & cadangan'],
+    ['/practice/writing/kana/hiragana/o', 'Tulis Hiragana'],
     ['/library', 'Pustaka'],
   ])('renders the %s route as %s', async (path, heading) => {
     renderRoute(path)
 
-    expect(await screen.findByRole('heading', { name: heading, level: 1 })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: heading, level: 1 }, { timeout: 3000 })).toBeInTheDocument()
   })
 
   it('marks the current destination in the tab bar and the sidebar', () => {
@@ -101,16 +101,14 @@ describe('application routes', () => {
     expect(within(secondary).getByRole('link', { name: 'Data & cadangan' })).toHaveAttribute('href', '/data-safety')
   })
 
-  it('adds Flashcards to Practice while preserving Mixed Quiz and Kana', () => {
+  it('offers quick starts for mixed quiz, flashcards, and writing on Latihan', () => {
     renderRoute('/practice')
 
-    expect(screen.getByRole('link', { name: 'Pilih deck Flashcards' }))
-      .toHaveAttribute('href', '/practice/flashcards')
-    expect(screen.getByRole('link', { name: 'Atur Mixed Quiz' })).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Practice Hiragana' })).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Practice Katakana' })).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Mulai menulis' }))
-      .toHaveAttribute('href', '/practice/writing/kana/hiragana/a')
+    expect(screen.getByRole('link', { name: /^Flashcard/ })).toHaveAttribute('href', '/practice/flashcards')
+    expect(screen.getByRole('link', { name: /^10 soal campuran/ })).toHaveAttribute('href', '/practice/mixed?mulai=1')
+    expect(screen.getByRole('link', { name: /^Tulis kana/ })).toHaveAttribute('href', '/practice/writing/kana/hiragana/a')
+    expect(screen.getByRole('link', { name: 'Hiragana Pengenalan' })).toBeVisible()
+    expect(screen.getByRole('link', { name: 'Katakana Pengenalan' })).toBeVisible()
   })
 
   it('returns from an unknown route to the dashboard', () => {

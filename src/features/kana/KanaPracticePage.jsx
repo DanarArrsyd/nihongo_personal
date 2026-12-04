@@ -1,13 +1,12 @@
-import { ArrowLeft, SlidersHorizontal } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import Sheet from '../../components/ui/Sheet'
 import { createStudySession } from '../../services/studySession.js'
 import useQuizPersistence from '../persistence/useQuizPersistence.js'
 import QuizSession from '../quiz/QuizSession'
 import { createKanaQuiz } from '../quiz/adapters/kanaQuizAdapter.js'
 import { validateQuiz } from '../quiz/services/questionValidation.js'
-import PracticeModePicker from './components/PracticeModePicker'
+import ModeSwitcher from './components/ModeSwitcher'
 import { isSupportedScript } from './services/kanaData'
 
 const scriptNames = { hiragana: 'Hiragana', katakana: 'Katakana' }
@@ -28,26 +27,6 @@ function createSession(script, mode, sessionVersion = 0) {
       module: `kana:${script}:${mode}`,
     }),
   }
-}
-
-function ModeSwitcher({ script }) {
-  const [open, setOpen] = useState(false)
-
-  return (
-    <>
-      <button
-        type="button"
-        aria-label="Ganti mode latihan"
-        onClick={() => setOpen(true)}
-        className="grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-paper-deep active:bg-paper-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-      >
-        <SlidersHorizontal aria-hidden="true" size={19} />
-      </button>
-      <Sheet open={open} onClose={() => setOpen(false)} title="Ganti mode latihan" description="Sesi baru dimulai dengan mode yang kamu pilih.">
-        <PracticeModePicker script={script} />
-      </Sheet>
-    </>
-  )
 }
 
 function PracticeSession({ mode, script }) {
