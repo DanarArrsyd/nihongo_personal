@@ -111,7 +111,8 @@ describe('Kana practice', () => {
   it('runs recognition through the shared session with locked feedback and navigation', () => {
     renderRoute('/practice/kana/hiragana/recognition')
 
-    expect(screen.getByRole('heading', { name: 'Hiragana recognition' })).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'Hiragana · Pengenalan', level: 1 })).toBeVisible()
+    expect(document.querySelector('.app-shell')).toHaveAttribute('data-focus', 'true')
     expect(screen.getByText('あ')).toHaveAttribute('lang', 'ja')
     fireEvent.click(screen.getByRole('button', { name: 'a' }))
 

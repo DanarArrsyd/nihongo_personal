@@ -13,7 +13,7 @@ function GroupLabel({ children }) {
 
 export default function Sidebar({ dueReviewCount = 0 }) {
   return (
-    <aside className="fixed inset-y-0 left-0 z-20 hidden w-72 flex-col overflow-y-auto overscroll-contain border-r border-border bg-surface px-5 py-6 lg:flex">
+    <aside className="app-sidebar fixed inset-y-0 left-0 z-20 hidden w-72 flex-col overflow-y-auto overscroll-contain border-r border-border bg-surface px-5 py-6 lg:flex">
       <Brand />
       <div className="mt-9 space-y-3">
         <GroupLabel>Belajar harian</GroupLabel>

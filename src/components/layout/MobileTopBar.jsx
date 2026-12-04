@@ -4,7 +4,7 @@ import Brand from './Brand'
 
 export default function MobileTopBar() {
   return (
-    <header className="pt-safe border-b border-border/70 bg-paper/90 lg:hidden">
+    <header className="mobile-top-bar pt-safe border-b border-border/70 bg-paper/90 lg:hidden">
       <div className="flex h-14 items-center justify-between px-4 sm:px-6">
         <Link
           to="/"

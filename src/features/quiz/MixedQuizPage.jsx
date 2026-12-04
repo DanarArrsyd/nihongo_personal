@@ -1,7 +1,6 @@
 import { ArrowLeft, SlidersHorizontal } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import Button from '../../components/ui/Button.jsx'
 import { createStudySession } from '../../services/studySession.js'
 import PracticeSessionSetup from '../practice/components/PracticeSessionSetup.jsx'
 import usePracticePersonalization from '../practice/usePracticePersonalization.js'
@@ -24,27 +23,29 @@ function createSession(config, personalization, sessionVersion = 0) {
 
 function ActiveSession({ session, onChangeSetup, onRestart }) {
   const { onComplete, onResponse } = useQuizPersistence(session.studySession)
+  const { config } = session
 
   return (
-    <>
-      <div className="mb-5 flex flex-col gap-3 rounded-2xl border border-border bg-paper-deep px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm text-ink-muted">
-          <strong className="text-ink">{session.config.count} soal</strong>
-          {' · '}{session.config.modules.length} materi
-          {' · '}{session.config.questionTypes.length} tipe
-        </p>
-        <Button type="button" variant="ghost" className="w-full sm:w-auto" onClick={onChangeSetup}>
-          <SlidersHorizontal size={16} aria-hidden="true" /> Ubah pengaturan
-        </Button>
-      </div>
-      <QuizSession
-        key={session.sessionVersion}
-        questions={session.questions}
-        onComplete={onComplete}
-        onResponse={onResponse}
-        onRestart={onRestart}
-      />
-    </>
+    <QuizSession
+      key={session.sessionVersion}
+      eyebrow={`${config.count} soal · ${config.modules.length} materi · ${config.questionTypes.length} tipe`}
+      exitTo="/practice"
+      headerAction={(
+        <button
+          type="button"
+          aria-label="Ubah pengaturan"
+          onClick={onChangeSetup}
+          className="grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-paper-deep active:bg-paper-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          <SlidersHorizontal aria-hidden="true" size={19} />
+        </button>
+      )}
+      title="Mixed Quiz"
+      questions={session.questions}
+      onComplete={onComplete}
+      onResponse={onResponse}
+      onRestart={onRestart}
+    />
   )
 }
 
@@ -82,6 +83,10 @@ export default function MixedQuizPage() {
     setSetupError(null)
   }
 
+  if (session) {
+    return <ActiveSession session={session} onChangeSetup={changeSetup} onRestart={restart} />
+  }
+
   return (
     <div className="page-frame max-w-6xl">
       <Link
@@ -100,15 +105,11 @@ export default function MixedQuizPage() {
       </header>
 
       <div className="mt-8">
-        {session ? (
-          <ActiveSession session={session} onChangeSetup={changeSetup} onRestart={restart} />
-        ) : (
-          <PracticeSessionSetup
-            isPreparing={personalization.isLoading}
-            error={setupError}
-            onStart={startSession}
-          />
-        )}
+        <PracticeSessionSetup
+          isPreparing={personalization.isLoading}
+          error={setupError}
+          onStart={startSession}
+        />
       </div>
     </div>
   )

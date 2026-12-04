@@ -86,7 +86,7 @@ describe('QuizSession', () => {
   it('shows the current question count and semantic answer trail without moving initial focus', () => {
     renderSession()
 
-    const heading = screen.getByRole('heading', { name: 'Soal 1 dari 2', level: 1 })
+    const heading = screen.getByRole('heading', { name: 'Soal 1 dari 2', level: 2 })
     expect(heading).not.toHaveFocus()
     expect(screen.getByRole('button', { name: 'Soal 1, saat ini' }))
       .toHaveAttribute('aria-current', 'step')
@@ -149,7 +149,7 @@ describe('QuizSession', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Soal berikutnya' }))
 
-    expect(screen.getByRole('heading', { name: 'Soal 2 dari 2', level: 1 })).toHaveFocus()
+    expect(screen.getByRole('heading', { name: 'Soal 2 dari 2', level: 2 })).toHaveFocus()
     expect(screen.getByRole('button', { name: 'Soal 1, benar' })).toBeEnabled()
     expect(screen.getByRole('button', { name: 'Soal 2, saat ini' }))
       .toHaveAttribute('aria-current', 'step')
@@ -163,13 +163,13 @@ describe('QuizSession', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Soal sebelumnya' }))
 
-    expect(screen.getByRole('heading', { name: 'Soal 1 dari 3', level: 1 })).toHaveFocus()
+    expect(screen.getByRole('heading', { name: 'Soal 1 dari 3', level: 2 })).toHaveFocus()
     expect(screen.getByRole('status')).toHaveTextContent('Benar')
     expect(screen.getByRole('button', { name: 'makan' })).toBeDisabled()
 
     fireEvent.click(screen.getByRole('button', { name: 'Soal 2, benar' }))
 
-    expect(screen.getByRole('heading', { name: 'Soal 2 dari 3', level: 1 })).toHaveFocus()
+    expect(screen.getByRole('heading', { name: 'Soal 2 dari 3', level: 2 })).toHaveFocus()
     expect(screen.getByRole('button', { name: 'Benar' })).toBeDisabled()
     expect(screen.getByRole('button', { name: 'Soal 3, belum dijawab' })).toBeDisabled()
   })
@@ -197,7 +197,7 @@ describe('QuizSession', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Soal berikutnya' }))
     fireEvent.click(screen.getByRole('button', { name: 'Salah' }))
 
-    expect(screen.getByRole('heading', { name: 'Hasil quiz', level: 1 })).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'Hasil quiz', level: 2 })).toBeVisible()
     expect(screen.getByText('1 dari 2')).toBeVisible()
     expect(screen.getByText('50%')).toHaveClass('text-ink')
 

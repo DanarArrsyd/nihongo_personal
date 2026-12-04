@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it, vi } from 'vitest'
 
 import FlashcardSession from './FlashcardSession.jsx'
@@ -53,6 +54,7 @@ function renderSession(props = {}) {
       onRestart={() => cards}
       {...props}
     />,
+    { wrapper: MemoryRouter },
   )
 }
 
@@ -71,7 +73,7 @@ describe('FlashcardSession', () => {
     expect(screen.getByRole('heading', { name: '食べる' })).toBeVisible()
     expect(screen.queryByText('makan')).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Tampilkan jawaban' })).toBeVisible()
-    expect(screen.getByRole('button', { name: /Again/ })).toBeDisabled()
+    expect(screen.queryByRole('button', { name: /Again/ })).not.toBeInTheDocument()
   })
 
   it('reveals Japanese answer content and moves focus to it', () => {
@@ -107,7 +109,7 @@ describe('FlashcardSession', () => {
     expect(screen.getByRole('heading', { name: '飲' })).toHaveFocus()
     expect(screen.queryByText('minum')).not.toBeInTheDocument()
     expect(screen.getByText('Kartu 2 dari 2')).toBeVisible()
-    expect(screen.getByRole('button', { name: /Again/ })).toBeDisabled()
+    expect(screen.queryByRole('button', { name: /Again/ })).not.toBeInTheDocument()
   })
 
   it('locks a rating immediately so a double click records only one response', () => {
@@ -395,10 +397,12 @@ describe('FlashcardSession', () => {
     renderSession()
 
     const revealButton = screen.getByRole('button', { name: 'Tampilkan jawaban' })
-    const ratingButton = screen.getByRole('button', { name: 'Again, tombol 1' })
-    expect(revealButton).toHaveClass('min-h-11')
+    expect(revealButton).toHaveClass('min-h-13')
     expect(revealButton.className).toContain('focus-visible:outline-2')
-    expect(ratingButton).toHaveClass('min-h-11')
+
+    reveal()
+    const ratingButton = screen.getByRole('button', { name: 'Again, tombol 1' })
+    expect(ratingButton).toHaveClass('min-h-13')
     expect(ratingButton.className).toContain('focus-visible:outline-2')
   })
 })

@@ -158,7 +158,7 @@ describe('Mixed quiz route', () => {
     })
 
     expect(screen.getByRole('heading', { name: 'Mixed Quiz', level: 1 })).toBeVisible()
-    expect(screen.getByText(/Kana, Vocabulary, Kanji, dan Grammar/)).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Ubah pengaturan' })).toBeVisible()
     expect(screen.getByRole('heading', { name: 'Soal 1 dari 10' })).toBeVisible()
 
     questions.forEach((question, index) => {

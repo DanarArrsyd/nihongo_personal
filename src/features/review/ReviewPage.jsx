@@ -31,10 +31,13 @@ function ReviewSession({ cards, onRefresh }) {
       allowKana
       autoFocus
       cards={cards}
+      eyebrow="今日の復習"
+      exitTo="/review"
+      title="Review"
       onComplete={onComplete}
       onResponse={onResponse}
       resultAction={(
-        <Button type="button" className="mt-7" onClick={onRefresh}>
+        <Button block size="lg" variant="secondary" onClick={onRefresh}>
           Muat antrean terbaru
         </Button>
       )}
@@ -91,6 +94,10 @@ export default function ReviewPage({ loadReviews = listDueReviews, now = getCurr
     setStarted(false)
     retry()
   }, [retry])
+
+  if (state.status === 'ready' && started) {
+    return <ReviewSession cards={cards} onRefresh={refreshQueue} />
+  }
 
   return (
     <div className="page-frame max-w-6xl">
@@ -160,9 +167,6 @@ export default function ReviewPage({ loadReviews = listDueReviews, now = getCurr
           </div>
         ) : null}
 
-        {state.status === 'ready' && started ? (
-          <ReviewSession cards={cards} onRefresh={refreshQueue} />
-        ) : null}
       </div>
     </div>
   )

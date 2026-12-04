@@ -1,5 +1,7 @@
 import { useEffect, useReducer, useRef } from 'react'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, RotateCcw } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import FocusSessionLayout from '../../components/session/FocusSessionLayout'
 import Button from '../../components/ui/Button'
 import AnswerFeedback from './components/AnswerFeedback'
 import AnswerTrail from './components/AnswerTrail'
@@ -10,7 +12,20 @@ import { validateQuiz } from './services/questionValidation'
 import { createQuizResponse } from './services/quizResponse'
 import { createQuizState, getQuizScore, quizSessionReducer } from './services/quizSession'
 
-export default function QuizSession({ questions, onComplete, onResponse, onRestart, now }) {
+const finishLinkClassName =
+  'inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-2xl border border-border bg-surface px-5 py-3 text-base font-semibold text-ink transition-[background-color,transform] duration-150 active:scale-[0.97] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
+
+export default function QuizSession({
+  eyebrow,
+  exitTo = '/practice',
+  headerAction = null,
+  questions,
+  onComplete,
+  onResponse,
+  onRestart,
+  now,
+  title = 'Quiz',
+}) {
   const validation = validateQuiz(questions)
   const [state, dispatch] = useReducer(
     quizSessionReducer,
@@ -57,13 +72,44 @@ export default function QuizSession({ questions, onComplete, onResponse, onResta
     })
   }, [onComplete, state, validation.valid])
 
-  if (!validation.valid) return <QuizUnavailable />
-  if (state.status === 'completed') return <QuizResults state={state} onRestart={onRestart} />
+  const layoutProps = { eyebrow, exitTo, headerAction, title }
+
+  if (!validation.valid) {
+    return (
+      <FocusSessionLayout {...layoutProps}>
+        <QuizUnavailable backTo={exitTo} />
+      </FocusSessionLayout>
+    )
+  }
+
+  if (state.status === 'completed') {
+    return (
+      <FocusSessionLayout
+        {...layoutProps}
+        progress={{ current: state.questions.length, total: state.questions.length, label: 'Kemajuan quiz' }}
+        footer={(
+          <div className="grid grid-cols-2 gap-2">
+            <Button block size="lg" variant="secondary" onClick={onRestart}>
+              <RotateCcw aria-hidden="true" size={17} />
+              Mulai lagi
+            </Button>
+            <Link to={exitTo} viewTransition className={finishLinkClassName}>
+              <Check aria-hidden="true" size={17} />
+              Selesai
+            </Link>
+          </div>
+        )}
+      >
+        <QuizResults state={state} />
+      </FocusSessionLayout>
+    )
+  }
 
   const question = state.questions[state.currentIndex]
   const response = state.responses[question.id]
   const hasPrevious = state.currentIndex > 0
   const hasNext = state.currentIndex < state.questions.length - 1
+  const answeredCount = Object.keys(state.responses).length
 
   function answerQuestion(userAnswer) {
     dispatch({
@@ -78,54 +124,61 @@ export default function QuizSession({ questions, onComplete, onResponse, onResta
   }
 
   return (
-    <section aria-label="Sesi quiz" className="mx-auto w-full max-w-5xl">
-      <div className="grid min-w-0 gap-5 lg:grid-cols-[minmax(0,1fr)_13rem] lg:items-start">
-        <article className="min-w-0 rounded-2xl border border-border bg-surface p-5 shadow-[0_12px_40px_rgba(64,54,41,0.05)] sm:p-7 lg:p-8">
-          <header className="mb-7 border-b border-border pb-5">
-            <p className="text-xs font-semibold tracking-[0.12em] text-accent uppercase">Quiz</p>
-            <h1
-              ref={questionHeadingRef}
-              tabIndex={-1}
-              className="mt-2 text-2xl font-semibold tracking-[-0.035em] text-ink outline-none sm:text-3xl focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4"
-            >
-              Soal {state.currentIndex + 1} dari {state.questions.length}
-            </h1>
-          </header>
-
-          <QuestionRenderer
-            question={question}
-            disabled={Boolean(response)}
-            onAnswer={answerQuestion}
-          />
-          <AnswerFeedback question={question} response={response} />
-
-          <div className="mt-8 flex flex-col-reverse gap-3 border-t border-border pt-5 sm:flex-row sm:justify-between">
+    <FocusSessionLayout
+      {...layoutProps}
+      confirmExit={answeredCount > 0}
+      progress={{ current: state.currentIndex + 1, total: state.questions.length, label: 'Kemajuan quiz' }}
+      footer={(
+        <div className="flex items-center gap-2">
+          <Button
+            type="button"
+            size="lg"
+            variant="secondary"
+            aria-label="Soal sebelumnya"
+            disabled={!hasPrevious}
+            onClick={() => navigate({ type: 'PREVIOUS' })}
+            className="shrink-0 px-4"
+          >
+            <ArrowLeft aria-hidden="true" size={18} />
+          </Button>
+          {hasNext ? (
             <Button
               type="button"
-              variant="ghost"
-              disabled={!hasPrevious}
-              onClick={() => navigate({ type: 'PREVIOUS' })}
+              block
+              size="lg"
+              disabled={!response}
+              onClick={() => navigate({ type: 'NEXT' })}
             >
-              <ArrowLeft aria-hidden="true" size={17} />
-              Soal sebelumnya
+              Soal berikutnya
+              <ArrowRight aria-hidden="true" size={18} />
             </Button>
-            {hasNext ? (
-              <Button
-                type="button"
-                disabled={!response}
-                onClick={() => navigate({ type: 'NEXT' })}
-              >
-                Soal berikutnya
-                <ArrowRight aria-hidden="true" size={17} />
-              </Button>
-            ) : null}
+          ) : (
+            <p className="flex-1 text-center text-sm text-ink-muted">Jawab soal terakhir untuk melihat hasil.</p>
+          )}
+        </div>
+      )}
+    >
+      <section aria-label="Sesi quiz" className="space-y-5">
+        <article className="min-w-0">
+          <h2
+            ref={questionHeadingRef}
+            tabIndex={-1}
+            className="text-xs font-semibold tracking-[0.12em] text-ink-muted uppercase outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4"
+          >
+            Soal {state.currentIndex + 1} dari {state.questions.length}
+          </h2>
+          <div className="mt-4">
+            <QuestionRenderer
+              question={question}
+              disabled={Boolean(response)}
+              onAnswer={answerQuestion}
+            />
           </div>
+          <AnswerFeedback key={question.id} question={question} response={response} />
         </article>
 
-        <aside className="min-w-0 rounded-2xl border border-border bg-paper-deep p-3 sm:p-4 lg:sticky lg:top-6">
-          <p className="mb-3 text-xs font-semibold tracking-[0.1em] text-ink-muted uppercase">
-            Jejak jawaban
-          </p>
+        <div className="border-t border-border pt-4">
+          <p className="mb-2 text-xs font-semibold tracking-[0.1em] text-ink-muted uppercase">Jejak jawaban</p>
           <AnswerTrail
             questions={state.questions}
             currentIndex={state.currentIndex}
@@ -136,8 +189,8 @@ export default function QuizSession({ questions, onComplete, onResponse, onResta
               }
             }}
           />
-        </aside>
-      </div>
-    </section>
+        </div>
+      </section>
+    </FocusSessionLayout>
   )
 }

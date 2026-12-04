@@ -1,7 +1,3 @@
-import { Eye } from 'lucide-react'
-
-import Button from '../../../components/ui/Button.jsx'
-
 function CardText({ as: Element = 'span', className = '', value, ...props }) {
   if (!value?.text) return null
 
@@ -20,7 +16,6 @@ export default function StudyCard({
   answerHeadingRef,
   card,
   cardHeadingRef,
-  onReveal,
   revealed,
 }) {
   const answerHeadingId = `${card.id}-answer-heading`
@@ -106,15 +101,7 @@ export default function StudyCard({
                 </section>
               ) : null}
             </section>
-          ) : (
-            <div className="flashcard-reveal border-t border-border pt-6 text-center">
-              <Button type="button" onClick={onReveal} className="w-full sm:w-auto">
-                <Eye aria-hidden="true" size={18} />
-                Tampilkan jawaban
-              </Button>
-              <p className="mt-3 text-xs text-ink-muted">Tekan Spasi untuk membuka jawaban</p>
-            </div>
-          )}
+          ) : null}
         </div>
       </div>
     </article>

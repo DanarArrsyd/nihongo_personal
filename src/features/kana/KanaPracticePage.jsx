@@ -1,21 +1,22 @@
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, SlidersHorizontal } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import Sheet from '../../components/ui/Sheet'
 import { createStudySession } from '../../services/studySession.js'
 import useQuizPersistence from '../persistence/useQuizPersistence.js'
 import QuizSession from '../quiz/QuizSession'
 import { createKanaQuiz } from '../quiz/adapters/kanaQuizAdapter.js'
-import QuizUnavailable from '../quiz/components/QuizUnavailable'
 import { validateQuiz } from '../quiz/services/questionValidation.js'
 import PracticeModePicker from './components/PracticeModePicker'
 import { isSupportedScript } from './services/kanaData'
 
 const scriptNames = { hiragana: 'Hiragana', katakana: 'Katakana' }
 const supportedModes = new Set(['recognition', 'reverse', 'typing'])
+const modeLabels = { recognition: 'Pengenalan', reverse: 'Kebalikan', typing: 'Mengetik' }
 const modeGuidance = {
-  recognition: 'Choose the romaji that matches this kana.',
-  reverse: 'Choose the kana that matches this romaji.',
-  typing: 'Type the romaji reading for this kana.',
+  recognition: 'Pilih romaji yang sesuai',
+  reverse: 'Pilih kana yang sesuai',
+  typing: 'Ketik bacaan romaji',
 }
 
 function createSession(script, mode, sessionVersion = 0) {
@@ -27,6 +28,26 @@ function createSession(script, mode, sessionVersion = 0) {
       module: `kana:${script}:${mode}`,
     }),
   }
+}
+
+function ModeSwitcher({ script }) {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <>
+      <button
+        type="button"
+        aria-label="Ganti mode latihan"
+        onClick={() => setOpen(true)}
+        className="grid size-11 place-items-center rounded-full text-ink transition-colors hover:bg-paper-deep active:bg-paper-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        <SlidersHorizontal aria-hidden="true" size={19} />
+      </button>
+      <Sheet open={open} onClose={() => setOpen(false)} title="Ganti mode latihan" description="Sesi baru dimulai dengan mode yang kamu pilih.">
+        <PracticeModePicker script={script} />
+      </Sheet>
+    </>
+  )
 }
 
 function PracticeSession({ mode, script }) {
@@ -43,38 +64,17 @@ function PracticeSession({ mode, script }) {
   }
 
   return (
-    <div className="page-frame max-w-6xl">
-      <Link
-        to="/practice"
-        className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink-muted hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-      >
-        <ArrowLeft size={16} aria-hidden="true" /> Practice overview
-      </Link>
-
-      <header className="mt-6 flex flex-col justify-between gap-6 border-b border-border pb-7 lg:flex-row lg:items-end">
-        <div>
-          <p className="text-sm font-semibold capitalize text-accent">{modeGuidance[mode]}</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
-            {scriptNames[script]} {mode}
-          </h1>
-        </div>
-        <PracticeModePicker script={script} />
-      </header>
-
-      <div className="mt-8">
-        {validation.valid ? (
-          <QuizSession
-            key={session.sessionVersion}
-            questions={session.questions}
-            onComplete={onComplete}
-            onResponse={onResponse}
-            onRestart={restart}
-          />
-        ) : (
-          <QuizUnavailable />
-        )}
-      </div>
-    </div>
+    <QuizSession
+      key={session.sessionVersion}
+      eyebrow={modeGuidance[mode]}
+      exitTo="/practice"
+      headerAction={<ModeSwitcher script={script} />}
+      title={`${scriptNames[script]} · ${modeLabels[mode]}`}
+      questions={validation.valid ? session.questions : []}
+      onComplete={onComplete}
+      onResponse={onResponse}
+      onRestart={restart}
+    />
   )
 }
 
