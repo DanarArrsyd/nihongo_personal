@@ -42,3 +42,15 @@ describe('grammarData', () => {
     expect(getRelatedGrammar()).toEqual([])
   })
 })
+
+describe('filterGrammar', () => {
+  it('combines level and text search', async () => {
+    const { filterGrammar } = await import('./grammarData')
+    const items = getGrammar()
+    const first = items[0]
+    expect(filterGrammar(items)).toHaveLength(items.length)
+    expect(filterGrammar(items, { query: first.pattern })).toContain(first)
+    expect(filterGrammar(items, { level: 'N1' })).toHaveLength(0)
+    expect(filterGrammar(items, { query: 'zzz-tidak-ada' })).toHaveLength(0)
+  })
+})

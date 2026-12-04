@@ -86,3 +86,15 @@ describe('kanji data service', () => {
     expect(getRelatedVocabulary(null)).toEqual([])
   })
 })
+
+describe('filterKanji', () => {
+  it('searches character, meaning, and readings', async () => {
+    const { filterKanji } = await import('./kanjiData')
+    const items = getKanji()
+    expect(filterKanji(items, '')).toHaveLength(items.length)
+    expect(filterKanji(items, '食').map((item) => item.kanji)).toContain('食')
+    expect(filterKanji(items, 'MAKAN').some((item) => item.kanji === '食')).toBe(true)
+    expect(filterKanji(items, 'ショク').some((item) => item.kanji === '食')).toBe(true)
+    expect(filterKanji(items, 'zzz-tidak-ada')).toHaveLength(0)
+  })
+})

@@ -44,15 +44,19 @@ describe('ProgressPage', () => {
     const useAnalytics = () => ({ analytics, retry: vi.fn(), status: 'ready' })
     render(<MemoryRouter><ProgressPage useAnalytics={useAnalytics} /></MemoryRouter>)
 
-    expect(screen.getByRole('heading', { name: 'Progress', level: 1 })).toBeVisible()
-    expect(screen.getByRole('progressbar', { name: 'Overall mastery' })).toHaveAttribute('aria-valuenow', '12')
-    expect(screen.getByRole('heading', { name: 'Mastery per modul' })).toBeVisible()
-    expect(screen.getByText('Mixed Quiz')).toBeVisible()
-    expect(screen.getAllByText('80%')).toHaveLength(2)
+    expect(screen.getByRole('heading', { name: 'Progres', level: 1 })).toBeVisible()
+    expect(screen.getByRole('progressbar', { name: 'Penguasaan keseluruhan' })).toHaveAttribute('aria-valuenow', '12')
+    expect(screen.getByRole('heading', { name: 'Penguasaan per modul' })).toBeVisible()
     expect(screen.getByText('3 hari')).toBeVisible()
     expect(screen.getByText('24')).toBeVisible()
-    expect(screen.getByText('Current streak · best 5')).toBeVisible()
-    expect(screen.getByRole('link', { name: /Kelola backup/ })).toHaveAttribute('href', '/data-safety')
+    expect(screen.getByText('Streak · terbaik 5')).toBeVisible()
+    expect(screen.getByRole('link', { name: /Kelola cadangan/ })).toHaveAttribute('href', '/data-safety')
+
+    expect(screen.getByText('Mixed Quiz').closest('details')).not.toHaveAttribute('open')
+    fireEvent.click(screen.getByText('Riwayat belajar'))
+    expect(screen.getByText('Mixed Quiz')).toBeVisible()
+    fireEvent.click(screen.getByText('Akurasi latihan'))
+    expect(screen.getAllByText('80%')).toHaveLength(2)
   })
 
   it('shows an honest empty-state note', () => {
@@ -64,6 +68,7 @@ describe('ProgressPage', () => {
     render(<MemoryRouter><ProgressPage useAnalytics={useAnalytics} /></MemoryRouter>)
 
     expect(screen.getByText(/Belum ada aktivitas tersimpan/)).toBeVisible()
+    fireEvent.click(screen.getByText('Riwayat belajar'))
     expect(screen.getByRole('heading', { name: 'Belum ada sesi selesai' })).toBeVisible()
   })
 

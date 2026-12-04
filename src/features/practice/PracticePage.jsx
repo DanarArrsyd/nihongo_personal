@@ -1,133 +1,114 @@
-import { ArrowRight, Blend, Keyboard, Layers3, PenLine, Repeat2, ScanText } from 'lucide-react'
+import { ArrowRight, Blend, Layers3, PenLine, SlidersHorizontal } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import Badge from '../../components/ui/Badge'
-import Card from '../../components/ui/Card'
+
+const quickStarts = [
+  {
+    id: 'mixed',
+    to: '/practice/mixed?mulai=1',
+    icon: Blend,
+    title: '10 soal campuran',
+    detail: 'Kana, kosakata, kanji, dan tata bahasa dalam satu sesi.',
+    tone: 'bg-accent text-white',
+    iconTone: 'bg-white/15 text-white',
+    detailTone: 'text-white/80',
+  },
+  {
+    id: 'flashcards',
+    to: '/practice/flashcards',
+    icon: Layers3,
+    title: 'Flashcard',
+    detail: 'Ingat aktif dengan deck kosakata, kanji, atau pola.',
+    tone: 'bg-surface text-ink border border-border',
+    iconTone: 'bg-paper-deep text-accent',
+    detailTone: 'text-ink-muted',
+  },
+  {
+    id: 'writing',
+    to: '/practice/writing/kana/hiragana/a',
+    icon: PenLine,
+    title: 'Tulis kana',
+    detail: 'Ikuti urutan dan arah goresan dengan jari atau stylus.',
+    tone: 'bg-surface text-ink border border-border',
+    iconTone: 'bg-accent-soft text-accent',
+    detailTone: 'text-ink-muted',
+  },
+]
 
 const scripts = [
-  { id: 'hiragana', name: 'Hiragana', sample: 'あ', japanese: 'ひらがな' },
-  { id: 'katakana', name: 'Katakana', sample: 'ア', japanese: 'カタカナ' },
+  { id: 'hiragana', name: 'Hiragana', sample: 'あ' },
+  { id: 'katakana', name: 'Katakana', sample: 'ア' },
 ]
 
-const modes = [
-  { icon: ScanText, name: 'Recognition', detail: 'Kana → romaji' },
-  { icon: Repeat2, name: 'Reverse', detail: 'Romaji → kana' },
-  { icon: Keyboard, name: 'Typing', detail: 'Type the reading' },
+const kanaModes = [
+  { id: 'recognition', name: 'Pengenalan', detail: 'Kana → romaji' },
+  { id: 'reverse', name: 'Kebalikan', detail: 'Romaji → kana' },
+  { id: 'typing', name: 'Mengetik', detail: 'Ketik bacaannya' },
 ]
+
+const tileClassName =
+  'group flex h-full min-h-32 flex-col rounded-3xl p-4 transition-[transform,box-shadow] hover:shadow-[0_14px_34px_rgba(38,37,34,0.08)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:p-5'
 
 export default function PracticePage() {
   return (
-    <div className="page-frame">
-      <header className="max-w-3xl">
-        <div className="mb-5 flex items-center gap-3">
-          <span className="study-seal" aria-hidden="true">練習</span>
-          <Badge variant="success">Active recall</Badge>
-        </div>
-        <h1 className="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">Practice</h1>
-        <p className="mt-4 max-w-2xl text-base leading-7 text-ink-muted sm:text-lg">
-          Latih Kana secara terarah atau gabungkan Kana, Vocabulary, Kanji, dan Grammar dalam satu sesi.
-        </p>
+    <div className="page-frame pt-6 sm:pt-10">
+      <header className="animate-fade-up">
+        <p lang="ja" className="font-japanese text-sm font-medium text-accent">練習</p>
+        <h1 className="mt-1 text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">Latihan</h1>
+        <p className="mt-2 max-w-xl text-base text-ink-muted">Mulai dengan satu ketukan, atau atur sesi sesuai fokusmu.</p>
       </header>
 
-      <section className="mt-10" aria-labelledby="mixed-quiz-title">
-        <Card className="relative overflow-hidden border-accent bg-accent-soft">
-          <div className="genko-grid absolute inset-y-0 right-0 w-52 opacity-50" aria-hidden="true" />
-          <div className="relative flex max-w-3xl flex-col items-start">
-            <span className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.12em] text-accent uppercase">
-              <Blend size={17} aria-hidden="true" /> 10 · 20 · 30 soal
-            </span>
-            <h2 id="mixed-quiz-title" className="mt-3 text-2xl font-semibold tracking-[-0.025em] sm:text-3xl">
-              Satu sesi, fokusmu sendiri
-            </h2>
-            <p className="mt-3 max-w-2xl leading-7 text-ink-muted">
-              Pilih materi dan tipe pertanyaan. Sistem mengurangi pengulangan serta memprioritaskan bagian yang masih lemah.
-            </p>
-            <Link
-              to="/practice/mixed"
-              className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-xl bg-accent px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#B9403C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              Atur Mixed Quiz <ArrowRight size={17} aria-hidden="true" />
-            </Link>
-          </div>
-        </Card>
-      </section>
-
-      <section className="mt-8" aria-labelledby="flashcards-title">
-        <Card className="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex max-w-2xl items-start gap-4">
-            <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-paper-deep text-accent" aria-hidden="true">
-              <Layers3 size={20} />
-            </span>
-            <div>
-              <h2 id="flashcards-title" className="text-xl font-semibold tracking-[-0.02em]">Flashcards</h2>
-              <p className="mt-2 text-sm leading-6 text-ink-muted">
-                Latih ingatan aktif dengan deck Vocabulary, Kanji, atau Grammar.
-              </p>
-            </div>
-          </div>
-          <Link
-            to="/practice/flashcards"
-            className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border border-border bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            Pilih deck Flashcards <ArrowRight size={17} aria-hidden="true" />
-          </Link>
-        </Card>
-      </section>
-
-      <section className="mt-8" aria-labelledby="writing-title">
-        <Card className="relative overflow-hidden">
-          <div className="genko-grid absolute inset-y-0 right-0 w-48 opacity-55" aria-hidden="true" />
-          <div className="relative flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex max-w-2xl items-start gap-4">
-              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent" aria-hidden="true">
-                <PenLine size={20} />
-              </span>
-              <div>
-                <p lang="ja" className="font-japanese text-xs font-semibold text-accent">書き方 · Kakikata</p>
-                <h2 id="writing-title" className="mt-1 text-xl font-semibold tracking-[-0.02em]">Kana Writing Practice</h2>
-                <p className="mt-2 text-sm leading-6 text-ink-muted">
-                  Pelajari urutan dan arah stroke Hiragana atau Katakana dengan jari, stylus, maupun mouse.
-                </p>
-              </div>
-            </div>
-            <Link
-              to="/practice/writing/kana/hiragana/a"
-              className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              Mulai menulis <ArrowRight size={17} aria-hidden="true" />
-            </Link>
-          </div>
-        </Card>
-      </section>
-
-      <div className="mt-10 grid gap-5 xl:grid-cols-2">
-        {scripts.map((script) => (
-          <Card key={script.id} className="relative overflow-hidden">
-            <div className="genko-grid absolute inset-y-0 right-0 w-36 opacity-60" aria-hidden="true" />
-            <div className="relative flex min-h-52 flex-col items-start">
-              <p lang="ja" className="font-japanese text-sm text-accent">{script.japanese}</p>
-              <div className="mt-2 flex w-full items-center justify-between gap-6">
-                <h2 className="text-2xl font-semibold">{script.name}</h2>
-                <span lang="ja" className="font-japanese text-6xl" aria-hidden="true">{script.sample}</span>
-              </div>
-              <Link
-                to={`/practice/kana/${script.id}/recognition`}
-                className="mt-auto inline-flex items-center gap-2 rounded-xl bg-ink px-4 py-3 text-sm font-semibold text-white transition hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              >
-                Practice {script.name} <ArrowRight size={17} aria-hidden="true" />
+      <section aria-labelledby="quick-start-heading" className="mt-6">
+        <h2 id="quick-start-heading" className="text-xs font-bold tracking-[0.14em] text-ink-muted uppercase">Mulai cepat</h2>
+        <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {quickStarts.map(({ detail, detailTone, icon: Icon, iconTone, id, title, to, tone }) => (
+            <li key={id} className={id === 'mixed' ? 'col-span-2 sm:col-span-1' : ''}>
+              <Link to={to} viewTransition className={`${tileClassName} ${tone}`}>
+                <span className={`grid size-10 place-items-center rounded-xl ${iconTone}`} aria-hidden="true">
+                  <Icon size={20} />
+                </span>
+                <span className="mt-auto flex items-center justify-between gap-2 pt-4">
+                  <span className="text-lg font-semibold">{title}</span>
+                  <ArrowRight aria-hidden="true" size={18} className="shrink-0 transition-transform group-hover:translate-x-0.5" />
+                </span>
+                <span className={`mt-1 text-sm leading-5 ${detailTone} ${id === 'mixed' ? '' : 'hidden sm:block'}`}>{detail}</span>
               </Link>
-            </div>
-          </Card>
-        ))}
-      </div>
+            </li>
+          ))}
+        </ul>
+        <Link
+          to="/practice/mixed"
+          viewTransition
+          className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-xl text-sm font-semibold text-ink-muted hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          <SlidersHorizontal aria-hidden="true" size={16} /> Atur Mixed Quiz sendiri
+        </Link>
+      </section>
 
-      <section className="mt-8 border-t border-border pt-7" aria-labelledby="practice-modes-title">
-        <h2 id="practice-modes-title" className="text-lg font-semibold">Three ways to recall</h2>
-        <div className="mt-4 grid gap-3 md:grid-cols-3">
-          {modes.map(({ detail, icon: Icon, name }) => (
-            <div key={name} className="flex items-center gap-3 rounded-xl border border-border bg-surface px-4 py-3">
-              <Icon size={18} className="text-accent" aria-hidden="true" />
-              <div><p className="text-sm font-semibold">{name}</p><p className="text-xs text-ink-muted">{detail}</p></div>
-            </div>
+      <section aria-labelledby="kana-practice-heading" className="mt-6">
+        <h2 id="kana-practice-heading" className="text-xs font-bold tracking-[0.14em] text-ink-muted uppercase">Latihan kana</h2>
+        <div className="mt-3 grid gap-3 lg:grid-cols-2">
+          {scripts.map((script) => (
+            <section key={script.id} aria-labelledby={`${script.id}-practice-heading`} className="rounded-3xl border border-border bg-surface p-4 sm:p-5">
+              <div className="flex items-center justify-between gap-4">
+                <h3 id={`${script.id}-practice-heading`} className="text-lg font-semibold text-ink">{script.name}</h3>
+                <span lang="ja" aria-hidden="true" className="font-japanese text-4xl leading-none text-ink/85">{script.sample}</span>
+              </div>
+              <ul className="mt-3 grid grid-cols-3 gap-2">
+                {kanaModes.map((mode) => (
+                  <li key={mode.id}>
+                    <Link
+                      to={`/practice/kana/${script.id}/${mode.id}`}
+                      viewTransition
+                      aria-label={`${script.name} ${mode.name}`}
+                      className="flex min-h-16 min-w-0 flex-col justify-center rounded-2xl border border-border bg-paper px-2 py-2 sm:px-3 transition-[background-color,transform] hover:bg-paper-deep active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      <span className="truncate text-[0.8125rem] font-semibold text-ink sm:text-sm">{mode.name}</span>
+                      <span className="truncate text-xs text-ink-muted">{mode.detail}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
         </div>
       </section>

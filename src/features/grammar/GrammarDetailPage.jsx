@@ -1,109 +1,109 @@
-import { ArrowLeft, BookOpenText } from 'lucide-react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
+import ItemPager from '../../components/navigation/ItemPager'
+import useSwipeNavigation from '../../components/navigation/useSwipeNavigation'
 import Badge from '../../components/ui/Badge'
-import Card from '../../components/ui/Card'
+import TopBar from '../../components/ui/TopBar'
+import { getAdjacentItems } from '../../utils/listNavigation'
+import DetailNotFound from '../learn/components/DetailNotFound'
 import GrammarFormula from './components/GrammarFormula'
 import RelatedGrammar from './components/RelatedGrammar'
-import { getGrammarById, getRelatedGrammar } from './services/grammarData'
+import { getGrammar, getRelatedGrammar } from './services/grammarData'
+
+const sectionHeadingClassName = 'text-xs font-bold tracking-[0.14em] text-ink-muted uppercase'
+
+function toPagerItem(item) {
+  return item ? { to: `/learn/grammar/${item.id}`, label: item.pattern, lang: 'ja' } : null
+}
 
 export default function GrammarDetailPage() {
   const { grammarId } = useParams()
-  const item = getGrammarById(grammarId)
+  const grammar = getGrammar()
+  const { index, next, previous } = getAdjacentItems(grammar, grammarId)
+  const item = grammar[index]
+  const swipeHandlers = useSwipeNavigation({
+    nextTo: toPagerItem(next)?.to,
+    previousTo: toPagerItem(previous)?.to,
+  })
 
   if (!item) {
     return (
-      <div className="page-frame">
-        <p className="text-sm font-semibold tracking-[0.14em] text-accent uppercase">404 / Grammar</p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-[-0.04em] text-ink">
-          Pola grammar tidak ditemukan
-        </h1>
-        <p className="mt-4 max-w-md leading-7 text-ink-muted">
-          Pola ini belum tersedia dalam kurikulum dasar saat ini.
-        </p>
-        <Link
-          to="/learn/grammar"
-          className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-xl bg-ink px-4 py-3 text-sm font-semibold text-white hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          <ArrowLeft size={17} aria-hidden="true" /> Kembali ke Grammar
-        </Link>
-      </div>
+      <DetailNotFound
+        backLabel="Kembali ke Tata bahasa"
+        backTo="/learn/grammar"
+        description="Pola ini belum tersedia dalam kurikulum dasar saat ini."
+        title="Pola tidak ditemukan"
+      />
     )
   }
 
   const relatedGrammar = getRelatedGrammar(item)
 
   return (
-    <div className="page-frame max-w-6xl">
-      <Link
-        to="/learn/grammar"
-        className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink-muted hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-      >
-        <ArrowLeft size={16} aria-hidden="true" /> Kembali ke Grammar
-      </Link>
-
-      <div className="mt-7 grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1fr)_19rem]">
-        <div className="min-w-0 space-y-6">
-          <Card className="p-6 sm:p-8">
-            <Badge variant="accent">{item.jlpt} curated collection</Badge>
-            <h1 lang="ja" className="font-japanese mt-5 break-words text-4xl font-semibold tracking-[-0.04em] text-ink [overflow-wrap:anywhere] sm:text-6xl">
+    <>
+      <TopBar
+        backLabel="Kembali ke Tata bahasa"
+        backTo="/learn/grammar"
+        subtitle={`${index + 1} dari ${grammar.length}`}
+        title="Tata bahasa"
+        titleAs="p"
+      />
+      <div className="page-frame max-w-3xl pt-5 sm:pt-8">
+        <article {...swipeHandlers} className="touch-pan-y space-y-6">
+          <section className="rounded-3xl border border-border bg-surface p-5 sm:p-8">
+            <Badge variant="accent">{item.jlpt}</Badge>
+            <h1 lang="ja" className="font-japanese mt-4 break-words text-4xl font-semibold tracking-[-0.03em] text-ink [overflow-wrap:anywhere] sm:text-5xl">
               {item.pattern}
             </h1>
-            <p className="mt-3 break-words text-xl font-semibold leading-8 text-ink [overflow-wrap:anywhere]">{item.meaning}</p>
+            <p className="mt-2 break-words text-lg font-semibold leading-7 text-ink [overflow-wrap:anywhere]">{item.meaning}</p>
 
-            <section className="mt-8 border-t border-border pt-7" aria-labelledby="formula-title">
-              <p id="formula-title" className="text-xs font-bold tracking-[0.16em] text-ink-muted uppercase">
-                Pola pembentukan
-              </p>
-              <div className="mt-4">
-                <GrammarFormula structure={item.structure} />
-              </div>
+            <div className="mt-6 border-t border-border pt-5" aria-labelledby="formula-title" role="region">
+              <h2 id="formula-title" className={sectionHeadingClassName}>Pola pembentukan</h2>
+              <div className="mt-3"><GrammarFormula structure={item.structure} /></div>
+            </div>
+          </section>
+
+          {item.explanation ? (
+            <section aria-labelledby="explanation-title">
+              <h2 id="explanation-title" className={sectionHeadingClassName}>Penjelasan</h2>
+              <p className="mt-2 leading-7 text-ink">{item.explanation}</p>
             </section>
-          </Card>
+          ) : null}
 
-          <Card className="p-6 sm:p-8">
-            <h2 className="text-xl font-semibold tracking-[-0.025em] text-ink">Penjelasan</h2>
-            <p className="mt-4 leading-7 text-ink-muted">{item.explanation}</p>
-          </Card>
-
-          <Card className="p-6 sm:p-8">
-            <h2 className="text-xl font-semibold tracking-[-0.025em] text-ink">Contoh kalimat</h2>
-            <ol className="mt-5 space-y-4">
+          <section aria-labelledby="examples-title">
+            <h2 id="examples-title" className={sectionHeadingClassName}>Contoh kalimat</h2>
+            <ol className="mt-2 space-y-3">
               {item.examples.map((example) => (
-                <li key={example.japanese} className="min-w-0 rounded-2xl border border-border bg-paper p-4 sm:p-5">
-                  <p lang="ja" className="font-japanese break-words text-xl font-medium leading-relaxed text-ink [overflow-wrap:anywhere]">
+                <li key={example.japanese} className="min-w-0 rounded-2xl border border-border bg-surface p-4">
+                  <p lang="ja" className="font-japanese break-words text-lg font-medium leading-relaxed text-ink [overflow-wrap:anywhere]">
                     {example.japanese}
                   </p>
                   <p
                     lang={example.reading ? 'ja' : undefined}
                     aria-label={example.reading ? undefined : 'Bacaan tidak tersedia'}
-                    className="font-japanese mt-2 break-words text-sm leading-7 text-ink-muted [overflow-wrap:anywhere]"
+                    className="font-japanese mt-1 break-words text-sm leading-7 text-ink-muted [overflow-wrap:anywhere]"
                   >
                     {example.reading || '—'}
                   </p>
-                  <p className="mt-2 text-sm font-medium leading-6 text-ink">{example.meaning}</p>
+                  <p className="mt-1 text-sm font-medium leading-6 text-ink">{example.meaning}</p>
                 </li>
               ))}
             </ol>
-          </Card>
-        </div>
+          </section>
 
-        <aside>
-          <Card className="xl:sticky xl:top-6">
-            <div className="flex items-center gap-3">
-              <span className="grid size-10 place-items-center rounded-xl bg-matcha-soft text-matcha">
-                <BookOpenText size={19} aria-hidden="true" />
-              </span>
-              <div>
-                <p className="text-xs font-bold tracking-[0.14em] text-ink-muted uppercase">Koneksi</p>
-                <h2 className="mt-0.5 text-xl font-semibold tracking-[-0.025em] text-ink">Pola terkait</h2>
-              </div>
-            </div>
-            <div className="mt-5">
-              <RelatedGrammar items={relatedGrammar} />
-            </div>
-          </Card>
-        </aside>
+          <section aria-labelledby="related-grammar-title">
+            <h2 id="related-grammar-title" className={sectionHeadingClassName}>Pola terkait</h2>
+            <div className="mt-2"><RelatedGrammar items={relatedGrammar} /></div>
+          </section>
+        </article>
+
+        <ItemPager
+          label="Navigasi tata bahasa"
+          next={toPagerItem(next)}
+          position={index + 1}
+          previous={toPagerItem(previous)}
+          total={grammar.length}
+        />
       </div>
-    </div>
+    </>
   )
 }

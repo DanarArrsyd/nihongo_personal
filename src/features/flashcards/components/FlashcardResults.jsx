@@ -26,7 +26,7 @@ export default function FlashcardResults({ headingRef, onRestart, resultAction, 
           Hasil flashcard
         </h2>
         <p className="mt-4 text-base text-ink-muted">
-          {state.responses.length} kartu telah Anda nilai.
+          {state.responses.length} kartu sudah kamu nilai.
         </p>
         {resultAction ?? (typeof onRestart === 'function' ? (
           <Button type="button" className="mt-7" onClick={onRestart}>

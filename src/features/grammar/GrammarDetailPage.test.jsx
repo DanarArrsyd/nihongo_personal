@@ -2,8 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import GrammarDetailPage from './GrammarDetailPage'
 
-vi.mock('./services/grammarData', () => ({
-  getGrammarById: () => ({
+const missingReadingItem = {
     id: 'n5-grammar-missing-reading',
     pattern: '～です',
     meaning: 'adalah',
@@ -16,7 +15,10 @@ vi.mock('./services/grammarData', () => ({
         meaning: 'Saya adalah pelajar.',
       },
     ],
-  }),
+}
+
+vi.mock('./services/grammarData', () => ({
+  getGrammar: () => [missingReadingItem],
   getRelatedGrammar: () => [],
 }))
 

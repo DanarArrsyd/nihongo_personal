@@ -1,16 +1,18 @@
-export default function WeeklyStudyChart({ activity }) {
+export default function WeeklyStudyChart({ activity, embedded = false }) {
   const maxMinutes = Math.max(...activity.map((day) => day.minutes), 1)
   const totalMinutes = activity.reduce((total, day) => total + day.minutes, 0)
 
   return (
-    <figure aria-labelledby="weekly-heading" className="rounded-2xl border border-border bg-surface p-5 sm:p-7">
+    <figure aria-labelledby="weekly-heading" className={embedded ? 'px-5 pb-5 sm:px-7' : 'rounded-2xl border border-border bg-surface p-5 sm:p-7'}>
       <div className="flex items-end justify-between gap-5">
-        <div>
-          <p className="font-japanese text-sm font-semibold text-accent">七日</p>
-          <h2 id="weekly-heading" className="mt-1 text-xl font-semibold tracking-[-0.03em] text-ink">
-            Aktivitas 7 hari
-          </h2>
-        </div>
+        {embedded ? <span /> : (
+          <div>
+            <p className="font-japanese text-sm font-semibold text-accent">七日</p>
+            <h2 id="weekly-heading" className="mt-1 text-xl font-semibold tracking-[-0.03em] text-ink">
+              Aktivitas 7 hari
+            </h2>
+          </div>
+        )}
         <p className="text-right">
           <strong className="block text-2xl font-semibold tracking-[-0.04em] tabular-nums text-ink">{totalMinutes}</strong>
           <span className="text-xs text-ink-muted">menit</span>

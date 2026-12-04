@@ -82,7 +82,7 @@ export default function PwaStatus({ useRegistration = useRegisterSW }) {
     <aside
       role="status"
       aria-live="polite"
-      className="fixed right-4 bottom-4 left-4 z-50 rounded-2xl border border-border bg-surface p-4 shadow-[0_18px_60px_rgba(64,54,41,0.18)] sm:left-auto sm:w-[26rem] lg:right-8"
+      className="fixed right-4 bottom-[calc(var(--toast-offset)+env(safe-area-inset-bottom))] left-4 z-50 rounded-2xl border border-border bg-surface p-4 shadow-[0_18px_60px_rgba(64,54,41,0.18)] sm:left-auto sm:w-[26rem] lg:right-8"
     >
       <div className="flex items-start gap-3">
         <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${notice.tone === 'offline' || notice.tone === 'error' ? 'bg-accent-soft text-accent' : 'bg-matcha-soft text-matcha'}`}>

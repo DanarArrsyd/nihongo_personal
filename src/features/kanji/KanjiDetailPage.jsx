@@ -1,14 +1,17 @@
-import { ArrowLeft, BookOpenText } from 'lucide-react'
-import { Link, useParams } from 'react-router-dom'
+import { useParams } from 'react-router-dom'
+import ItemPager from '../../components/navigation/ItemPager'
+import useSwipeNavigation from '../../components/navigation/useSwipeNavigation'
 import Badge from '../../components/ui/Badge'
-import Card from '../../components/ui/Card'
-import RelatedVocabulary from './components/RelatedVocabulary'
-import KanjiExamples from './components/KanjiExamples'
+import TopBar from '../../components/ui/TopBar'
+import { getAdjacentItems } from '../../utils/listNavigation'
+import DetailNotFound from '../learn/components/DetailNotFound'
 import KanjiDataNotice from './components/KanjiDataNotice'
-import { getKanjiById, getKanjiExamples, getRelatedVocabulary } from './services/kanjiData'
+import KanjiExamples from './components/KanjiExamples'
+import RelatedVocabulary from './components/RelatedVocabulary'
+import { getKanji, getKanjiExamples, getRelatedVocabulary } from './services/kanjiData'
 
 function ReadingList({ items }) {
-  if (items.length === 0) return <span aria-label="No reading">—</span>
+  if (items.length === 0) return <span aria-label="Tidak ada bacaan">—</span>
 
   return (
     <span lang="ja" className="font-japanese break-words [overflow-wrap:anywhere]">
@@ -17,27 +20,28 @@ function ReadingList({ items }) {
   )
 }
 
+function toPagerItem(item) {
+  return item ? { to: `/learn/kanji/${item.id}`, label: `${item.kanji} · ${item.meaning[0]}` } : null
+}
+
 export default function KanjiDetailPage() {
   const { kanjiId } = useParams()
-  const item = getKanjiById(kanjiId)
+  const kanji = getKanji()
+  const { index, next, previous } = getAdjacentItems(kanji, kanjiId)
+  const item = kanji[index]
+  const swipeHandlers = useSwipeNavigation({
+    nextTo: toPagerItem(next)?.to,
+    previousTo: toPagerItem(previous)?.to,
+  })
 
   if (!item) {
     return (
-      <div className="page-frame">
-        <p className="text-sm font-semibold tracking-[0.14em] text-accent uppercase">404 / Kanji</p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-[-0.04em] text-ink">
-          Kanji not found
-        </h1>
-        <p className="mt-4 max-w-md leading-7 text-ink-muted">
-          This character is not part of the current beginner collection.
-        </p>
-        <Link
-          to="/learn/kanji"
-          className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-xl bg-ink px-4 py-3 text-sm font-semibold text-white hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          <ArrowLeft size={17} aria-hidden="true" /> Back to Kanji
-        </Link>
-      </div>
+      <DetailNotFound
+        backLabel="Kembali ke Kanji"
+        backTo="/learn/kanji"
+        description="Karakter ini tidak ada di koleksi pemula saat ini."
+        title="Kanji tidak ditemukan"
+      />
     )
   }
 
@@ -45,91 +49,60 @@ export default function KanjiDetailPage() {
   const examples = getKanjiExamples(item)
 
   return (
-    <div className="page-frame max-w-7xl">
-      <Link
-        to="/learn/kanji"
-        className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink-muted hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-      >
-        <ArrowLeft size={16} aria-hidden="true" /> Back to Kanji
-      </Link>
-
-      <div className="mt-7 grid min-w-0 gap-6 xl:grid-cols-[minmax(18rem,0.82fr)_minmax(0,1.18fr)]">
-        <Card className="overflow-hidden p-0 sm:p-0">
-          <div className="kanji-specimen-grid relative grid min-h-80 place-items-center sm:min-h-[30rem]">
-            <div className="absolute top-5 left-5">
-              <Badge variant="accent">{item.jlpt}</Badge>
-            </div>
-            <h1
-              lang="ja"
-              className="font-japanese text-[9rem] font-medium leading-none text-ink sm:text-[13rem]"
-            >
-              {item.kanji}
-            </h1>
-            <span className="absolute right-0 bottom-0 border-t border-l border-border bg-surface/95 px-4 py-2.5 text-xs font-bold tracking-[0.12em] text-ink-muted uppercase">
-              {item.strokes} strokes
+    <>
+      <TopBar
+        backLabel="Kembali ke Kanji"
+        backTo="/learn/kanji"
+        subtitle={`${index + 1} dari ${kanji.length}`}
+        title="Kanji"
+        titleAs="p"
+      />
+      <div className="page-frame max-w-5xl pt-5 sm:pt-8">
+        <article {...swipeHandlers} className="grid min-w-0 touch-pan-y gap-5 lg:grid-cols-[minmax(16rem,0.8fr)_minmax(0,1.2fr)] lg:items-start">
+          <section className="kanji-specimen-grid relative grid min-h-64 place-items-center overflow-hidden rounded-3xl border border-border bg-surface sm:min-h-80">
+            <span className="absolute top-4 left-4"><Badge variant="accent">{item.jlpt}</Badge></span>
+            <h1 lang="ja" className="font-japanese text-[8.5rem] leading-none font-medium text-ink sm:text-[11rem]">{item.kanji}</h1>
+            <span className="absolute right-0 bottom-0 border-t border-l border-border bg-surface/95 px-3 py-2 text-xs font-bold tracking-[0.1em] text-ink-muted uppercase">
+              {item.strokes} goresan
             </span>
-          </div>
-        </Card>
+          </section>
 
-        <div className="min-w-0 space-y-6">
-          <Card className="p-6 sm:p-8">
-            <p className="text-xs font-bold tracking-[0.16em] text-accent uppercase">
-              Character record
-            </p>
-            <p className="mt-2 text-sm leading-6 text-ink-muted">
-              Readings shown here prioritize this beginner collection.
-            </p>
-
-            <dl className="mt-7 divide-y divide-border border-y border-border">
-              <div className="grid gap-2 py-5 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-baseline">
-                <dt className="text-xs font-bold tracking-[0.14em] text-ink-muted uppercase">Meaning</dt>
-                <dd className="min-w-0 break-words text-2xl font-semibold tracking-[-0.02em] text-ink [overflow-wrap:anywhere]">
-                  {item.meaning.join(', ')}
-                </dd>
+          <div className="min-w-0 space-y-5">
+            <dl className="divide-y divide-border rounded-2xl border border-border bg-surface px-4">
+              <div className="py-4">
+                <dt className="text-xs font-bold tracking-[0.14em] text-ink-muted uppercase">Arti</dt>
+                <dd className="mt-1 break-words text-2xl font-semibold text-ink [overflow-wrap:anywhere]">{item.meaning.join(', ')}</dd>
               </div>
-              <div className="grid gap-2 py-5 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-baseline">
-                <dt className="text-xs font-bold tracking-[0.14em] text-ink-muted uppercase">On'yomi</dt>
-                <dd className="min-w-0 text-lg font-medium text-ink">
-                  <ReadingList items={item.onyomi} />
-                </dd>
-              </div>
-              <div className="grid gap-2 py-5 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-baseline">
-                <dt className="text-xs font-bold tracking-[0.14em] text-ink-muted uppercase">Kun'yomi</dt>
-                <dd className="min-w-0 text-lg font-medium text-ink">
-                  <ReadingList items={item.kunyomi} />
-                </dd>
-              </div>
-              <div className="grid gap-2 py-5 sm:grid-cols-[8rem_minmax(0,1fr)] sm:items-baseline">
-                <dt className="text-xs font-bold tracking-[0.14em] text-ink-muted uppercase">Level</dt>
-                <dd className="font-semibold text-ink">JLPT {item.jlpt} curated collection</dd>
+              <div className="grid grid-cols-2 gap-4 py-4">
+                <div className="min-w-0">
+                  <dt className="text-xs font-bold tracking-[0.14em] text-ink-muted uppercase">On'yomi</dt>
+                  <dd className="mt-1 text-lg font-medium text-ink"><ReadingList items={item.onyomi} /></dd>
+                </div>
+                <div className="min-w-0">
+                  <dt className="text-xs font-bold tracking-[0.14em] text-ink-muted uppercase">Kun'yomi</dt>
+                  <dd className="mt-1 text-lg font-medium text-ink"><ReadingList items={item.kunyomi} /></dd>
+                </div>
               </div>
             </dl>
-          </Card>
 
-          <Card className="p-6 sm:p-8">
-            <div className="mb-5 flex items-center gap-3">
-              <span className="grid size-10 place-items-center rounded-xl bg-matcha-soft text-matcha">
-                <BookOpenText size={19} aria-hidden="true" />
-              </span>
-              <div>
-                <p className="text-xs font-bold tracking-[0.14em] text-ink-muted uppercase">
-                  Word connections
-                </p>
-                <h2 className="mt-0.5 text-xl font-semibold tracking-[-0.025em] text-ink">
-                  Related vocabulary
-                </h2>
-              </div>
-            </div>
-            <RelatedVocabulary items={relatedVocabulary} />
-          </Card>
-          {examples.length > 0 && (
-            <Card className="p-6 sm:p-8">
-              <KanjiExamples examples={examples} />
-            </Card>
-          )}
-        </div>
+            <section aria-labelledby="related-vocabulary-title">
+              <h2 id="related-vocabulary-title" className="text-xs font-bold tracking-[0.14em] text-ink-muted uppercase">Kosakata terkait</h2>
+              <div className="mt-2"><RelatedVocabulary items={relatedVocabulary} /></div>
+            </section>
+
+            <KanjiExamples examples={examples} />
+          </div>
+        </article>
+
+        <ItemPager
+          label="Navigasi kanji"
+          next={toPagerItem(next)}
+          position={index + 1}
+          previous={toPagerItem(previous)}
+          total={kanji.length}
+        />
+        <KanjiDataNotice />
       </div>
-      <KanjiDataNotice />
-    </div>
+    </>
   )
 }

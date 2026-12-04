@@ -1,14 +1,10 @@
-import { CheckCircle, RotateCcw, XCircle } from 'lucide-react'
-import Button from '../../../components/ui/Button'
+import { CheckCircle, XCircle } from 'lucide-react'
+import ProgressRing from '../../../components/ui/ProgressRing'
 import { getQuizScore } from '../services/quizSession'
 import QuizAnswer from './QuizAnswer'
+import { MODULE_LABELS } from '../../../config/moduleLabels'
 
-const moduleLabels = {
-  kana: 'Kana',
-  vocabulary: 'Vocabulary',
-  kanji: 'Kanji',
-  grammar: 'Grammar',
-}
+const moduleLabels = MODULE_LABELS
 
 function QuestionPrompt({ question }) {
   if (question.content.kind === 'pair') {
@@ -41,32 +37,40 @@ function QuestionPrompt({ question }) {
   )
 }
 
-export default function QuizResults({ onRestart, state }) {
+export default function QuizResults({ state }) {
   const score = getQuizScore(state)
   const percentage = Math.round((score / state.questions.length) * 100)
 
   return (
-    <section aria-labelledby="quiz-results-heading" className="mx-auto w-full max-w-3xl">
-      <header className="rounded-2xl border border-border bg-surface p-6 shadow-[0_12px_40px_rgba(64,54,41,0.05)] sm:p-8">
-        <p className="text-sm font-semibold tracking-[0.12em] text-accent uppercase">Selesai</p>
-        <h1
-          id="quiz-results-heading"
-          className="mt-2 text-3xl font-semibold tracking-[-0.04em] text-ink sm:text-4xl"
+    <section aria-labelledby="quiz-results-heading" className="w-full">
+      <header className="flex items-center gap-5 rounded-3xl border border-border bg-surface p-5 sm:p-7">
+        <ProgressRing
+          animateOnMount
+          label="Akurasi quiz"
+          value={percentage}
+          size={104}
+          strokeWidth={10}
+          tone={percentage >= 70 ? 'matcha' : 'accent'}
         >
-          Hasil quiz
-        </h1>
-        <div className="mt-6 flex flex-wrap items-end gap-x-8 gap-y-3">
-          <p className="text-2xl font-semibold text-ink">{score} dari {state.questions.length}</p>
-          <p className="text-lg font-semibold text-ink">{percentage}%</p>
+          <p className="text-xl font-semibold tabular-nums text-ink">{percentage}%</p>
+        </ProgressRing>
+        <div className="min-w-0">
+          <p className="text-xs font-semibold tracking-[0.12em] text-accent uppercase">Selesai</p>
+          <h2
+            id="quiz-results-heading"
+            className="mt-1 text-2xl font-semibold tracking-[-0.03em] text-ink sm:text-3xl"
+          >
+            Hasil quiz
+          </h2>
+          <p className="mt-1 text-base font-semibold text-ink">{score} dari {state.questions.length}</p>
+          <p className="text-sm text-ink-muted">
+            {percentage === 100 ? 'Sempurna. Semua jawaban benar.' : `${state.questions.length - score} soal perlu diulang.`}
+          </p>
         </div>
-        <Button type="button" className="mt-7" onClick={onRestart}>
-          <RotateCcw aria-hidden="true" size={17} />
-          Mulai lagi
-        </Button>
       </header>
 
       <section aria-labelledby="quiz-review-heading" className="mt-8">
-        <h2 id="quiz-review-heading" className="text-xl font-semibold text-ink">Tinjauan jawaban</h2>
+        <h3 id="quiz-review-heading" className="text-lg font-semibold text-ink">Tinjauan jawaban</h3>
         <ol className="mt-4 space-y-3">
           {state.questions.map((question, index) => {
             const response = state.responses[question.id]
@@ -96,7 +100,7 @@ export default function QuizResults({ onRestart, state }) {
                 <QuestionPrompt question={question} />
                 <div className="mt-5 grid gap-2 text-sm sm:grid-cols-2">
                   <p className="rounded-lg bg-paper-deep px-3 py-2 text-ink">
-                    Jawaban Anda: <QuizAnswer question={question} value={response.userAnswer} />
+                    Jawabanmu: <QuizAnswer question={question} value={response.userAnswer} />
                   </p>
                   <p className="rounded-lg bg-paper-deep px-3 py-2 text-ink">
                     Jawaban benar: <QuizAnswer question={question} value={response.correctAnswer} />

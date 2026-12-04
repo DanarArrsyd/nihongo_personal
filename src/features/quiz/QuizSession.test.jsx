@@ -86,7 +86,7 @@ describe('QuizSession', () => {
   it('shows the current question count and semantic answer trail without moving initial focus', () => {
     renderSession()
 
-    const heading = screen.getByRole('heading', { name: 'Soal 1 dari 2', level: 1 })
+    const heading = screen.getByRole('heading', { name: 'Soal 1 dari 2', level: 2 })
     expect(heading).not.toHaveFocus()
     expect(screen.getByRole('button', { name: 'Soal 1, saat ini' }))
       .toHaveAttribute('aria-current', 'step')
@@ -105,7 +105,7 @@ describe('QuizSession', () => {
     expect(feedback).toHaveTextContent('Benar')
     expect(feedback).toHaveClass('text-ink')
     expect(feedback.querySelector('svg')).toHaveClass('text-matcha')
-    expect(screen.getByRole('button', { name: 'makan' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'makan, jawaban benar' })).toBeDisabled()
     expect(screen.getByRole('button', { name: 'minum' })).toBeDisabled()
     expect(next).toBeEnabled()
   })
@@ -149,7 +149,7 @@ describe('QuizSession', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Soal berikutnya' }))
 
-    expect(screen.getByRole('heading', { name: 'Soal 2 dari 2', level: 1 })).toHaveFocus()
+    expect(screen.getByRole('heading', { name: 'Soal 2 dari 2', level: 2 })).toHaveFocus()
     expect(screen.getByRole('button', { name: 'Soal 1, benar' })).toBeEnabled()
     expect(screen.getByRole('button', { name: 'Soal 2, saat ini' }))
       .toHaveAttribute('aria-current', 'step')
@@ -163,14 +163,14 @@ describe('QuizSession', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Soal sebelumnya' }))
 
-    expect(screen.getByRole('heading', { name: 'Soal 1 dari 3', level: 1 })).toHaveFocus()
+    expect(screen.getByRole('heading', { name: 'Soal 1 dari 3', level: 2 })).toHaveFocus()
     expect(screen.getByRole('status')).toHaveTextContent('Benar')
-    expect(screen.getByRole('button', { name: 'makan' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: 'makan, jawaban benar' })).toBeDisabled()
 
     fireEvent.click(screen.getByRole('button', { name: 'Soal 2, benar' }))
 
-    expect(screen.getByRole('heading', { name: 'Soal 2 dari 3', level: 1 })).toHaveFocus()
-    expect(screen.getByRole('button', { name: 'Benar' })).toBeDisabled()
+    expect(screen.getByRole('heading', { name: 'Soal 2 dari 3', level: 2 })).toHaveFocus()
+    expect(screen.getByRole('button', { name: 'Benar, jawaban benar' })).toBeDisabled()
     expect(screen.getByRole('button', { name: 'Soal 3, belum dijawab' })).toBeDisabled()
   })
 
@@ -197,21 +197,21 @@ describe('QuizSession', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Soal berikutnya' }))
     fireEvent.click(screen.getByRole('button', { name: 'Salah' }))
 
-    expect(screen.getByRole('heading', { name: 'Hasil quiz', level: 1 })).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'Hasil quiz', level: 2 })).toBeVisible()
     expect(screen.getByText('1 dari 2')).toBeVisible()
     expect(screen.getByText('50%')).toHaveClass('text-ink')
 
     const reviews = screen.getAllByRole('listitem')
     expect(reviews).toHaveLength(2)
-    expect(within(reviews[0]).getByText('Vocabulary')).toBeVisible()
+    expect(within(reviews[0]).getByText('Kosakata')).toBeVisible()
     expect(within(reviews[0]).getByText('食べる')).toHaveAttribute('lang', 'ja')
-    expect(within(reviews[0]).getByText('Jawaban Anda: makan')).toBeVisible()
+    expect(within(reviews[0]).getByText('Jawabanmu: makan')).toBeVisible()
     expect(within(reviews[0]).getByText('Jawaban benar: makan')).toBeVisible()
     const correctStatus = within(reviews[0]).getByText('Benar')
     expect(correctStatus).toHaveClass('text-ink')
     expect(correctStatus.querySelector('svg')).toHaveClass('text-matcha')
     expect(within(reviews[1]).getByText('Kanji')).toBeVisible()
-    expect(within(reviews[1]).getByText('Jawaban Anda: Salah')).toBeVisible()
+    expect(within(reviews[1]).getByText('Jawabanmu: Salah')).toBeVisible()
     expect(within(reviews[1]).getByText('Jawaban benar: Benar')).toBeVisible()
     const incorrectStatus = within(reviews[1]).getByText('Belum tepat')
     expect(incorrectStatus).toHaveClass('text-ink')
@@ -271,7 +271,7 @@ describe('QuizSession', () => {
     expect(within(reviews[0]).getByText('あ')).toHaveAttribute('lang', 'ja')
     expect(within(reviews[1]).getByText('のむ')).toHaveAttribute('lang', 'ja')
     expect(within(reviews[1]).getByText('のむ')).toHaveClass('font-japanese')
-    expect(within(reviews[1]).getByText('Jawaban Anda: nomu')).not.toHaveAttribute('lang')
+    expect(within(reviews[1]).getByText('Jawabanmu: nomu')).not.toHaveAttribute('lang')
   })
 
   it('calls the restart callback from results', () => {
@@ -290,7 +290,7 @@ describe('QuizSession', () => {
     renderSession({ questions: [] })
 
     expect(screen.getByRole('heading', { name: 'Quiz belum tersedia' })).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Kembali ke Practice' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Kembali ke Latihan' })).toHaveAttribute(
       'href',
       '/practice',
     )

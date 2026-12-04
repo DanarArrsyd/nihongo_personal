@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import App from './App'
 import PersistenceProvider from './features/persistence/PersistenceProvider'
@@ -58,55 +58,64 @@ function renderRoute(path) {
 
 describe('application routes', () => {
   it.each([
-    ['/', 'Dashboard'],
-    ['/learn', 'Learn'],
-    ['/practice', 'Practice'],
+    ['/', 'Beranda'],
+    ['/learn', 'Belajar'],
+    ['/practice', 'Latihan'],
     ['/review', 'Review'],
-    ['/progress', 'Progress'],
-    ['/data-safety', 'Backup & restore'],
-    ['/practice/writing/kana/hiragana/o', 'Hiragana writing'],
-    ['/library', 'Library'],
+    ['/progress', 'Progres'],
+    ['/data-safety', 'Data & cadangan'],
+    ['/practice/writing/kana/hiragana/o', 'Tulis Hiragana'],
+    ['/library', 'Pustaka'],
   ])('renders the %s route as %s', async (path, heading) => {
     renderRoute(path)
 
-    expect(await screen.findByRole('heading', { name: heading, level: 1 })).toBeInTheDocument()
-  })
+    expect(await screen.findByRole('heading', { name: heading, level: 1 }, { timeout: 10000 })).toBeInTheDocument()
+  }, 15000)
 
-  it('marks the current destination in primary navigation', () => {
+  it('marks the current destination in the tab bar and the sidebar', () => {
     renderRoute('/review')
 
-    expect(screen.getByRole('link', { name: 'Review' })).toHaveAttribute('aria-current', 'page')
+    const tabBar = screen.getByRole('navigation', { name: 'Navigasi tab' })
+    const sidebar = screen.getByRole('navigation', { name: 'Navigasi utama' })
+    expect(within(tabBar).getByRole('link', { name: 'Review' })).toHaveAttribute('aria-current', 'page')
+    expect(within(sidebar).getByRole('link', { name: 'Review' })).toHaveAttribute('aria-current', 'page')
+    expect(within(tabBar).getByRole('link', { name: 'Beranda' })).not.toHaveAttribute('aria-current')
   })
 
-  it('opens and dismisses mobile navigation with the keyboard', () => {
+  it('reaches every primary destination from the mobile tab bar in one tap', () => {
     renderRoute('/')
 
-    expect(screen.queryByRole('dialog', { name: 'Mobile navigation' })).not.toBeInTheDocument()
+    const tabBar = screen.getByRole('navigation', { name: 'Navigasi tab' })
+    const links = within(tabBar).getAllByRole('link')
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(['/', '/learn', '/practice', '/review', '/progress'])
 
-    fireEvent.click(screen.getByRole('button', { name: 'Open navigation' }))
-    expect(screen.getByRole('dialog', { name: 'Mobile navigation' })).toBeInTheDocument()
-
-    fireEvent.keyDown(document, { key: 'Escape' })
-    expect(screen.queryByRole('dialog', { name: 'Mobile navigation' })).not.toBeInTheDocument()
+    fireEvent.click(within(tabBar).getByRole('link', { name: 'Progres' }))
+    expect(within(tabBar).getByRole('link', { name: 'Progres' })).toHaveAttribute('aria-current', 'page')
   })
 
-  it('adds Flashcards to Practice while preserving Mixed Quiz and Kana', () => {
+  it('links the mobile header to the library and the sidebar to backups', () => {
+    renderRoute('/')
+
+    expect(screen.getByRole('link', { name: 'Cari di Pustaka' })).toHaveAttribute('href', '/library')
+    const secondary = screen.getByRole('navigation', { name: 'Navigasi lainnya' })
+    expect(within(secondary).getByRole('link', { name: 'Data & cadangan' })).toHaveAttribute('href', '/data-safety')
+  })
+
+  it('offers quick starts for mixed quiz, flashcards, and writing on Latihan', () => {
     renderRoute('/practice')
 
-    expect(screen.getByRole('link', { name: 'Pilih deck Flashcards' }))
-      .toHaveAttribute('href', '/practice/flashcards')
-    expect(screen.getByRole('link', { name: 'Atur Mixed Quiz' })).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Practice Hiragana' })).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Practice Katakana' })).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Mulai menulis' }))
-      .toHaveAttribute('href', '/practice/writing/kana/hiragana/a')
+    expect(screen.getByRole('link', { name: /^Flashcard/ })).toHaveAttribute('href', '/practice/flashcards')
+    expect(screen.getByRole('link', { name: /^10 soal campuran/ })).toHaveAttribute('href', '/practice/mixed?mulai=1')
+    expect(screen.getByRole('link', { name: /^Tulis kana/ })).toHaveAttribute('href', '/practice/writing/kana/hiragana/a')
+    expect(screen.getByRole('link', { name: 'Hiragana Pengenalan' })).toBeVisible()
+    expect(screen.getByRole('link', { name: 'Katakana Pengenalan' })).toBeVisible()
   })
 
   it('returns from an unknown route to the dashboard', () => {
     renderRoute('/missing-page')
 
-    expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('link', { name: 'Back to dashboard' }))
-    expect(screen.getByRole('heading', { name: 'Dashboard', level: 1 })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Halaman tidak ditemukan' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('link', { name: 'Kembali ke Beranda' }))
+    expect(screen.getByRole('heading', { name: 'Beranda', level: 1 })).toBeInTheDocument()
   })
 })

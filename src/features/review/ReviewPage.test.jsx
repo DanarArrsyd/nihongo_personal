@@ -23,7 +23,7 @@ describe('ReviewPage', () => {
     renderPage(vi.fn().mockResolvedValue([]))
 
     expect(await screen.findByRole('heading', { name: 'Review hari ini selesai' })).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Buka Practice' })).toHaveAttribute('href', '/practice')
+    expect(screen.getByRole('link', { name: 'Buka Latihan' })).toHaveAttribute('href', '/practice')
   })
 
   it('shows due totals and starts a mixed review session', async () => {
@@ -32,9 +32,9 @@ describe('ReviewPage', () => {
       { itemType: 'kana', itemId: 'hiragana:a' },
     ]))
 
-    expect(await screen.findByText('2 kartu menunggu')).toBeVisible()
+    expect(await screen.findByRole('heading', { name: '2 kartu menunggu' })).toBeVisible()
     const summary = screen.getByRole('region', { name: 'Ringkasan review' })
-    expect(summary).toHaveTextContent('Vocabulary1')
+    expect(summary).toHaveTextContent('Kosakata1')
     expect(summary).toHaveTextContent('Kana1')
 
     fireEvent.click(screen.getByRole('button', { name: 'Mulai review' }))

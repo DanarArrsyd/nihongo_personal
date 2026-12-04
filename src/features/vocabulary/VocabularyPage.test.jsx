@@ -9,6 +9,12 @@ vi.mock('../../db/progressRepository', () => ({
   setProgressStatus: () => Promise.resolve(),
 }))
 
+// The shell's review badge reads IndexedDB, which this page test does not provide.
+vi.mock('../../db/reviewRepository', async (importOriginal) => ({
+  ...(await importOriginal()),
+  listDueReviews: () => Promise.resolve([]),
+}))
+
 vi.mock('../../db/favoritesRepository', () => ({
   listFavorites: () => Promise.resolve([]),
   setFavorite: () => Promise.resolve(),
@@ -33,7 +39,7 @@ describe('Vocabulary learning', () => {
   it('opens Vocabulary from Learn', async () => {
     await renderRoute('/learn')
 
-    expect(screen.getByRole('link', { name: 'Study Vocabulary' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /^Kosakata/ })).toHaveAttribute(
       'href',
       '/learn/vocabulary',
     )
@@ -42,11 +48,11 @@ describe('Vocabulary learning', () => {
   it('shows the N5 vocabulary index', async () => {
     await renderRoute('/learn/vocabulary')
 
-    expect(screen.getByRole('heading', { name: 'Vocabulary', level: 1 })).toBeVisible()
-    expect(screen.getByText('100 words')).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Study 食べる' })).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Study 元気' })).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Study 便利' })).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'Kosakata', level: 1 })).toBeVisible()
+    expect(screen.getByText('100 kata')).toBeVisible()
+    expect(screen.getByRole('link', { name: 'Pelajari 食べる' })).toBeVisible()
+    expect(screen.getByRole('link', { name: 'Pelajari 元気' })).toBeVisible()
+    expect(screen.getByRole('link', { name: 'Pelajari 便利' })).toBeVisible()
   })
 
   it.each(['食べ', 'たべ', 'TABERU', 'makan'])(
@@ -54,37 +60,38 @@ describe('Vocabulary learning', () => {
     async (query) => {
       await renderRoute('/learn/vocabulary')
 
-      fireEvent.change(screen.getByRole('searchbox', { name: 'Search vocabulary' }), {
+      fireEvent.change(screen.getByRole('searchbox', { name: 'Cari kosakata' }), {
         target: { value: query },
       })
 
-      expect(screen.getByRole('link', { name: 'Study 食べる' })).toBeVisible()
-      expect(screen.queryByRole('link', { name: 'Study 飲む' })).not.toBeInTheDocument()
+      expect(screen.getByRole('link', { name: 'Pelajari 食べる' })).toBeVisible()
+      expect(screen.queryByRole('link', { name: 'Pelajari 飲む' })).not.toBeInTheDocument()
     },
   )
 
   it('filters vocabulary by word type', async () => {
     await renderRoute('/learn/vocabulary')
 
-    fireEvent.change(screen.getByRole('combobox', { name: 'Word type' }), {
+    fireEvent.click(screen.getByRole('button', { name: 'Filter' }))
+    fireEvent.change(screen.getByRole('combobox', { name: 'Jenis kata' }), {
       target: { value: 'adjective' },
     })
 
-    expect(screen.getByText('16 words')).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Study 大きい' })).toBeVisible()
-    expect(screen.queryByRole('link', { name: 'Study 食べる' })).not.toBeInTheDocument()
+    expect(screen.getByText('16 kata')).toBeVisible()
+    expect(screen.getByRole('link', { name: 'Pelajari 大きい' })).toBeVisible()
+    expect(screen.queryByRole('link', { name: 'Pelajari 食べる' })).not.toBeInTheDocument()
   })
 
   it('recovers from an empty search', async () => {
     await renderRoute('/learn/vocabulary')
 
-    fireEvent.change(screen.getByRole('searchbox', { name: 'Search vocabulary' }), {
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Cari kosakata' }), {
       target: { value: 'tidak-ada' },
     })
 
-    expect(screen.getByRole('heading', { name: 'No vocabulary found' })).toBeVisible()
-    fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }))
-    expect(screen.getByText('100 words')).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'Kosakata tidak ditemukan' })).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: 'Reset pencarian' }))
+    expect(screen.getByText('100 kata')).toBeVisible()
   })
 
   it('shows vocabulary detail and example sentence', async () => {
@@ -105,43 +112,60 @@ describe('Vocabulary learning', () => {
     expect(screen.getByText('benri')).toBeVisible()
     expect(screen.getByText('praktis; mudah digunakan')).toBeVisible()
     expect(screen.getByText('このかばんは便利です。')).toBeVisible()
-    expect(screen.getByRole('combobox', { name: 'Learning status' })).toHaveValue('new')
+    expect(screen.getByRole('combobox', { name: 'Status belajar' })).toHaveValue('new')
   })
 
   it('keeps favorite and learning status during route navigation', async () => {
     await renderRoute('/learn/vocabulary/n5-vocab-001')
 
-    fireEvent.click(screen.getByRole('button', { name: 'Add 食べる to favorites' }))
-    fireEvent.change(screen.getByRole('combobox', { name: 'Learning status' }), {
+    fireEvent.click(screen.getByRole('button', { name: 'Tambah 食べる ke favorit' }))
+    fireEvent.change(screen.getByRole('combobox', { name: 'Status belajar' }), {
       target: { value: 'learning' },
     })
-    fireEvent.click(screen.getByRole('link', { name: 'Back to Vocabulary' }))
-    fireEvent.click(screen.getByRole('link', { name: 'Study 食べる' }))
+    fireEvent.click(screen.getByRole('link', { name: 'Kembali ke Kosakata' }))
+    fireEvent.click(screen.getByRole('link', { name: 'Pelajari 食べる' }))
 
-    expect(screen.getByRole('button', { name: 'Remove 食べる from favorites' })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: 'Hapus 食べる dari favorit' })).toHaveAttribute(
       'aria-pressed',
       'true',
     )
-    expect(screen.getByRole('combobox', { name: 'Learning status' })).toHaveValue('learning')
+    expect(screen.getByRole('combobox', { name: 'Status belajar' })).toHaveValue('learning')
   })
 
   it('shows pronunciation fallback without browser speech support', async () => {
     await renderRoute('/learn/vocabulary/n5-vocab-001')
 
-    fireEvent.click(screen.getByRole('button', { name: 'Pronounce 食べる' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Dengarkan 食べる' }))
 
     expect(screen.getByRole('status')).toHaveTextContent(
-      'Japanese pronunciation is not available in this browser.',
+      'Pelafalan bahasa Jepang belum tersedia di browser ini.',
     )
   })
 
   it('shows safe recovery for an invalid vocabulary ID', async () => {
     await renderRoute('/learn/vocabulary/not-real')
 
-    expect(screen.getByRole('heading', { name: 'Vocabulary not found' })).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Back to Vocabulary' })).toHaveAttribute(
+    expect(screen.getByRole('heading', { name: 'Kosakata tidak ditemukan' })).toBeVisible()
+    expect(screen.getByRole('link', { name: 'Kembali ke Kosakata' })).toHaveAttribute(
       'href',
       '/learn/vocabulary',
     )
   })
+
+  it('shows the active filter count and pages between words', async () => {
+    await renderRoute('/learn/vocabulary')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Filter' }))
+    fireEvent.change(screen.getByRole('combobox', { name: 'Status belajar' }), { target: { value: 'new' } })
+    fireEvent.click(screen.getByRole('button', { name: /^Tampilkan \d+ kata$/ }))
+    expect(screen.getByRole('button', { name: 'Filter, 1 aktif' })).toBeVisible()
+
+    fireEvent.click(screen.getByRole('link', { name: 'Pelajari 食べる' }))
+    expect(screen.getAllByText('1 dari 100').length).toBeGreaterThan(0)
+    expect(screen.queryByRole('link', { name: /^Sebelumnya:/ })).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('link', { name: /^Berikutnya:/ }))
+    expect(screen.getAllByText('2 dari 100').length).toBeGreaterThan(0)
+    expect(screen.getByRole('link', { name: 'Sebelumnya: 食べる' })).toBeVisible()
+  })
 })
+

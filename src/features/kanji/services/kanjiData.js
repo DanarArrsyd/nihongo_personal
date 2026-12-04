@@ -1,5 +1,6 @@
 import kanji from '../../../data/kanji/n5.json'
 import { getVocabulary, getVocabularyById } from '../../vocabulary/services/vocabularyData'
+import { matchesQuery, normalizeQuery } from '../../../utils/search'
 
 export function getKanji() {
   return kanji
@@ -40,4 +41,13 @@ export function getKanjiExamples(item) {
     seen.add(example.japanese)
     return true
   }).slice(0, 3)
+}
+
+/** Searches by character, meaning, and readings. */
+export function filterKanji(items, query = '') {
+  const normalizedQuery = normalizeQuery(query)
+  return items.filter((item) => matchesQuery(
+    [item.kanji, item.meaning, item.onyomi, item.kunyomi],
+    normalizedQuery,
+  ))
 }

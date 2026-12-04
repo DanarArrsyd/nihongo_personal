@@ -11,13 +11,14 @@ export default function RelatedGrammar({ items }) {
   }
 
   return (
-    <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
+    <ul className="grid gap-3 sm:grid-cols-2">
       {items.map((item) => (
         <li key={item.id}>
           <Link
             to={`/learn/grammar/${item.id}`}
-            aria-label={`Open grammar ${item.pattern}`}
-            className="group flex min-h-24 items-center gap-4 rounded-2xl border border-border bg-paper p-4 transition hover:border-gold hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            viewTransition
+            aria-label={`Buka pola ${item.pattern}`}
+            className="group flex min-h-18 items-center gap-4 rounded-2xl border border-border bg-paper p-4 transition hover:border-gold hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <span className="min-w-0 flex-1">
               <span lang="ja" className="font-japanese block break-words text-xl font-semibold leading-relaxed text-ink [overflow-wrap:anywhere]">

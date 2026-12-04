@@ -1,6 +1,7 @@
-import Button from '../../../components/ui/Button'
+import { getOptionState } from '../services/optionState'
+import AnswerOption from './AnswerOption'
 
-export default function ChoiceQuestion({ question, disabled = false, onAnswer }) {
+export default function ChoiceQuestion({ question, disabled = false, onAnswer, response }) {
   const headingId = `question-${question.id}`
 
   return (
@@ -9,27 +10,25 @@ export default function ChoiceQuestion({ question, disabled = false, onAnswer })
       <h2
         id={headingId}
         lang={question.content.lang}
-        className={`mt-3 text-3xl font-semibold tracking-[-0.035em] text-ink sm:text-4xl ${
-          question.content.lang === 'ja' ? 'font-japanese' : ''
+        className={`mt-3 font-semibold text-ink ${
+          question.content.lang === 'ja'
+            ? 'font-japanese py-2 text-center text-6xl leading-tight sm:text-7xl'
+            : 'text-3xl tracking-[-0.035em] sm:text-4xl'
         }`}
       >
         {question.content.text}
       </h2>
-      <ul className="mt-8 grid gap-3 sm:grid-cols-2" aria-label="Pilihan jawaban">
+      <ul className="mt-6 grid gap-3 sm:grid-cols-2" aria-label="Pilihan jawaban">
         {question.options.map((option) => (
           <li key={`${typeof option.value}:${String(option.value)}`}>
-            <Button
-              type="button"
-              variant="secondary"
+            <AnswerOption
               disabled={disabled}
-              onClick={() => onAnswer(option.value)}
+              label={option.label}
               lang={option.lang}
-              className={`w-full px-5 py-3.5 text-base sm:min-h-14 ${
-                option.lang === 'ja' ? 'font-japanese text-lg' : ''
-              }`}
-            >
-              {option.label}
-            </Button>
+              onSelect={() => onAnswer(option.value)}
+              state={getOptionState(option.value, response)}
+              className={option.lang === 'ja' ? 'font-japanese text-lg' : ''}
+            />
           </li>
         ))}
       </ul>

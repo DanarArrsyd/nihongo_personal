@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useReducer, useRef } from 'react'
 
+import { Check, Eye } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import FocusSessionLayout from '../../components/session/FocusSessionLayout.jsx'
 import Button from '../../components/ui/Button.jsx'
-import FlashcardProgress from './components/FlashcardProgress.jsx'
 import FlashcardResults from './components/FlashcardResults.jsx'
 import FlashcardUnavailable from './components/FlashcardUnavailable.jsx'
 import RatingControls from './components/RatingControls.jsx'
-import StudyCard from './components/StudyCard.jsx'
+import SwipeableStudyCard from './components/SwipeableStudyCard.jsx'
 import { createFlashcardResponse } from './services/flashcardResponse.js'
 import {
   createFlashcardState,
@@ -74,15 +76,21 @@ function isShortcutBlockedTarget(target) {
   ))
 }
 
+const finishLinkClassName =
+  'inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-2xl border border-border bg-surface px-5 py-3 text-base font-semibold text-ink transition-[background-color,transform] duration-150 active:scale-[0.97] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
+
 export default function FlashcardSession({
   allowKana = false,
   autoFocus = false,
   cards,
+  eyebrow,
+  exitTo = '/practice/flashcards',
   onComplete,
   onResponse,
   onRestart,
   now,
   resultAction,
+  title = 'Flashcards',
 }) {
   const supportedModules = allowKana ? reviewModules : flashcardModules
   const [state, dispatch] = useReducer(
@@ -207,25 +215,47 @@ export default function FlashcardSession({
     return () => document.removeEventListener('keydown', handleKeyDown)
   }, [rateCurrentCard, revealCurrentCard])
 
+  const layoutProps = { eyebrow, exitTo, title }
+
   if (!isValidCardSet(state.cards, supportedModules)) {
     return (
-      <FlashcardUnavailable
-        primaryAction={typeof onRestart === 'function' ? (
-          <Button type="button" onClick={restart}>Coba lagi</Button>
-        ) : null}
-      />
+      <FocusSessionLayout {...layoutProps}>
+        <FlashcardUnavailable
+          primaryAction={typeof onRestart === 'function' ? (
+            <Button type="button" onClick={restart}>Coba lagi</Button>
+          ) : null}
+        />
+      </FocusSessionLayout>
     )
   }
 
   if (state.status === 'completed') {
+    const restartAction = resultAction ?? (typeof onRestart === 'function' ? (
+      <Button block size="lg" variant="secondary" onClick={restart}>
+        Mulai lagi
+      </Button>
+    ) : null)
+
     return (
-      <FlashcardResults
-        headingRef={resultsHeadingRef}
-        state={state}
-        ratingCounts={getRatingCounts(state)}
-        onRestart={typeof onRestart === 'function' ? restart : undefined}
-        resultAction={resultAction}
-      />
+      <FocusSessionLayout
+        {...layoutProps}
+        progress={{ current: state.cards.length, total: state.cards.length, label: 'Kemajuan sesi flashcard' }}
+        footer={(
+          <div className={`grid gap-2 ${restartAction ? 'grid-cols-2' : ''}`}>
+            {restartAction}
+            <Link to={exitTo} viewTransition className={finishLinkClassName}>
+              <Check aria-hidden="true" size={17} />
+              Selesai
+            </Link>
+          </div>
+        )}
+      >
+        <FlashcardResults
+          headingRef={resultsHeadingRef}
+          state={state}
+          ratingCounts={getRatingCounts(state)}
+        />
+      </FocusSessionLayout>
     )
   }
 
@@ -233,22 +263,36 @@ export default function FlashcardSession({
   const progress = getFlashcardProgress(state)
 
   return (
-    <section aria-label="Sesi flashcard" className="flashcard-session mx-auto w-full max-w-5xl">
-      <div className="grid min-w-0 gap-5 xl:grid-cols-[minmax(0,1fr)_13rem] xl:items-start">
-        <div className="min-w-0">
-          <StudyCard
-            answerHeadingRef={answerHeadingRef}
-            card={card}
-            cardHeadingRef={cardHeadingRef}
-            revealed={state.revealed}
-            onReveal={revealCurrentCard}
-          />
-          <RatingControls disabled={!state.revealed} onRate={rateCurrentCard} />
+    <FocusSessionLayout
+      {...layoutProps}
+      confirmExit={state.responses.length > 0}
+      progress={{ current: progress.current, total: progress.total, label: 'Kemajuan sesi flashcard' }}
+      footer={state.revealed ? (
+        <RatingControls onRate={rateCurrentCard} />
+      ) : (
+        <div>
+          <Button block size="lg" onClick={revealCurrentCard}>
+            <Eye aria-hidden="true" size={18} />
+            Tampilkan jawaban
+          </Button>
+          <p className="mt-2 hidden text-center text-xs text-ink-muted sm:block">Tekan Spasi untuk membuka jawaban</p>
         </div>
-        <div className="order-first min-w-0 xl:order-none">
-          <FlashcardProgress {...progress} />
-        </div>
-      </div>
-    </section>
+      )}
+    >
+      <section aria-label="Sesi flashcard" className="flashcard-session">
+        <p className="mb-3 text-xs font-semibold tracking-[0.12em] text-ink-muted uppercase">
+          Kartu {progress.current} dari {progress.total}
+        </p>
+        <SwipeableStudyCard
+          key={card.id}
+          answerHeadingRef={answerHeadingRef}
+          card={card}
+          cardHeadingRef={cardHeadingRef}
+          onRate={rateCurrentCard}
+          onReveal={revealCurrentCard}
+          revealed={state.revealed}
+        />
+      </section>
+    </FocusSessionLayout>
   )
 }

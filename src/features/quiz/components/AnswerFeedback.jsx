@@ -9,10 +9,10 @@ export default function AnswerFeedback({ question, response }) {
   return (
     <div
       role="status"
-      className={`mt-6 flex items-start gap-3 rounded-xl border px-4 py-3 text-sm font-semibold text-ink ${
+      className={`mt-5 flex items-start gap-3 rounded-2xl border px-4 py-3 text-sm font-semibold text-ink ${
         response.result
-          ? 'border-matcha/30 bg-matcha-soft'
-          : 'border-accent/25 bg-accent-soft'
+          ? 'animate-pop border-matcha/30 bg-matcha-soft'
+          : 'animate-shake border-accent/25 bg-accent-soft'
       }`}
     >
       <Icon

@@ -1,4 +1,4 @@
-export default function LoadingState({ label = 'Loading' }) {
+export default function LoadingState({ label = 'Memuat' }) {
   return (
     <div role="status" className="space-y-5">
       <span className="sr-only">{label}</span>

@@ -15,6 +15,68 @@
   --color-blue-muted: #62798A;
   --font-sans: "Geist Variable", Inter, system-ui, sans-serif;
   --font-japanese: "Noto Sans JP Variable", "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+
+  /* Motion tokens (V1.5). Keep movement short and calm. */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 360ms;
+
+  --animate-fade-up: fade-up var(--duration-base) var(--ease-out-soft) both;
+  --animate-sheet-up: sheet-up var(--duration-slow) var(--ease-out-soft) both;
+  --animate-backdrop-in: backdrop-in var(--duration-base) ease-out both;
+  --animate-shake: shake 320ms ease-in-out both;
+  --animate-pop: pop var(--duration-slow) var(--ease-spring) both;
+  --animate-toast-in: toast-in var(--duration-base) var(--ease-out-soft) both;
+  --animate-stamp: stamp 600ms var(--ease-spring) both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(0.5rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes sheet-up {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+
+  @keyframes backdrop-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px); }
+    40% { transform: translateX(5px); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(2px); }
+  }
+
+  @keyframes pop {
+    0% { transform: scale(0.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes toast-in {
+    from { opacity: 0; transform: translateY(0.75rem) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes stamp {
+    0% { opacity: 0; transform: scale(1.6) rotate(-14deg); }
+    60% { opacity: 1; transform: scale(0.94) rotate(-8deg); }
+    100% { opacity: 1; transform: scale(1) rotate(-8deg); }
+  }
+}
+
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 @layer base {
@@ -140,44 +202,6 @@
     line-height: 1.5;
   }
 
-  .goal-enso {
-    position: relative;
-    display: grid;
-    width: 7.5rem;
-    height: 7.5rem;
-    flex: 0 0 auto;
-    place-content: center;
-    border-radius: 50%;
-    text-align: center;
-  }
-
-  .goal-enso::before {
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: conic-gradient(
-      from -35deg,
-      var(--color-accent) 0deg var(--goal-progress),
-      rgba(221, 214, 201, 0.6) var(--goal-progress) 345deg,
-      transparent 345deg 360deg
-    );
-    content: "";
-    mask: radial-gradient(circle, transparent 59%, #000 61%);
-    transform: rotate(-5deg);
-  }
-
-  .goal-enso::after {
-    position: absolute;
-    right: 0.2rem;
-    bottom: 0.65rem;
-    width: 0.85rem;
-    height: 0.28rem;
-    border-radius: 999px;
-    background: var(--color-accent);
-    content: "";
-    transform: rotate(-28deg);
-  }
-
   .flashcard-study-card {
     position: relative;
     overflow: hidden;
@@ -187,25 +211,12 @@
     box-shadow: 0 18px 50px color-mix(in srgb, var(--color-ink) 7%, transparent);
   }
 
-  .flashcard-progress-rail {
-    height: 0.375rem;
-    overflow: hidden;
-    border-radius: 9999px;
-    background: var(--color-border);
-  }
 
-  .flashcard-progress-rail > span,
-  .flashcard-progress-rail > div {
-    display: block;
-    height: 100%;
-    background: var(--color-accent);
-    transition: width 180ms ease;
-  }
 
   .flashcard-rating-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.75rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
   }
 
   .flashcard-rating-button {
@@ -218,17 +229,6 @@
     outline-offset: 2px;
   }
 
-  @media (min-width: 22.5rem) {
-    .flashcard-rating-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 80rem) {
-    .flashcard-rating-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
 
   .quiz-answer-trail {
     display: flex;
@@ -322,10 +322,58 @@
   }
 }
 
+/* V1.5 shell: room for the mobile tab bar, toasts above it, and calm page transitions. */
+:root {
+  --tab-bar-height: 4rem;
+  --toast-offset: calc(var(--tab-bar-height) + 0.75rem);
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --toast-offset: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .app-main {
+    margin-left: 18rem;
+  }
+}
+
+/* Focus sessions hide all navigation chrome. */
+.app-shell[data-focus] .app-sidebar,
+.app-shell[data-focus] .mobile-top-bar,
+.app-shell[data-focus] .bottom-tab-bar {
+  display: none;
+}
+
+.app-shell[data-focus] .app-main {
+  margin-left: 0;
+  padding-bottom: 0;
+}
+
+@media (max-width: 63.999rem) {
+  .app-shell:not([data-focus]) .app-main {
+    padding-bottom: calc(var(--tab-bar-height) + env(safe-area-inset-bottom));
+  }
+
+  /* Keep the tab bar out of the way while the on-screen keyboard is open. */
+  .app-shell:has(input:is([type="text"], [type="search"], [type="email"], [type="number"], :not([type])):focus, textarea:focus)
+    .bottom-tab-bar {
+    display: none;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: var(--ease-out-soft);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .flashcard-progress-rail > span,
-  .flashcard-progress-rail > div {
-    transition: none;
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
   }
 
   *,

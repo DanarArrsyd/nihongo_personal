@@ -1,60 +1,62 @@
-import { ArrowLeft, BookOpenText } from 'lucide-react'
+import { RotateCcw } from 'lucide-react'
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import Badge from '../../components/ui/Badge'
-import Card from '../../components/ui/Card'
+import Button from '../../components/ui/Button'
+import ListToolbar from '../../components/ui/ListToolbar'
+import Sheet from '../../components/ui/Sheet'
+import ModulePageHeader from '../learn/components/ModulePageHeader'
 import GrammarFilters from './components/GrammarFilters'
 import GrammarList from './components/GrammarList'
-import { filterGrammarByLevel, getGrammar, getGrammarLevels } from './services/grammarData'
+import { filterGrammar, getGrammar, getGrammarLevels } from './services/grammarData'
+
+const initialFilters = { level: 'all', query: '' }
 
 export default function GrammarPage() {
-  const [selectedLevel, setSelectedLevel] = useState('all')
-  const grammar = getGrammar()
+  const [filters, setFilters] = useState(initialFilters)
+  const [filtersOpen, setFiltersOpen] = useState(false)
   const levels = getGrammarLevels()
-  const filteredGrammar = filterGrammarByLevel(grammar, selectedLevel)
+  const results = filterGrammar(getGrammar(), filters)
+
+  function changeFilter(name, value) {
+    setFilters((current) => ({ ...current, [name]: value }))
+  }
 
   return (
-    <div className="page-frame">
-      <Link
-        to="/learn"
-        className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-ink-muted hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-      >
-        <ArrowLeft size={16} aria-hidden="true" /> Learning paths
-      </Link>
+    <div className="page-frame pt-4 sm:pt-8">
+      <ModulePageHeader
+        japanese="文法"
+        title="Tata bahasa"
+        description="Pola kalimat dasar dengan rumus yang jelas, arti, dan contoh."
+      />
 
-      <header className="mt-6 flex flex-col justify-between gap-5 border-b border-border pb-8 sm:flex-row sm:items-end">
-        <div>
-          <div className="mb-4 flex flex-wrap items-center gap-3">
-            <span lang="ja" className="study-seal" aria-hidden="true">文法</span>
-            <Badge variant="accent">Curated JLPT N5 collection</Badge>
+      <ListToolbar
+        activeFilterCount={Number(filters.level !== 'all')}
+        onOpenFilters={() => setFiltersOpen(true)}
+        onQueryChange={(value) => changeFilter('query', value)}
+        placeholder="～たい, ingin, Verb"
+        query={filters.query}
+        resultLabel={`${results.length} pola`}
+        searchLabel="Cari pola tata bahasa"
+      />
+
+      <section aria-label="Daftar pola tata bahasa" className="mt-3">
+        <GrammarList items={results} />
+      </section>
+
+      <Sheet
+        open={filtersOpen}
+        onClose={() => setFiltersOpen(false)}
+        title="Filter tata bahasa"
+        footer={(
+          <div className="grid grid-cols-2 gap-2">
+            <Button variant="secondary" onClick={() => changeFilter('level', 'all')}>
+              <RotateCcw size={16} aria-hidden="true" /> Reset
+            </Button>
+            <Button onClick={() => setFiltersOpen(false)}>Tampilkan {results.length} pola</Button>
           </div>
-          <h1 className="text-4xl font-semibold tracking-[-0.04em] text-ink sm:text-5xl">Grammar</h1>
-          <p className="mt-3 max-w-2xl leading-7 text-ink-muted">
-            Pelajari pola kalimat dasar melalui struktur yang jelas, makna bahasa Indonesia, dan contoh yang mudah diikuti.
-          </p>
-        </div>
-        <div className="flex items-center gap-2 text-sm font-semibold text-ink-muted">
-          <BookOpenText size={18} className="text-accent" aria-hidden="true" />
-          <span>{filteredGrammar.length} patterns</span>
-        </div>
-      </header>
-
-      <div className="mt-7 grid min-w-0 gap-6 xl:grid-cols-[20rem_minmax(0,1fr)]">
-        <aside>
-          <Card quiet className="xl:sticky xl:top-6">
-            <p className="mb-5 text-xs font-bold tracking-[0.16em] text-ink-muted uppercase">Pilih kurikulum</p>
-            <GrammarFilters
-              levels={levels}
-              selectedLevel={selectedLevel}
-              onLevelChange={setSelectedLevel}
-            />
-          </Card>
-        </aside>
-
-        <section aria-label="Grammar curriculum">
-          <GrammarList items={filteredGrammar} />
-        </section>
-      </div>
+        )}
+      >
+        <GrammarFilters levels={levels} selectedLevel={filters.level} onLevelChange={(value) => changeFilter('level', value)} />
+      </Sheet>
     </div>
   )
 }

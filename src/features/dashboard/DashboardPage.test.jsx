@@ -1,6 +1,7 @@
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import App from '../../App'
+import PersistenceProvider from '../persistence/PersistenceProvider'
 
 const dailyMissionMock = vi.hoisted(() => {
   const createTask = (id, type, target, unit, completed = false) => ({
@@ -54,7 +55,7 @@ const progressAnalyticsMock = vi.hoisted(() => ({
       { id: 'grammar', mastered: 1 },
     ],
     streak: { current: 3 },
-    today: { minutes: 12 },
+    today: { minutes: 12, sessions: 2 },
     weeklyActivity: Array.from({ length: 7 }, (_, index) => ({ day: `D${index + 1}`, minutes: index * 2 })),
   },
   retry: vi.fn(),
@@ -72,51 +73,71 @@ vi.mock('../progress/useProgressAnalytics.js', () => ({
 function renderDashboard() {
   return render(
     <MemoryRouter initialEntries={['/']}>
-      <App />
+      <PersistenceProvider>
+        <App />
+      </PersistenceProvider>
     </MemoryRouter>,
   )
 }
 
-describe('Dashboard', () => {
-  it('shows today’s study context and goal', () => {
+describe('Beranda', () => {
+  it('greets the learner and shows today’s goal and streak', () => {
     renderDashboard()
 
-    expect(screen.getByText('おはようございます。')).toBeVisible()
-    expect(screen.getByText('Welcome back.')).toBeVisible()
+    expect(screen.getByRole('heading', { name: 'Beranda', level: 1 })).toBeInTheDocument()
+    expect(screen.getByText(/Siap belajar hari ini\?/)).toBeVisible()
     expect(screen.getByText('JLPT N5')).toBeVisible()
-    expect(screen.getByRole('progressbar', { name: 'Daily goal' })).toHaveAttribute(
-      'aria-valuenow',
-      '60',
-    )
-    expect(screen.getByText('12 / 20 minutes')).toBeVisible()
+    expect(screen.getByRole('progressbar', { name: 'Target harian' })).toHaveAttribute('aria-valuenow', '60')
+    expect(screen.getByText('12 / 20 menit · 2 sesi hari ini')).toBeVisible()
+    expect(screen.getByText('3 hari')).toBeVisible()
   })
 
-  it('shows generated daily mission groups from persisted mission data', () => {
+  it('makes the unfinished daily mission the next action', () => {
     renderDashboard()
 
-    const mission = screen.getByRole('region', { name: 'Daily mission' })
-    expect(within(mission).getByText('0 item')).toBeVisible()
-    expect(within(mission).getByText('5 kata')).toBeVisible()
-    expect(within(mission).getByText('2 kanji')).toBeVisible()
-    expect(within(mission).getByText('1 pola')).toBeVisible()
-    expect(within(mission).getByText('10 soal')).toBeVisible()
-    expect(within(mission).getByRole('button', { name: 'Mulai misi' })).toBeVisible()
+    const hero = screen.getByRole('region', { name: 'Aksi berikutnya' })
+    expect(within(hero).getByRole('heading', { name: 'Mulai misi harianmu' })).toBeVisible()
+    expect(within(hero).getByText(/^4 langkah lagi/)).toBeVisible()
+
+    const steps = within(hero).getByRole('list', { name: 'Langkah misi' })
+    expect(within(steps).getByText('0 item')).toBeVisible()
+    expect(within(steps).getByText('5 kata · 2 kanji · 1 pola')).toBeVisible()
+    expect(within(steps).getByText('10 soal')).toBeVisible()
+    expect(within(steps).getAllByText('Selesai')).toHaveLength(1)
   })
 
-  it('shows streak, learning statistics, weekly activity, and recent activity', () => {
+  it('starts the mission before opening it', async () => {
     renderDashboard()
 
-    expect(screen.getByText('3 days')).toBeVisible()
-    expect(screen.getByRole('region', { name: 'Learning statistics' })).toBeInTheDocument()
-    expect(screen.getByRole('figure', { name: 'Weekly learning activity' })).toBeInTheDocument()
-    expect(screen.getByRole('region', { name: 'Recent activity' })).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Mulai misi' }))
+
+    await waitFor(() => expect(dailyMissionMock.start).toHaveBeenCalledOnce())
   })
 
-  it('continues learning from dashboard to Learn', () => {
+  it('links statistics to their modules and shows weekly and recent activity', () => {
     renderDashboard()
 
-    fireEvent.click(screen.getByRole('button', { name: 'Continue learning' }))
+    expect(screen.getByRole('link', { name: /Kosakata dikuasai/ })).toHaveAttribute('href', '/learn/vocabulary')
+    expect(screen.getByRole('link', { name: /Review jatuh tempo/ })).toHaveAttribute('href', '/review')
+    expect(screen.getByRole('figure', { name: 'Aktivitas 7 hari terakhir' })).toBeInTheDocument()
 
-    expect(screen.getByRole('heading', { name: 'Learn', level: 1 })).toBeInTheDocument()
+    const recent = screen.getByRole('region', { name: 'Aktivitas terakhir' })
+    expect(within(recent).getByText('Mixed Quiz')).toBeVisible()
+    expect(within(recent).getByText('10 item · akurasi 80%')).toBeVisible()
+    expect(within(recent).getByText('Latihan')).toBeVisible()
+  })
+
+  it('stamps the hero and points to due reviews when the mission is complete', () => {
+    const originalStatus = dailyMissionMock.mission.status
+    dailyMissionMock.mission.status = 'completed'
+
+    renderDashboard()
+
+    expect(screen.getByRole('img', { name: 'Misi hari ini selesai' })).toBeVisible()
+    expect(screen.getByRole('heading', { name: '2 kartu siap diulang' })).toBeVisible()
+    fireEvent.click(screen.getByRole('button', { name: 'Mulai review' }))
+    expect(screen.getByRole('heading', { name: 'Review', level: 1 })).toBeInTheDocument()
+
+    dailyMissionMock.mission.status = originalStatus
   })
 })

@@ -25,7 +25,7 @@ describe('createGrammarFlashcard', () => {
       id: 'flashcard-grammar-n5-grammar-001',
       source: { module: 'grammar', itemId: 'n5-grammar-001' },
       front: {
-        eyebrow: 'Grammar',
+        eyebrow: 'Tata bahasa',
         primary: { text: '～です', lang: 'ja' },
         hint: 'Ingat arti dan polanya.',
       },
@@ -62,7 +62,7 @@ describe('createGrammarFlashcard', () => {
       id: 'flashcard-grammar-n5-grammar-001',
       source: { module: 'grammar', itemId: 'n5-grammar-001' },
       front: {
-        eyebrow: 'Grammar',
+        eyebrow: 'Tata bahasa',
         primary: { text: '～です', lang: 'ja' },
         hint: 'Ingat arti dan polanya.',
       },

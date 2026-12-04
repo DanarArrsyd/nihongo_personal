@@ -1,4 +1,4 @@
-import { BookOpenCheck, CalendarClock, CheckCircle2, Play } from 'lucide-react'
+import { BookOpenCheck, CheckCircle2, Play } from 'lucide-react'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 
@@ -12,13 +12,9 @@ import FlashcardSession from '../flashcards/FlashcardSession.jsx'
 import { usePersistenceStatus } from '../persistence/PersistenceContext.js'
 import useFlashcardPersistence from '../persistence/useFlashcardPersistence.js'
 import { createReviewDeck, summarizeReviews } from './services/reviewQueue.js'
+import { MODULE_LABELS } from '../../config/moduleLabels.js'
 
-const moduleLabels = {
-  vocabulary: 'Vocabulary',
-  kanji: 'Kanji',
-  grammar: 'Grammar',
-  kana: 'Kana',
-}
+const moduleOrder = ['vocabulary', 'kanji', 'grammar', 'kana']
 
 const getCurrentDate = () => new Date()
 
@@ -31,10 +27,13 @@ function ReviewSession({ cards, onRefresh }) {
       allowKana
       autoFocus
       cards={cards}
+      eyebrow="今日の復習"
+      exitTo="/review"
+      title="Review"
       onComplete={onComplete}
       onResponse={onResponse}
       resultAction={(
-        <Button type="button" className="mt-7" onClick={onRefresh}>
+        <Button block size="lg" variant="secondary" onClick={onRefresh}>
           Muat antrean terbaru
         </Button>
       )}
@@ -44,15 +43,14 @@ function ReviewSession({ cards, onRefresh }) {
 
 function QueueSummary({ summary }) {
   return (
-    <section aria-label="Ringkasan review" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-      {Object.entries(moduleLabels).map(([module, label]) => (
-        <Card key={module} quiet className="min-w-0">
-          <p className="text-xs font-semibold tracking-[0.08em] text-ink-muted uppercase">{label}</p>
-          <p className="mt-2 text-2xl font-semibold tracking-[-0.04em] text-ink">{summary[module]}</p>
-          <p className="mt-1 text-xs text-ink-muted">jatuh tempo</p>
-        </Card>
+    <dl aria-label="Ringkasan review" role="region" className="grid grid-cols-4 divide-x divide-border rounded-2xl border border-border bg-surface">
+      {moduleOrder.map((module) => (
+        <div key={module} className="flex min-w-0 flex-col-reverse items-center px-1 py-3 text-center">
+          <dt className="truncate text-[0.7rem] font-semibold text-ink-muted">{MODULE_LABELS[module]}</dt>
+          <dd className="text-xl font-semibold tabular-nums text-ink">{summary[module]}</dd>
+        </div>
       ))}
-    </section>
+    </dl>
   )
 }
 
@@ -92,20 +90,19 @@ export default function ReviewPage({ loadReviews = listDueReviews, now = getCurr
     retry()
   }, [retry])
 
+  if (state.status === 'ready' && started) {
+    return <ReviewSession cards={cards} onRefresh={refreshQueue} />
+  }
+
   return (
-    <div className="page-frame max-w-6xl">
-      <header className="border-b border-border pb-7">
-        <div className="flex items-center gap-3 text-accent">
-          <CalendarClock aria-hidden="true" size={18} />
-          <p lang="ja" className="font-japanese text-sm font-semibold">今日の復習</p>
-        </div>
-        <h1 className="mt-3 text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">Review</h1>
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-ink-muted sm:text-base">
-          Ulangi materi yang jatuh tempo. Penilaian Anda menentukan jadwal berikutnya.
-        </p>
+    <div className="page-frame max-w-3xl pt-6 sm:pt-10">
+      <header className="animate-fade-up">
+        <p lang="ja" className="font-japanese text-sm font-medium text-accent">今日の復習</p>
+        <h1 className="mt-1 text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">Review</h1>
+        <p className="mt-2 max-w-xl text-base text-ink-muted">Ulangi materi yang jatuh tempo. Penilaianmu menentukan jadwal berikutnya.</p>
       </header>
 
-      <div className="mt-8">
+      <div className="mt-5">
         {state.status === 'loading' ? <LoadingState label="Memuat antrean review" /> : null}
 
         {state.status === 'error' ? (
@@ -127,10 +124,11 @@ export default function ReviewPage({ loadReviews = listDueReviews, now = getCurr
               action={(
                 <Link
                   to="/practice"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#B9403C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  viewTransition
+                  className="inline-flex min-h-12 items-center gap-2 rounded-2xl bg-accent px-4 text-sm font-semibold text-white hover:bg-[#B9403C] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                 >
                   <BookOpenCheck aria-hidden="true" size={17} />
-                  Buka Practice
+                  Buka Latihan
                 </Link>
               )}
             />
@@ -138,30 +136,24 @@ export default function ReviewPage({ loadReviews = listDueReviews, now = getCurr
         ) : null}
 
         {state.status === 'ready' && cards.length > 0 && !started ? (
-          <div className="space-y-6">
+          <div className="space-y-3">
+            <section aria-labelledby="review-ready-heading" className="rounded-3xl border border-border bg-surface p-5 sm:p-7">
+              <p className="text-xs font-bold tracking-[0.14em] text-accent uppercase">Siap diulang</p>
+              <h2 id="review-ready-heading" className="mt-2 flex items-baseline gap-2 text-ink">
+                <span className="text-6xl leading-none font-semibold tracking-[-0.04em] tabular-nums">{cards.length}</span>
+                {' '}
+                <span className="text-lg font-semibold">kartu menunggu</span>
+              </h2>
+              <p className="mt-3 text-sm leading-6 text-ink-muted">
+                Buka jawaban, lalu nilai ingatanmu (Again, Hard, Good, Easy) atau geser kartunya. Kartu paling lama didahulukan.
+              </p>
+              <Button block size="lg" className="mt-5" onClick={() => setStarted(true)}>
+                <Play aria-hidden="true" size={18} fill="currentColor" />
+                Mulai review
+              </Button>
+            </section>
             <QueueSummary summary={summary} />
-            <Card className="overflow-hidden p-0 sm:p-0">
-              <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold tracking-[0.12em] text-accent uppercase">Siap dipelajari</p>
-                  <h2 className="mt-2 text-2xl font-semibold tracking-[-0.03em] text-ink">
-                    {cards.length} kartu menunggu
-                  </h2>
-                  <p className="mt-2 max-w-xl text-sm leading-6 text-ink-muted">
-                    Buka jawaban, lalu pilih Again, Hard, Good, atau Easy. Antrean diurutkan dari jadwal paling lama.
-                  </p>
-                </div>
-                <Button className="w-full lg:w-auto" onClick={() => setStarted(true)}>
-                  <Play aria-hidden="true" size={17} />
-                  Mulai review
-                </Button>
-              </div>
-            </Card>
           </div>
-        ) : null}
-
-        {state.status === 'ready' && started ? (
-          <ReviewSession cards={cards} onRefresh={refreshQueue} />
         ) : null}
       </div>
     </div>

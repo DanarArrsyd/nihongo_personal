@@ -1,10 +1,11 @@
-import { ArrowLeft, BookOpenText, RotateCcw } from 'lucide-react'
+import { RotateCcw } from 'lucide-react'
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import Badge from '../../components/ui/Badge'
+import EmptyState from '../../components/feedback/EmptyState'
 import Button from '../../components/ui/Button'
 import Card from '../../components/ui/Card'
-import EmptyState from '../../components/feedback/EmptyState'
+import ListToolbar from '../../components/ui/ListToolbar'
+import Sheet from '../../components/ui/Sheet'
+import ModulePageHeader from '../learn/components/ModulePageHeader'
 import VocabularyFilters from './components/VocabularyFilters'
 import VocabularyList from './components/VocabularyList'
 import { useVocabularySession } from './VocabularySessionContext'
@@ -14,61 +15,68 @@ const initialFilters = { query: '', type: 'all', status: 'all' }
 
 export default function VocabularyPage() {
   const [filters, setFilters] = useState(initialFilters)
+  const [filtersOpen, setFiltersOpen] = useState(false)
   const { getStatus, isFavorite } = useVocabularySession()
   const vocabulary = getVocabulary()
   const types = getVocabularyTypes(vocabulary)
   const results = filterVocabulary(vocabulary, filters, getStatus)
+  const activeFilterCount = Number(filters.type !== 'all') + Number(filters.status !== 'all')
 
   function changeFilter(name, value) {
     setFilters((current) => ({ ...current, [name]: value }))
   }
 
+  function resetFilters() {
+    setFilters((current) => ({ ...initialFilters, query: current.query }))
+  }
+
   return (
-    <div className="page-frame">
-      <Link to="/learn" className="inline-flex items-center gap-2 text-sm font-semibold text-ink-muted hover:text-accent">
-        <ArrowLeft size={16} aria-hidden="true" /> Learning paths
-      </Link>
+    <div className="page-frame pt-4 sm:pt-8">
+      <ModulePageHeader
+        japanese="言葉"
+        title="Kosakata"
+        description="Cari kata, pelajari bacaan dan artinya, lalu tandai statusnya."
+      />
 
-      <header className="mt-6 flex flex-col justify-between gap-5 border-b border-border pb-8 sm:flex-row sm:items-end">
-        <div>
-          <div className="mb-4 flex flex-wrap items-center gap-3">
-            <span className="study-seal" aria-hidden="true">言葉</span>
-            <Badge variant="accent">JLPT N5 collection</Badge>
-          </div>
-          <h1 className="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">Vocabulary</h1>
-          <p className="mt-3 max-w-2xl leading-7 text-ink-muted">Find a word, study its reading and meaning, then mark where it sits in your learning session.</p>
-        </div>
-        <div className="flex items-center gap-2 text-sm font-semibold text-ink-muted">
-          <BookOpenText size={18} className="text-accent" aria-hidden="true" />
-          <span>{results.length} {results.length === 1 ? 'word' : 'words'}</span>
-        </div>
-      </header>
+      <ListToolbar
+        activeFilterCount={activeFilterCount}
+        onOpenFilters={() => setFiltersOpen(true)}
+        onQueryChange={(value) => changeFilter('query', value)}
+        placeholder="食べる, taberu, makan"
+        query={filters.query}
+        resultLabel={`${results.length} kata`}
+        searchLabel="Cari kosakata"
+      />
 
-      <div className="mt-7 grid min-w-0 gap-6 xl:grid-cols-[20rem_minmax(0,1fr)]">
-        <aside>
-          <Card quiet className="xl:sticky xl:top-6">
-            <p className="mb-5 text-xs font-bold tracking-[0.16em] text-ink-muted uppercase">Find your word</p>
-            <VocabularyFilters filters={filters} onChange={changeFilter} types={types} />
-            <Button aria-label="Reset filters" variant="ghost" className="mt-4 w-full" onClick={() => setFilters(initialFilters)}>
-              <RotateCcw size={16} aria-hidden="true" /> Clear filters
-            </Button>
+      <section aria-label="Daftar kosakata" className="mt-3">
+        {results.length > 0 ? (
+          <VocabularyList items={results} getStatus={getStatus} isFavorite={isFavorite} />
+        ) : (
+          <Card>
+            <EmptyState
+              title="Kosakata tidak ditemukan"
+              description="Coba kata Jepang, bacaan, romaji, atau arti lain, atau bersihkan filter."
+              action={<Button onClick={() => setFilters(initialFilters)}>Reset pencarian</Button>}
+            />
           </Card>
-        </aside>
+        )}
+      </section>
 
-        <section aria-label="Vocabulary results">
-          {results.length > 0 ? (
-            <VocabularyList items={results} getStatus={getStatus} isFavorite={isFavorite} />
-          ) : (
-            <Card>
-              <EmptyState
-                title="No vocabulary found"
-                description="Try a different Japanese word, reading, romaji, meaning, or clear the active filters."
-                action={<Button onClick={() => setFilters(initialFilters)}>Clear filters</Button>}
-              />
-            </Card>
-          )}
-        </section>
-      </div>
+      <Sheet
+        open={filtersOpen}
+        onClose={() => setFiltersOpen(false)}
+        title="Filter kosakata"
+        footer={(
+          <div className="grid grid-cols-2 gap-2">
+            <Button variant="secondary" onClick={resetFilters}>
+              <RotateCcw size={16} aria-hidden="true" /> Reset
+            </Button>
+            <Button onClick={() => setFiltersOpen(false)}>Tampilkan {results.length} kata</Button>
+          </div>
+        )}
+      >
+        <VocabularyFilters filters={filters} onChange={changeFilter} types={types} />
+      </Sheet>
     </div>
   )
 }

@@ -3,10 +3,10 @@ export default function KanjiExamples({ examples }) {
 
   return (
     <section aria-labelledby="kanji-examples-title">
-      <h2 id="kanji-examples-title" className="text-xl font-semibold tracking-[-0.025em] text-ink">
-        Kanji in context
+      <h2 id="kanji-examples-title" className="text-xs font-bold tracking-[0.14em] text-ink-muted uppercase">
+        Kanji dalam kalimat
       </h2>
-      <ul className="mt-5 space-y-4">
+      <ul className="mt-2 space-y-3">
         {examples.map((example) => (
           <li key={example.japanese} className="min-w-0 rounded-xl border border-border bg-paper p-4">
             <p lang="ja" className="font-japanese break-words text-lg leading-8 text-ink [overflow-wrap:anywhere]">
