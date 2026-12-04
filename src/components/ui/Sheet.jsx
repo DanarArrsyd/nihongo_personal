@@ -1,6 +1,9 @@
 import { X } from 'lucide-react'
 import { useEffect, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
+import useSwipeGesture from '../../hooks/useSwipeGesture'
+
+const DRAG_DIRECTIONS = ['down']
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -11,7 +14,8 @@ function getFocusableElements(container) {
 
 /**
  * Modal panel: a bottom sheet on phones and a centred dialog from the `sm` breakpoint.
- * Closes on Escape, backdrop click, or the close button, and returns focus to the trigger.
+ * Closes on Escape, backdrop click, the close button, or (touch only) dragging the handle or header down.
+ * Returns focus to the trigger.
  */
 export default function Sheet({ children, closeLabel = 'Tutup', description, footer = null, onClose, open, title }) {
   const panelRef = useRef(null)
@@ -22,6 +26,13 @@ export default function Sheet({ children, closeLabel = 'Tutup', description, foo
   useEffect(() => {
     onCloseRef.current = onClose
   }, [onClose])
+
+  const drag = useSwipeGesture({
+    directions: DRAG_DIRECTIONS,
+    enabled: open,
+    ignoreMouse: true,
+    onSwipe: () => onCloseRef.current(),
+  })
 
   useEffect(() => {
     if (!open) return undefined
@@ -77,6 +88,7 @@ export default function Sheet({ children, closeLabel = 'Tutup', description, foo
         onClick={() => onCloseRef.current()}
         className="animate-backdrop-in absolute inset-0 bg-ink/35"
       />
+      <div className="animate-sheet-up sm:animate-pop relative w-full sm:max-w-lg">
       <div
         ref={panelRef}
         role="dialog"
@@ -84,8 +96,13 @@ export default function Sheet({ children, closeLabel = 'Tutup', description, foo
         aria-labelledby={titleId}
         aria-describedby={description ? descriptionId : undefined}
         tabIndex={-1}
-        className="animate-sheet-up sm:animate-pop pb-safe relative flex max-h-[88dvh] w-full flex-col rounded-t-3xl bg-surface shadow-[0_-12px_40px_rgba(38,37,34,0.18)] outline-none sm:max-w-lg sm:rounded-3xl sm:pb-0"
+        style={{
+          transform: drag.offset.y ? `translateY(${drag.offset.y}px)` : undefined,
+          transition: drag.dragging ? 'none' : 'transform 200ms var(--ease-out-soft)',
+        }}
+        className="pb-safe flex max-h-[88dvh] w-full flex-col rounded-t-3xl bg-surface shadow-[0_-12px_40px_rgba(38,37,34,0.18)] outline-none motion-reduce:transition-none sm:rounded-3xl sm:pb-0"
       >
+        <div {...drag.handlers} data-testid="sheet-drag-area" className="touch-none select-none">
         <div aria-hidden="true" className="mx-auto mt-2.5 h-1.5 w-10 rounded-full bg-border sm:hidden" />
         <div className="flex items-start gap-3 px-5 pt-3 pb-2 sm:pt-5">
           <div className="min-w-0 flex-1">
@@ -107,8 +124,10 @@ export default function Sheet({ children, closeLabel = 'Tutup', description, foo
             <X aria-hidden="true" size={20} />
           </button>
         </div>
+        </div>
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5">{children}</div>
         {footer ? <div className="border-t border-border/70 px-5 py-4">{footer}</div> : null}
+      </div>
       </div>
     </div>,
     document.body,

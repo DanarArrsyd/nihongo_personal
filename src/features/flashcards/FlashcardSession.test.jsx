@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it, vi } from 'vitest'
 
@@ -404,5 +404,53 @@ describe('FlashcardSession', () => {
     const ratingButton = screen.getByRole('button', { name: 'Again, tombol 1' })
     expect(ratingButton).toHaveClass('min-h-13')
     expect(ratingButton.className).toContain('focus-visible:outline-2')
+  })
+  describe('swipe gestures', () => {
+    function swipe(element, fromX, toX) {
+      fireEvent.pointerDown(element, { pointerId: 1, pointerType: 'touch', clientX: fromX, clientY: 200 })
+      fireEvent.pointerMove(element, { pointerId: 1, pointerType: 'touch', clientX: (fromX + toX) / 2, clientY: 200 })
+      fireEvent.pointerUp(element, { pointerId: 1, pointerType: 'touch', clientX: toX, clientY: 200 })
+    }
+
+    it('reveals the answer with a tap on the card', () => {
+      renderSession()
+      const card = screen.getByTestId('swipeable-card')
+      fireEvent.pointerDown(card, { pointerId: 1, pointerType: 'touch', clientX: 100, clientY: 200 })
+      fireEvent.pointerUp(card, { pointerId: 1, pointerType: 'touch', clientX: 102, clientY: 201 })
+      expect(screen.getByText('Jawaban')).toBeInTheDocument()
+    })
+
+    it('does not rate by swiping before the answer is shown', () => {
+      const onResponse = vi.fn()
+      renderSession({ onResponse })
+      swipe(screen.getByTestId('swipeable-card'), 100, 320)
+      expect(onResponse).not.toHaveBeenCalled()
+      expect(screen.queryByText('Jawaban')).not.toBeInTheDocument()
+    })
+
+    it('rates Good on swipe right and Again on swipe left', async () => {
+      const onResponse = vi.fn()
+      renderSession({ onResponse })
+
+      fireEvent.click(screen.getByRole('button', { name: /tampilkan jawaban/i }))
+      swipe(screen.getByTestId('swipeable-card'), 100, 320)
+      await waitFor(() => expect(onResponse).toHaveBeenCalledTimes(1))
+      expect(onResponse.mock.calls[0][0].rating).toBe('good')
+
+      fireEvent.click(await screen.findByRole('button', { name: /tampilkan jawaban/i }))
+      swipe(screen.getByTestId('swipeable-card'), 320, 100)
+      await waitFor(() => expect(onResponse).toHaveBeenCalledTimes(2))
+      expect(onResponse.mock.calls[1][0].rating).toBe('again')
+    })
+
+    it('springs back without rating after a short drag', async () => {
+      const onResponse = vi.fn()
+      renderSession({ onResponse })
+      fireEvent.click(screen.getByRole('button', { name: /tampilkan jawaban/i }))
+      swipe(screen.getByTestId('swipeable-card'), 100, 125)
+      await new Promise((resolve) => setTimeout(resolve, 260))
+      expect(onResponse).not.toHaveBeenCalled()
+      expect(screen.getByRole('button', { name: /good/i })).toBeInTheDocument()
+    })
   })
 })

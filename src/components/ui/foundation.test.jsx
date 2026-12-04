@@ -163,6 +163,27 @@ describe('Sheet', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
+  it('closes when the header is dragged down on touch, but not with a mouse or a short drag', () => {
+    render(<SheetHarness />)
+    fireEvent.click(screen.getByRole('button', { name: 'Buka filter' }))
+
+    function dragDown(pointerType, distance) {
+      const area = screen.getByTestId('sheet-drag-area')
+      fireEvent.pointerDown(area, { pointerId: 1, pointerType, button: 0, clientX: 50, clientY: 100 })
+      fireEvent.pointerMove(area, { pointerId: 1, pointerType, clientX: 50, clientY: 100 + distance / 2 })
+      fireEvent.pointerUp(area, { pointerId: 1, pointerType, clientX: 50, clientY: 100 + distance })
+    }
+
+    dragDown('mouse', 200)
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+
+    dragDown('touch', 20)
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+
+    dragDown('touch', 160)
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
   it('keeps Tab focus inside the dialog', () => {
     render(<SheetHarness />)
     fireEvent.click(screen.getByRole('button', { name: 'Buka filter' }))

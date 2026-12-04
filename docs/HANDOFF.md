@@ -1,5 +1,5 @@
 # Handoff
-Updated: 2026-12-04 by Claude Code (Opus 5.5), V1.5 Phase 5 started (usage limit)
+Updated: 2026-12-04 by Claude Code (Opus 5.5), V1.5 Phase 5 done
 ## Goal
 Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 through V1.4 are done and content-reviewed. Current: V1.5 mobile-first UI/UX redesign.
 ## Done
@@ -16,8 +16,9 @@ Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 throug
 - Phase 3 Beranda done (plan: `docs/superpowers/plans/2026-12-04-v1-5-phase-3-beranda.md`): time-based greeting (`dashboard/services/greeting.js`), next-action hero (`nextAction.js`: mission → due reviews → learn) with mission stepper and 完了 stamp, TodayGoal ring + streak, StatChips links, compact weekly strip, recent activity. Mission group labels now Review/Belajar/Latihan. Old DailyMission/LearningStatistics/SectionHeading and `.goal-enso` CSS removed.
 - Phase 4 Focus sessions done (plan: `docs/superpowers/plans/2026-12-04-v1-5-phase-4-focus-sessions.md`): `FocusSessionLayout` (`src/components/session/`) + `useFocusMode` (shell `data-focus` hides sidebar/top bar/tab bar). QuizSession and FlashcardSession take `title`/`eyebrow`/`exitTo`/`headerAction`, render full-screen with top progress, thumb-zone footer, exit confirmation sheet, pop/shake feedback, results with accuracy ring + Mulai lagi/Selesai. Mixed Quiz, Kana practice (mode switch in a sheet), Flashcards, Review use it. `FlashcardProgress` removed.
 ## Next step
-- Phase 5 Gestures STARTED (plan: `docs/superpowers/plans/2026-12-04-v1-5-phase-5-gestures.md`): `src/utils/swipe.js` + tests done (getSwipeDirection, clampOffset, constants).
-1. Phase 5 continue per plan steps 2-6: `src/hooks/useSwipeGesture.js` (pointer capture, offset, tap <10px, cancel) + renderHook tests; `SwipeableStudyCard` wrapping StudyCard, keyed by card.id in FlashcardSession (tap flips before reveal; after reveal drag left=Again, right=Good with tilt + label, `touch-action: pan-y`, no fly-out under reduced motion); Sheet drag-down-to-close on handle/header for non-mouse pointers; tests; lint/test/build; browser 375px.
+- Phase 5 Gestures done (plan: `docs/superpowers/plans/2026-12-04-v1-5-phase-5-gestures.md`): `src/utils/swipe.js` + `src/hooks/useSwipeGesture.js` (pointer capture, tap, flick, cancel, skips buttons/links). `SwipeableStudyCard` in FlashcardSession (tap flips; revealed card swipe right=Good, left=Again, tilt + label, `touch-pan-y`). `Sheet` drag-down-to-close on handle/header for touch/pen (animation moved to a wrapper so the drag transform works).
+## Next step
+1. Phase 6 Belajar & Library: write plan, then module grid, sticky search, filter sheets, detail pages with prev/next swipe (reuse `useSwipeGesture`), swipe between Kana groups.
 2. Optional: delete merged `codex/*` branches and stale worktrees in `~/.codex/worktrees` (needs Danar's OK).
 3. V2 candidate: Mistake Book (reuses quiz history + progress; no new curriculum data). Write spec in `docs/superpowers/specs/` first.
 ## Decisions

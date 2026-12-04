@@ -7,7 +7,7 @@ import Button from '../../components/ui/Button.jsx'
 import FlashcardResults from './components/FlashcardResults.jsx'
 import FlashcardUnavailable from './components/FlashcardUnavailable.jsx'
 import RatingControls from './components/RatingControls.jsx'
-import StudyCard from './components/StudyCard.jsx'
+import SwipeableStudyCard from './components/SwipeableStudyCard.jsx'
 import { createFlashcardResponse } from './services/flashcardResponse.js'
 import {
   createFlashcardState,
@@ -283,10 +283,13 @@ export default function FlashcardSession({
         <p className="mb-3 text-xs font-semibold tracking-[0.12em] text-ink-muted uppercase">
           Kartu {progress.current} dari {progress.total}
         </p>
-        <StudyCard
+        <SwipeableStudyCard
+          key={card.id}
           answerHeadingRef={answerHeadingRef}
           card={card}
           cardHeadingRef={cardHeadingRef}
+          onRate={rateCurrentCard}
+          onReveal={revealCurrentCard}
           revealed={state.revealed}
         />
       </section>
