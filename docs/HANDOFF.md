@@ -1,5 +1,5 @@
 # Handoff
-Updated: 2026-12-05 by Claude Code (Opus 5.5), Tahap B vocab batch 3 drafted
+Updated: 2026-12-05 by Claude Code (Opus 5.5), Tahap B vocab batch 3 merged
 ## Goal
 Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 through V1.4 are done and content-reviewed. Current: V1.5 mobile-first UI/UX redesign.
 ## Done
@@ -25,7 +25,7 @@ Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 throug
 - Onboarding merged to main (5424eb5; plan `docs/superpowers/plans/2026-12-04-onboarding.md`): `src/features/onboarding/` — `OnboardingProvider` in AppShell (settings key `onboarding`), `WelcomeFlow` (4 steps: welcome, level, daily goal, tour or study), `LayoutTour` (spotlight on `data-tour` nav links, 5 steps), replay "Ulangi panduan" in sidebar and Progres; Beranda daily goal from settings.
 - Jalur Belajar merged to main (14d2988; plan `docs/superpowers/plans/2026-12-04-learning-path.md`): 44 lessons from data order (Hiragana 7, Katakana 7, Dasar N5 1–10 × vocab 10/kanji 6/grammar 3); lesson = study → 10-question check (pass 80%) → result; passing marks items `learning`; soft lock; level picks start chapter.
 ## Next step
-1. Tahap B (spec `docs/superpowers/specs/2026-12-04-content-expansion-design.md`): vocab batches 1–2 (`101`–`200`) merged and pushed (`7e31d81`). Batch 3 (`n5-vocab-201`–`250`, 50 daily verbs; example check now accepts verb stems) on branch `content/vocab-batch-3`, NOT merged; waiting for Danar to review `docs/content-review/vocab-batch-3.md` (12 ragu rows). After approval: mark approved in CONTENT_NOTES + sheet, merge `--no-ff`. Then batch 4 (`251`–`300`: adjectives and remaining common words; i-adjective examples need stem check). Jalur Belajar now 59 lessons (stages 11–25 vocab only). Full test suite is reliable with `--maxWorkers=2 --testTimeout=30000` when the machine is busy.
+1. Tahap B (spec `docs/superpowers/specs/2026-12-04-content-expansion-design.md`): vocab batches 1–3 (`101`–`250`) approved by Danar and merged to main (250 words; example check accepts verb stems). Next: batch 4 (`n5-vocab-251`–`300`: adjectives and remaining common words; i-adjective examples need a stem check) with review sheet `docs/content-review/vocab-batch-4.md`. Jalur Belajar now 59 lessons (stages 11–25 vocab only). Full test suite is reliable with `--maxWorkers=2 --testTimeout=30000` when the machine is busy.
 2. Done: styled pickers merged to main (2b71196). `ChoiceChips` for filters and Status belajar, `CharacterPicker` sheet on the writing page; no `<select>` left in src.
 3. Danar tests on a real phone after deploy: gestures, Shiori icon, update prompt.
 4. Optional: delete merged `codex/*` branches and stale worktrees in `~/.codex/worktrees` (needs Danar's OK).

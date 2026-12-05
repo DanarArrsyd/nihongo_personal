@@ -1,6 +1,6 @@
 # Review: Kosakata batch 3 (n5-vocab-201 … n5-vocab-250)
 
-Tema: kata kerja sehari-hari. Semua entri bertipe `verb` dan ditulis dalam bentuk kamus; contoh kalimat memakai bentuk sopan atau bentuk lain. Status: **menunggu review Danar**.
+Tema: kata kerja sehari-hari. Semua entri bertipe `verb` dan ditulis dalam bentuk kamus; contoh kalimat memakai bentuk sopan atau bentuk lain. Status: **disetujui Danar 2026-12-05**.
 
 Cara review: cek bacaan, arti, dan dua contoh tiap kata. Tulis koreksi langsung di bawah kata itu atau kirim lewat chat. Baris bertanda **ragu** perlu dilihat lebih teliti.
 
