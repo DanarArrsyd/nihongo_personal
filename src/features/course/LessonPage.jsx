@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, CheckCircle2, ClipboardCheck, RotateCcw } from 'lucide-react'
+import { ArrowLeft, ArrowRight, CheckCircle2, ClipboardCheck, Lock, RotateCcw } from 'lucide-react'
 import { useCallback, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Button from '../../components/ui/Button'
@@ -9,7 +9,7 @@ import DetailNotFound from '../learn/components/DetailNotFound'
 import useQuizPersistence from '../persistence/useQuizPersistence.js'
 import QuizSession from '../quiz/QuizSession'
 import LessonItemCard from './components/LessonItemCard'
-import { isPassingScore, PASS_SCORE } from './services/courseProgress'
+import { getRequiredLesson, isLessonUnlocked, isPassingScore, PASS_SCORE } from './services/courseProgress'
 import { getLessonItems } from './services/lessonItems'
 import { createLessonQuiz } from './services/lessonQuiz'
 import useCourse from './useCourse'
@@ -146,9 +146,34 @@ function QuizStep({ lesson, nextLesson, onStudyAgain }) {
   )
 }
 
+function LockedLesson({ lesson, nextLesson, required }) {
+  return (
+    <>
+      <TopBar backLabel="Kembali ke Jalur Belajar" backTo="/learn/path" title={`Pelajaran ${lesson.number}`} subtitle={lesson.title} titleAs="p" />
+      <div className="page-frame max-w-xl pt-8 text-center sm:pt-12">
+        <span aria-hidden="true" className="mx-auto grid size-14 place-items-center rounded-full bg-paper-deep text-ink-muted">
+          <Lock size={24} />
+        </span>
+        <h1 className="mt-4 text-2xl font-semibold tracking-[-0.02em] text-ink">Pelajaran ini masih terkunci</h1>
+        <p className="mt-2 text-base leading-7 text-ink-muted">
+          Lulus dulu Pelajaran {required?.number} (minimal {PASS_SCORE}%), nanti pelajaran ini terbuka otomatis.
+        </p>
+        <div className="mt-6 grid gap-2">
+          {nextLesson ? (
+            <Link to={`/learn/path/${nextLesson.id}`} viewTransition className={`${linkButton} bg-accent text-white hover:bg-[#B9403C]`}>
+              Lanjutkan Pelajaran {nextLesson.number} <ArrowRight aria-hidden="true" size={18} />
+            </Link>
+          ) : null}
+          <Link to="/learn/path" viewTransition className={`${linkButton} border border-border bg-surface text-ink`}>Lihat Jalur Belajar</Link>
+        </div>
+      </div>
+    </>
+  )
+}
+
 export default function LessonPage() {
   const { lessonId } = useParams()
-  const { course, nextLesson } = useCourse()
+  const { course, level, nextLesson, progress, status } = useCourse()
   const lesson = course.lessonsById.get(lessonId)
   const [step, setStep] = useState('study')
 
@@ -161,6 +186,11 @@ export default function LessonPage() {
         title="Pelajaran tidak ditemukan"
       />
     )
+  }
+
+  const unlocked = status !== 'ready' || isLessonUnlocked(lesson, { lessons: course.lessons, level, progress })
+  if (!unlocked) {
+    return <LockedLesson lesson={lesson} nextLesson={nextLesson} required={getRequiredLesson(lesson, course.lessons)} />
   }
 
   const followingLesson = course.lessons[lesson.number] ?? null

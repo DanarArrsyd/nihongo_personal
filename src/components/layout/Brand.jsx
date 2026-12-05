@@ -1,4 +1,4 @@
-export default function Brand({ size = 'md' }) {
+export default function Brand({ compact = false, size = 'md' }) {
   const isSmall = size === 'sm'
 
   return (
@@ -11,7 +11,7 @@ export default function Brand({ size = 'md' }) {
       >
         栞
       </span>
-      <div>
+      <div className={compact ? 'sr-only' : undefined}>
         {isSmall ? null : (
           <p className="text-[0.68rem] font-bold tracking-[0.16em] text-ink-muted uppercase">Belajar bahasa Jepang</p>
         )}

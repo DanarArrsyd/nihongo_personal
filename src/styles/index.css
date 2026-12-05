@@ -337,6 +337,17 @@
 @media (min-width: 64rem) {
   .app-main {
     margin-left: 18rem;
+    transition: margin-left var(--duration-base) var(--ease-out-soft);
+  }
+
+  .app-shell[data-sidebar='rail'] .app-main {
+    margin-left: 5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-main {
+    transition: none;
   }
 }
 

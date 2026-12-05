@@ -1,6 +1,6 @@
 # Tahap C — Easier for every age
 
-Status: draft. Order C1 → C2 → C3 approved by Danar 2026-12-05; details wait for review. C3 is optional and needs a go-ahead.
+Status: approved 2026-12-05 (order C1 → C2 → C3). C3 is optional and needs a go-ahead.
 
 ## Problem
 

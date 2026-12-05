@@ -51,12 +51,31 @@ export function getNextLesson(lessons, progress, level) {
     ?? null
 }
 
-/** done, next, skipped (before the start chapter and unfinished), or open. */
-export function getLessonStatus(lesson, { lessons, level, nextLessonId, progress }) {
+/**
+ * Lessons open in order: a lesson is unlocked when it is completed, sits at or
+ * before the level's start chapter, or follows a completed lesson.
+ */
+export function isLessonUnlocked(lesson, { lessons, level, progress }) {
+  if (isLessonComplete(progress, lesson.id)) return true
+  const index = lessons.findIndex((candidate) => candidate.id === lesson.id)
+  if (index <= getStartIndex(lessons, level)) return true
+  return isLessonComplete(progress, lessons[index - 1].id)
+}
+
+/** The lesson that has to be passed before a locked lesson opens. */
+export function getRequiredLesson(lesson, lessons) {
+  const index = lessons.findIndex((candidate) => candidate.id === lesson.id)
+  return index > 0 ? lessons[index - 1] : null
+}
+
+/** done, next, skipped (before the start chapter and unfinished), open, or locked. */
+export function getLessonStatus(lesson, context) {
+  const { lessons, level, nextLessonId, progress } = context
   if (isLessonComplete(progress, lesson.id)) return 'done'
   if (lesson.id === nextLessonId) return 'next'
   const index = lessons.findIndex((candidate) => candidate.id === lesson.id)
-  return index < getStartIndex(lessons, level) ? 'skipped' : 'open'
+  if (index < getStartIndex(lessons, level)) return 'skipped'
+  return isLessonUnlocked(lesson, context) ? 'open' : 'locked'
 }
 
 export function countCompleted(lessons, progress) {

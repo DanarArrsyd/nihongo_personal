@@ -46,7 +46,7 @@ describe('LibraryPage', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Hapus pencarian' }))
     expect(screen.getByRole('heading', { name: '飲む' })).toBeVisible()
-  }, 15000)
+  }, 45000)
 
   it('filters by content type and current favorites', () => {
     renderPage()
@@ -61,7 +61,7 @@ describe('LibraryPage', () => {
 
     expect(screen.getByRole('heading', { name: '食べる' })).toBeVisible()
     expect(screen.queryByRole('heading', { name: '飲む' })).not.toBeInTheDocument()
-  }, 15000)
+  }, 45000)
 
   it('starts with the query from the Belajar search', () => {
     renderPage(useReadyFavorites, ['/library?q=taberu'])

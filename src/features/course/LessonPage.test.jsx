@@ -58,6 +58,30 @@ describe('Jalur Belajar', () => {
     expect(screen.getByRole('link', { name: /^Pelajaran 1: Hiragana · Vokal, Berikutnya$/ })).toBeInTheDocument()
   })
 
+  it('shows later lessons as locked rows without links', () => {
+    renderWithCourse('/learn/path')
+    expect(screen.queryByRole('link', { name: /^Pelajaran 2:/ })).not.toBeInTheDocument()
+    expect(screen.getAllByText('Terkunci · selesaikan Pelajaran 1 dulu')).toHaveLength(1)
+    expect(screen.getByText('Terkunci · selesaikan Pelajaran 2 dulu')).toBeInTheDocument()
+  })
+
+  it('shows a locked page for a lesson opened by URL', () => {
+    renderWithCourse('/learn/path/hiragana-03')
+    expect(screen.getByRole('heading', { name: 'Pelajaran ini masih terkunci', level: 1 })).toBeInTheDocument()
+    expect(screen.getByText(/Lulus dulu Pelajaran 2/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Lanjutkan Pelajaran 1/ })).toHaveAttribute('href', '/learn/path/hiragana-01')
+  })
+
+  it('opens a lesson once the one before it is passed', () => {
+    const course = getCourse()
+    renderWithCourse('/learn/path/hiragana-02', {
+      nextLesson: course.lessons[1],
+      progress: { lessons: { 'hiragana-01': { bestScore: 90, completedAt: '2026-12-05T00:00:00.000Z' } } },
+    })
+    expect(screen.queryByRole('heading', { name: 'Pelajaran ini masih terkunci' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Mulai cek singkat|Item berikutnya/ })).toBeInTheDocument()
+  })
+
   it('studies the items, takes the check, and records a pass', () => {
     const value = renderWithCourse('/learn/path/hiragana-01')
 
