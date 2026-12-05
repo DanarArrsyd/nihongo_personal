@@ -1,5 +1,5 @@
 # Handoff
-Updated: 2026-12-05 by Claude Code (Opus 5.5), Tahap C1 built
+Updated: 2026-12-05 by Claude Code (Opus 5.5), Tahap C1 merged
 ## Goal
 Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 through V1.4 are done and content-reviewed. Current: V1.5 mobile-first UI/UX redesign.
 ## Done
@@ -25,7 +25,7 @@ Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 throug
 - Onboarding merged to main (5424eb5; plan `docs/superpowers/plans/2026-12-04-onboarding.md`): `src/features/onboarding/` — `OnboardingProvider` in AppShell (settings key `onboarding`), `WelcomeFlow` (4 steps: welcome, level, daily goal, tour or study), `LayoutTour` (spotlight on `data-tour` nav links, 5 steps), replay "Ulangi panduan" in sidebar and Progres; Beranda daily goal from settings.
 - Jalur Belajar merged to main (14d2988; plan `docs/superpowers/plans/2026-12-04-learning-path.md`): 44 lessons from data order (Hiragana 7, Katakana 7, Dasar N5 1–10 × vocab 10/kanji 6/grammar 3); lesson = study → 10-question check (pass 80%) → result; passing marks items `learning`; soft lock; level picks start chapter.
 ## Next step
-1. Tahap C (spec approved `docs/superpowers/specs/2026-12-05-tahap-c-design.md`): C1 done on branch `feat/tahap-c1`, NOT merged. Sidebar: `useSidebarMode` + `sidebarMode.js` (expanded/rail, `[` shortcut, localStorage `nihongo-sidebar`, rail default below 1280px), toggle at sidebar bottom, tooltips via `railTooltipClassName`, `data-sidebar` on shell sets main margin. Lock: `isLessonUnlocked`/`getRequiredLesson` in `courseProgress.js`, status `locked`, locked rows are not links, `LockedLesson` page for direct URLs. Waiting for Danar to merge; then C2 (text size, furigana, help popovers, path map, uniform cards).
+1. Tahap C (spec approved `docs/superpowers/specs/2026-12-05-tahap-c-design.md`): C1 merged to main and pushed. Sidebar: `useSidebarMode` + `sidebarMode.js` (expanded/rail, `[` shortcut, localStorage `nihongo-sidebar`, rail default below 1280px), toggle at sidebar bottom, tooltips via `railTooltipClassName`, `data-sidebar` on shell sets main margin. Lock: `isLessonUnlocked`/`getRequiredLesson` in `courseProgress.js`, status `locked`, locked rows are not links, `LockedLesson` page for direct URLs. Next: C2 (text size, furigana, help popovers, path map, uniform cards) on a new branch.
 2. Tahap B: vocab batches 1–3 (`101`–`250`) merged and pushed (`a3366a5`). Remaining: batch 4 (`251`–`300`: adjectives and remaining common words; i-adjective examples need a stem check). Jalur Belajar now 59 lessons. Full test suite is reliable with `--maxWorkers=2 --testTimeout=30000` when the machine is busy.
 3. Done: styled pickers merged to main (2b71196). `ChoiceChips` for filters and Status belajar, `CharacterPicker` sheet on the writing page; no `<select>` left in src.
 4. Danar tests on a real phone after deploy: gestures, Shiori icon, update prompt.
