@@ -50,7 +50,7 @@ describe('Vocabulary learning', () => {
     await renderRoute('/learn/vocabulary')
 
     expect(screen.getByRole('heading', { name: 'Kosakata', level: 1 })).toBeVisible()
-    expect(screen.getByText('150 kata')).toBeVisible()
+    expect(screen.getByText('200 kata')).toBeVisible()
     expect(screen.getByRole('link', { name: 'Pelajari 食べる' })).toBeVisible()
     expect(screen.getByRole('link', { name: 'Pelajari 元気' })).toBeVisible()
     expect(screen.getByRole('link', { name: 'Pelajari 便利' })).toBeVisible()
@@ -90,7 +90,7 @@ describe('Vocabulary learning', () => {
 
     expect(screen.getByRole('heading', { name: 'Kosakata tidak ditemukan' })).toBeVisible()
     fireEvent.click(screen.getByRole('button', { name: 'Reset pencarian' }))
-    expect(screen.getByText('150 kata')).toBeVisible()
+    expect(screen.getByText('200 kata')).toBeVisible()
   })
 
   it('shows vocabulary detail and example sentence', async () => {
@@ -167,10 +167,10 @@ describe('Vocabulary learning', () => {
     expect(screen.getByRole('button', { name: 'Filter, 1 aktif' })).toBeVisible()
 
     fireEvent.click(screen.getByRole('link', { name: 'Pelajari 食べる' }))
-    expect(screen.getAllByText('1 dari 150').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('1 dari 200').length).toBeGreaterThan(0)
     expect(screen.queryByRole('link', { name: /^Sebelumnya:/ })).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('link', { name: /^Berikutnya:/ }))
-    expect(screen.getAllByText('2 dari 150').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('2 dari 200').length).toBeGreaterThan(0)
     expect(screen.getByRole('link', { name: 'Sebelumnya: 食べる' })).toBeVisible()
   })
 
@@ -180,7 +180,7 @@ describe('Vocabulary learning', () => {
     fireEvent.click(screen.getByRole('radio', { name: 'Acak' }))
     expect(screen.getByRole('radio', { name: 'Acak' })).toHaveAttribute('aria-checked', 'true')
     expect(window.localStorage.getItem('nihongo-list-order:vocabulary')).toBe('random')
-    expect(screen.getByText('150 kata')).toBeVisible()
+    expect(screen.getByText('200 kata')).toBeVisible()
 
     fireEvent.click(screen.getByRole('radio', { name: 'Kurikulum' }))
     const firstLink = screen.getAllByRole('link', { name: /^Pelajari / })[0]
