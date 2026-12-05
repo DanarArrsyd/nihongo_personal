@@ -1,4 +1,5 @@
 import { useParams } from 'react-router-dom'
+import HelpTip from '../../components/ui/HelpTip'
 import ItemPager from '../../components/navigation/ItemPager'
 import useSwipeNavigation from '../../components/navigation/useSwipeNavigation'
 import Badge from '../../components/ui/Badge'
@@ -76,11 +77,11 @@ export default function KanjiDetailPage() {
               </div>
               <div className="grid grid-cols-2 gap-4 py-4">
                 <div className="min-w-0">
-                  <dt className="text-xs font-bold tracking-[0.14em] text-ink-muted uppercase">On'yomi</dt>
+                  <dt className="flex items-center gap-1 text-xs font-bold tracking-[0.14em] text-ink-muted uppercase">On'yomi <HelpTip term="onyomi" /></dt>
                   <dd className="mt-1 text-lg font-medium text-ink"><ReadingList items={item.onyomi} /></dd>
                 </div>
                 <div className="min-w-0">
-                  <dt className="text-xs font-bold tracking-[0.14em] text-ink-muted uppercase">Kun'yomi</dt>
+                  <dt className="flex items-center gap-1 text-xs font-bold tracking-[0.14em] text-ink-muted uppercase">Kun'yomi <HelpTip term="kunyomi" /></dt>
                   <dd className="mt-1 text-lg font-medium text-ink"><ReadingList items={item.kunyomi} /></dd>
                 </div>
               </div>

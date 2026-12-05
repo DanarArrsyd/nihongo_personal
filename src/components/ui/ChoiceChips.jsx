@@ -6,13 +6,13 @@ import { useId } from 'react'
  * Built on real radio inputs, so arrow keys and screen readers work as usual.
  * The selected chip shows a check icon, so the state is not shown by colour alone.
  */
-export default function ChoiceChips({ hideLabel = false, label, name, onChange, options, value }) {
+export default function ChoiceChips({ help = null, hideLabel = false, label, name, onChange, options, value }) {
   const fallbackName = useId()
   const groupName = name ?? fallbackName
 
   return (
     <fieldset className="min-w-0">
-      <legend className={hideLabel ? 'sr-only' : 'mb-2 text-sm font-semibold text-ink'}>{label}</legend>
+      <legend className={hideLabel ? 'sr-only' : 'mb-2 flex items-center gap-1 text-sm font-semibold text-ink'}>{label}{hideLabel ? null : help}</legend>
       <div className="flex flex-wrap gap-2">
         {options.map((option) => {
           const checked = option.value === value

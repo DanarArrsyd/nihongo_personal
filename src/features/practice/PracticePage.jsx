@@ -70,7 +70,7 @@ export default function PracticePage() {
                   <span className="text-lg font-semibold">{title}</span>
                   <ArrowRight aria-hidden="true" size={18} className="shrink-0 transition-transform group-hover:translate-x-0.5" />
                 </span>
-                <span className={`mt-1 text-sm leading-5 ${detailTone} ${id === 'mixed' ? '' : 'hidden sm:block'}`}>{detail}</span>
+                <span className={`mt-1 line-clamp-2 text-sm leading-5 ${detailTone}`}>{detail}</span>
               </Link>
             </li>
           ))}

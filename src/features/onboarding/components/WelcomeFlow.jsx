@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowRight, Check } from 'lucide-react'
 import { useState } from 'react'
 import Button from '../../../components/ui/Button'
 import Sheet from '../../../components/ui/Sheet'
+import DisplaySettings from '../../preferences/components/DisplaySettings'
 import { DEFAULT_DAILY_GOAL_MINUTES, GOAL_OPTIONS, LEVEL_OPTIONS } from '../services/onboarding'
 
 const STEP_COUNT = 4
@@ -116,6 +117,7 @@ export default function WelcomeFlow({ onFinish, onSkip }) {
           <li className="flex gap-2"><Check aria-hidden="true" size={17} className="mt-0.5 shrink-0 text-matcha" /> Tur menunjukkan letak lima menu utama, kurang dari satu menit.</li>
         </ul>
       ) : null}
+      {step === 3 ? <div className="mt-5 border-t border-border pt-4"><DisplaySettings showFurigana={false} /></div> : null}
     </Sheet>
   )
 }

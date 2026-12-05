@@ -1,4 +1,4 @@
-import { BookOpenCheck, ChevronRight, Compass, Flame, RotateCcw, ShieldCheck, TimerReset } from 'lucide-react'
+import { BookOpenCheck, ChevronRight, Compass, Flame, RotateCcw, ShieldCheck, TimerReset, Type } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 import LoadingState from '../../components/feedback/LoadingState.jsx'
@@ -10,6 +10,7 @@ import MasteryLedger from './components/MasteryLedger.jsx'
 import StudyHistory from './components/StudyHistory.jsx'
 import WeeklyStudyChart from './components/WeeklyStudyChart.jsx'
 import useOnboarding from '../onboarding/useOnboarding.js'
+import DisplaySettings from '../preferences/components/DisplaySettings.jsx'
 import useProgressAnalytics from './useProgressAnalytics.js'
 
 function formatAccuracy(accuracy) {
@@ -158,6 +159,19 @@ export default function ProgressPage({ useAnalytics = useProgressAnalytics }) {
         >
           Ulangi panduan
         </button>
+      </section>
+
+      <section aria-labelledby="display-heading" className="mt-3 rounded-3xl border border-border bg-surface p-5 sm:p-6">
+        <div className="flex items-center gap-4">
+          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-paper-deep text-blue-muted">
+            <Type aria-hidden="true" size={22} />
+          </span>
+          <div className="min-w-0">
+            <h2 id="display-heading" className="text-lg font-semibold tracking-[-0.02em] text-ink">Tampilan</h2>
+            <p className="mt-0.5 text-sm leading-6 text-ink-muted">Perbesar teks atau tampilkan cara baca di atas kanji.</p>
+          </div>
+        </div>
+        <div className="mt-4"><DisplaySettings /></div>
       </section>
     </div>
   )

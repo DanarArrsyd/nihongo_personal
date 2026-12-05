@@ -1,3 +1,4 @@
+import JapaneseSentence from '../../../components/ui/JapaneseSentence'
 import { ArrowUpRight, Volume2 } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -32,8 +33,12 @@ export default function LessonItemCard({ item }) {
       {item.explanation ? <p className="mt-4 text-sm leading-6 text-ink">{item.explanation}</p> : null}
       {item.example ? (
         <div className="mt-4 rounded-2xl border border-border bg-paper p-4">
-          <p lang="ja" className="font-japanese text-lg text-ink">{item.example.japanese}</p>
-          {item.example.reading ? <p lang="ja" className="font-japanese mt-1 text-sm text-ink-muted">{item.example.reading}</p> : null}
+          <JapaneseSentence
+            japanese={item.example.japanese}
+            reading={item.example.reading}
+            className="text-lg leading-[2.2] text-ink"
+            readingClassName="mt-1 text-sm"
+          />
           <p className="mt-1 text-sm text-ink">{item.example.meaning}</p>
         </div>
       ) : null}
