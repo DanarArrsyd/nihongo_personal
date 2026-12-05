@@ -3518,5 +3518,1055 @@
         "meaning": "Ada orang dari berbagai negara."
       }
     ]
+  },
+  {
+    "id": "n5-vocab-201",
+    "word": "ある",
+    "reading": "ある",
+    "romaji": "aru",
+    "meaning": "ada (benda mati)",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "机の上に本があります。",
+        "reading": "つくえのうえにほんがあります。",
+        "meaning": "Ada buku di atas meja."
+      },
+      {
+        "japanese": "近くに銀行がありますか。",
+        "reading": "ちかくにぎんこうがありますか。",
+        "meaning": "Apakah ada bank di dekat sini?"
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-202",
+    "word": "いる",
+    "reading": "いる",
+    "romaji": "iru",
+    "meaning": "ada (makhluk hidup)",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "公園に子供がいます。",
+        "reading": "こうえんにこどもがいます。",
+        "meaning": "Ada anak-anak di taman."
+      },
+      {
+        "japanese": "猫は部屋にいます。",
+        "reading": "ねこはへやにいます。",
+        "meaning": "Kucingnya ada di kamar."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-203",
+    "word": "する",
+    "reading": "する",
+    "romaji": "suru",
+    "meaning": "melakukan; mengerjakan",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "日曜日にテニスをします。",
+        "reading": "にちようびにテニスをします。",
+        "meaning": "Hari Minggu saya bermain tenis."
+      },
+      {
+        "japanese": "宿題をしましたか。",
+        "reading": "しゅくだいをしましたか。",
+        "meaning": "Apakah kamu sudah mengerjakan PR?"
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-204",
+    "word": "言う",
+    "reading": "いう",
+    "romaji": "iu",
+    "meaning": "berkata; mengatakan",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "もう一度言ってください。",
+        "reading": "もういちどいってください。",
+        "meaning": "Tolong katakan sekali lagi."
+      },
+      {
+        "japanese": "日本語で何と言いますか。",
+        "reading": "にほんごでなんといいますか。",
+        "meaning": "Apa sebutannya dalam bahasa Jepang?"
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-205",
+    "word": "分かる",
+    "reading": "わかる",
+    "romaji": "wakaru",
+    "meaning": "mengerti; paham",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "日本語が少し分かります。",
+        "reading": "にほんごがすこしわかります。",
+        "meaning": "Saya sedikit mengerti bahasa Jepang."
+      },
+      {
+        "japanese": "この言葉の意味が分かりません。",
+        "reading": "このことばのいみがわかりません。",
+        "meaning": "Saya tidak mengerti arti kata ini."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-206",
+    "word": "知る",
+    "reading": "しる",
+    "romaji": "shiru",
+    "meaning": "mengetahui; kenal",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "田中さんを知っていますか。",
+        "reading": "たなかさんをしっていますか。",
+        "meaning": "Apakah kamu kenal Tanaka-san?"
+      },
+      {
+        "japanese": "その店の名前を知りません。",
+        "reading": "そのみせのなまえをしりません。",
+        "meaning": "Saya tidak tahu nama toko itu."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-207",
+    "word": "住む",
+    "reading": "すむ",
+    "romaji": "sumu",
+    "meaning": "tinggal; bertempat tinggal",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "私は東京に住んでいます。",
+        "reading": "わたしはとうきょうにすんでいます。",
+        "meaning": "Saya tinggal di Tokyo."
+      },
+      {
+        "japanese": "兄は大阪に住んでいます。",
+        "reading": "あにはおおさかにすんでいます。",
+        "meaning": "Kakak laki-laki saya tinggal di Osaka."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-208",
+    "word": "遊ぶ",
+    "reading": "あそぶ",
+    "romaji": "asobu",
+    "meaning": "bermain",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "子供が公園で遊んでいます。",
+        "reading": "こどもがこうえんであそんでいます。",
+        "meaning": "Anak-anak sedang bermain di taman."
+      },
+      {
+        "japanese": "土曜日に友達と遊びました。",
+        "reading": "どようびにともだちとあそびました。",
+        "meaning": "Hari Sabtu saya bermain dengan teman."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-209",
+    "word": "乗る",
+    "reading": "のる",
+    "romaji": "noru",
+    "meaning": "naik (kendaraan)",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "毎朝電車に乗ります。",
+        "reading": "まいあさでんしゃにのります。",
+        "meaning": "Setiap pagi saya naik kereta."
+      },
+      {
+        "japanese": "駅でバスに乗りました。",
+        "reading": "えきでバスにのりました。",
+        "meaning": "Saya naik bus di stasiun."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-210",
+    "word": "降りる",
+    "reading": "おりる",
+    "romaji": "oriru",
+    "meaning": "turun (dari kendaraan)",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "次の駅で降ります。",
+        "reading": "つぎのえきでおります。",
+        "meaning": "Saya turun di stasiun berikutnya."
+      },
+      {
+        "japanese": "バスを降りて、少し歩きます。",
+        "reading": "バスをおりて、すこしあるきます。",
+        "meaning": "Saya turun dari bus, lalu berjalan sebentar."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-211",
+    "word": "着く",
+    "reading": "つく",
+    "romaji": "tsuku",
+    "meaning": "tiba; sampai",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "三時に駅に着きました。",
+        "reading": "さんじにえきにつきました。",
+        "meaning": "Saya tiba di stasiun pukul tiga."
+      },
+      {
+        "japanese": "何時に家に着きますか。",
+        "reading": "なんじにいえにつきますか。",
+        "meaning": "Jam berapa kamu sampai di rumah?"
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-212",
+    "word": "出かける",
+    "reading": "でかける",
+    "romaji": "dekakeru",
+    "meaning": "pergi keluar",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "姉は買い物に出かけました。",
+        "reading": "あねはかいものにでかけました。",
+        "meaning": "Kakak perempuan saya pergi berbelanja."
+      },
+      {
+        "japanese": "今日は雨ですから、出かけません。",
+        "reading": "きょうはあめですから、でかけません。",
+        "meaning": "Hari ini hujan, jadi saya tidak pergi keluar."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-213",
+    "word": "借りる",
+    "reading": "かりる",
+    "romaji": "kariru",
+    "meaning": "meminjam",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "友達に傘を借りました。",
+        "reading": "ともだちにかさをかりました。",
+        "meaning": "Saya meminjam payung dari teman."
+      },
+      {
+        "japanese": "このペンを借りてもいいですか。",
+        "reading": "このペンをかりてもいいですか。",
+        "meaning": "Boleh saya pinjam pena ini?"
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-214",
+    "word": "貸す",
+    "reading": "かす",
+    "romaji": "kasu",
+    "meaning": "meminjamkan",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "友達にお金を貸しました。",
+        "reading": "ともだちにおかねをかしました。",
+        "meaning": "Saya meminjamkan uang kepada teman."
+      },
+      {
+        "japanese": "辞書を貸してください。",
+        "reading": "じしょをかしてください。",
+        "meaning": "Tolong pinjamkan kamusnya."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-215",
+    "word": "返す",
+    "reading": "かえす",
+    "romaji": "kaesu",
+    "meaning": "mengembalikan",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "図書館に本を返します。",
+        "reading": "としょかんにほんをかえします。",
+        "meaning": "Saya mengembalikan buku ke perpustakaan."
+      },
+      {
+        "japanese": "明日お金を返します。",
+        "reading": "あしたおかねをかえします。",
+        "meaning": "Besok saya kembalikan uangnya."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-216",
+    "word": "洗う",
+    "reading": "あらう",
+    "romaji": "arau",
+    "meaning": "mencuci",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "毎朝顔を洗います。",
+        "reading": "まいあさかおをあらいます。",
+        "meaning": "Setiap pagi saya mencuci muka."
+      },
+      {
+        "japanese": "ご飯の前に手を洗います。",
+        "reading": "ごはんのまえにてをあらいます。",
+        "meaning": "Saya mencuci tangan sebelum makan."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-217",
+    "word": "掃除する",
+    "reading": "そうじする",
+    "romaji": "souji suru",
+    "meaning": "membersihkan; bersih-bersih",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "毎週部屋を掃除します。",
+        "reading": "まいしゅうへやをそうじします。",
+        "meaning": "Setiap minggu saya membersihkan kamar."
+      },
+      {
+        "japanese": "土曜日に家を掃除しました。",
+        "reading": "どようびにいえをそうじしました。",
+        "meaning": "Hari Sabtu saya membersihkan rumah."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-218",
+    "word": "洗濯する",
+    "reading": "せんたくする",
+    "romaji": "sentaku suru",
+    "meaning": "mencuci pakaian",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "日曜日に洗濯します。",
+        "reading": "にちようびにせんたくします。",
+        "meaning": "Hari Minggu saya mencuci pakaian."
+      },
+      {
+        "japanese": "今日は天気がいいから、洗濯しましょう。",
+        "reading": "きょうはてんきがいいから、せんたくしましょう。",
+        "meaning": "Cuacanya bagus, ayo mencuci pakaian."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-219",
+    "word": "入れる",
+    "reading": "いれる",
+    "romaji": "ireru",
+    "meaning": "memasukkan",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "かばんに本を入れます。",
+        "reading": "かばんにほんをいれます。",
+        "meaning": "Saya memasukkan buku ke tas."
+      },
+      {
+        "japanese": "お茶に砂糖を入れません。",
+        "reading": "おちゃにさとうをいれません。",
+        "meaning": "Saya tidak memasukkan gula ke teh."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-220",
+    "word": "始まる",
+    "reading": "はじまる",
+    "romaji": "hajimaru",
+    "meaning": "dimulai",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "授業は九時に始まります。",
+        "reading": "じゅぎょうはくじにはじまります。",
+        "meaning": "Pelajaran dimulai pukul sembilan."
+      },
+      {
+        "japanese": "映画はもう始まりました。",
+        "reading": "えいがはもうはじまりました。",
+        "meaning": "Filmnya sudah dimulai."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-221",
+    "word": "終わる",
+    "reading": "おわる",
+    "romaji": "owaru",
+    "meaning": "selesai; berakhir",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "仕事は六時に終わります。",
+        "reading": "しごとはろくじにおわります。",
+        "meaning": "Pekerjaan selesai pukul enam."
+      },
+      {
+        "japanese": "授業が終わりました。",
+        "reading": "じゅぎょうがおわりました。",
+        "meaning": "Pelajaran sudah selesai."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-222",
+    "word": "降る",
+    "reading": "ふる",
+    "romaji": "furu",
+    "meaning": "turun (hujan, salju)",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "雨が降っています。",
+        "reading": "あめがふっています。",
+        "meaning": "Hujan sedang turun."
+      },
+      {
+        "japanese": "昨日は雪が降りました。",
+        "reading": "きのうはゆきがふりました。",
+        "meaning": "Kemarin turun salju."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-223",
+    "word": "立つ",
+    "reading": "たつ",
+    "romaji": "tatsu",
+    "meaning": "berdiri",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "駅の前に立っています。",
+        "reading": "えきのまえにたっています。",
+        "meaning": "Saya sedang berdiri di depan stasiun."
+      },
+      {
+        "japanese": "皆さん、立ってください。",
+        "reading": "みなさん、たってください。",
+        "meaning": "Semuanya, silakan berdiri."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-224",
+    "word": "座る",
+    "reading": "すわる",
+    "romaji": "suwaru",
+    "meaning": "duduk",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "ここに座ってもいいですか。",
+        "reading": "ここにすわってもいいですか。",
+        "meaning": "Boleh saya duduk di sini?"
+      },
+      {
+        "japanese": "椅子に座ります。",
+        "reading": "いすにすわります。",
+        "meaning": "Saya duduk di kursi."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-225",
+    "word": "呼ぶ",
+    "reading": "よぶ",
+    "romaji": "yobu",
+    "meaning": "memanggil",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "タクシーを呼びます。",
+        "reading": "タクシーをよびます。",
+        "meaning": "Saya memanggil taksi."
+      },
+      {
+        "japanese": "先生が名前を呼びました。",
+        "reading": "せんせいがなまえをよびました。",
+        "meaning": "Guru memanggil nama saya."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-226",
+    "word": "歌う",
+    "reading": "うたう",
+    "romaji": "utau",
+    "meaning": "bernyanyi",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "一緒に歌いましょう。",
+        "reading": "いっしょにうたいましょう。",
+        "meaning": "Ayo bernyanyi bersama."
+      },
+      {
+        "japanese": "妹は毎日歌を歌います。",
+        "reading": "いもうとはまいにちうたをうたいます。",
+        "meaning": "Adik perempuan saya bernyanyi setiap hari."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-227",
+    "word": "弾く",
+    "reading": "ひく",
+    "romaji": "hiku",
+    "meaning": "memainkan (alat musik)",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "ピアノを弾きます。",
+        "reading": "ピアノをひきます。",
+        "meaning": "Saya bermain piano."
+      },
+      {
+        "japanese": "兄はギターを弾きます。",
+        "reading": "あにはギターをひきます。",
+        "meaning": "Kakak laki-laki saya bermain gitar."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-228",
+    "word": "消す",
+    "reading": "けす",
+    "romaji": "kesu",
+    "meaning": "mematikan; menghapus",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "電気を消してください。",
+        "reading": "でんきをけしてください。",
+        "meaning": "Tolong matikan lampunya."
+      },
+      {
+        "japanese": "テレビを消しました。",
+        "reading": "テレビをけしました。",
+        "meaning": "Saya mematikan televisi."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-229",
+    "word": "つける",
+    "reading": "つける",
+    "romaji": "tsukeru",
+    "meaning": "menyalakan",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "電気をつけます。",
+        "reading": "でんきをつけます。",
+        "meaning": "Saya menyalakan lampu."
+      },
+      {
+        "japanese": "テレビをつけてください。",
+        "reading": "テレビをつけてください。",
+        "meaning": "Tolong nyalakan televisinya."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-230",
+    "word": "習う",
+    "reading": "ならう",
+    "romaji": "narau",
+    "meaning": "belajar (dari seseorang)",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "先生に日本語を習います。",
+        "reading": "せんせいににほんごをならいます。",
+        "meaning": "Saya belajar bahasa Jepang dari guru."
+      },
+      {
+        "japanese": "子供の時、ピアノを習いました。",
+        "reading": "こどものとき、ピアノをならいました。",
+        "meaning": "Waktu kecil saya belajar piano."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-231",
+    "word": "答える",
+    "reading": "こたえる",
+    "romaji": "kotaeru",
+    "meaning": "menjawab",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "質問に答えてください。",
+        "reading": "しつもんにこたえてください。",
+        "meaning": "Tolong jawab pertanyaannya."
+      },
+      {
+        "japanese": "学生は日本語で答えました。",
+        "reading": "がくせいはにほんごでこたえました。",
+        "meaning": "Murid itu menjawab dalam bahasa Jepang."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-232",
+    "word": "覚える",
+    "reading": "おぼえる",
+    "romaji": "oboeru",
+    "meaning": "menghafal; ingat",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "毎日新しい言葉を覚えます。",
+        "reading": "まいにちあたらしいことばをおぼえます。",
+        "meaning": "Setiap hari saya menghafal kata baru."
+      },
+      {
+        "japanese": "先生の名前を覚えていますか。",
+        "reading": "せんせいのなまえをおぼえていますか。",
+        "meaning": "Apakah kamu ingat nama gurunya?"
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-233",
+    "word": "忘れる",
+    "reading": "わすれる",
+    "romaji": "wasureru",
+    "meaning": "lupa; ketinggalan",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "傘を忘れました。",
+        "reading": "かさをわすれました。",
+        "meaning": "Payung saya ketinggalan."
+      },
+      {
+        "japanese": "宿題を忘れないでください。",
+        "reading": "しゅくだいをわすれないでください。",
+        "meaning": "Jangan lupa PR-nya."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-234",
+    "word": "浴びる",
+    "reading": "あびる",
+    "romaji": "abiru",
+    "meaning": "mandi (pancuran)",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "毎晩シャワーを浴びます。",
+        "reading": "まいばんシャワーをあびます。",
+        "meaning": "Setiap malam saya mandi pancuran."
+      },
+      {
+        "japanese": "朝、シャワーを浴びてから、会社へ行きます。",
+        "reading": "あさ、シャワーをあびてから、かいしゃへいきます。",
+        "meaning": "Pagi hari saya mandi dulu, lalu pergi ke kantor."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-235",
+    "word": "着る",
+    "reading": "きる",
+    "romaji": "kiru",
+    "meaning": "memakai (baju atasan, jaket)",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "今日は白いシャツを着ます。",
+        "reading": "きょうはしろいシャツをきます。",
+        "meaning": "Hari ini saya memakai kemeja putih."
+      },
+      {
+        "japanese": "寒いですから、コートを着ました。",
+        "reading": "さむいですから、コートをきました。",
+        "meaning": "Karena dingin, saya memakai mantel."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-236",
+    "word": "履く",
+    "reading": "はく",
+    "romaji": "haku",
+    "meaning": "memakai (sepatu, celana, rok)",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "新しい靴を履きます。",
+        "reading": "あたらしいくつをはきます。",
+        "meaning": "Saya memakai sepatu baru."
+      },
+      {
+        "japanese": "姉はスカートを履いています。",
+        "reading": "あねはスカートをはいています。",
+        "meaning": "Kakak perempuan saya memakai rok."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-237",
+    "word": "脱ぐ",
+    "reading": "ぬぐ",
+    "romaji": "nugu",
+    "meaning": "melepas (pakaian, sepatu)",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "家に入る前に靴を脱ぎます。",
+        "reading": "いえにはいるまえにくつをぬぎます。",
+        "meaning": "Saya melepas sepatu sebelum masuk rumah."
+      },
+      {
+        "japanese": "暑いですから、コートを脱ぎました。",
+        "reading": "あついですから、コートをぬぎました。",
+        "meaning": "Karena panas, saya melepas mantel."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-238",
+    "word": "かぶる",
+    "reading": "かぶる",
+    "romaji": "kaburu",
+    "meaning": "memakai (topi)",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "帽子をかぶります。",
+        "reading": "ぼうしをかぶります。",
+        "meaning": "Saya memakai topi."
+      },
+      {
+        "japanese": "弟は赤い帽子をかぶっています。",
+        "reading": "おとうとはあかいぼうしをかぶっています。",
+        "meaning": "Adik laki-laki saya memakai topi merah."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-239",
+    "word": "飛ぶ",
+    "reading": "とぶ",
+    "romaji": "tobu",
+    "meaning": "terbang",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "鳥が空を飛んでいます。",
+        "reading": "とりがそらをとんでいます。",
+        "meaning": "Burung sedang terbang di langit."
+      },
+      {
+        "japanese": "飛行機が飛びました。",
+        "reading": "ひこうきがとびました。",
+        "meaning": "Pesawatnya sudah terbang."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-240",
+    "word": "押す",
+    "reading": "おす",
+    "romaji": "osu",
+    "meaning": "menekan; mendorong",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "このボタンを押してください。",
+        "reading": "このボタンをおしてください。",
+        "meaning": "Tolong tekan tombol ini."
+      },
+      {
+        "japanese": "ドアを押して開けます。",
+        "reading": "ドアをおしてあけます。",
+        "meaning": "Saya mendorong pintu untuk membukanya."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-241",
+    "word": "曲がる",
+    "reading": "まがる",
+    "romaji": "magaru",
+    "meaning": "berbelok",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "次の角を右に曲がってください。",
+        "reading": "つぎのかどをみぎにまがってください。",
+        "meaning": "Silakan belok kanan di tikungan berikutnya."
+      },
+      {
+        "japanese": "銀行の前で左に曲がります。",
+        "reading": "ぎんこうのまえでひだりにまがります。",
+        "meaning": "Saya belok kiri di depan bank."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-242",
+    "word": "渡る",
+    "reading": "わたる",
+    "romaji": "wataru",
+    "meaning": "menyeberang",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "橋を渡ります。",
+        "reading": "はしをわたります。",
+        "meaning": "Saya menyeberangi jembatan."
+      },
+      {
+        "japanese": "この道を渡ってください。",
+        "reading": "このみちをわたってください。",
+        "meaning": "Silakan seberangi jalan ini."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-243",
+    "word": "並ぶ",
+    "reading": "ならぶ",
+    "romaji": "narabu",
+    "meaning": "berbaris; mengantre",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "店の前に人が並んでいます。",
+        "reading": "みせのまえにひとがならんでいます。",
+        "meaning": "Orang-orang mengantre di depan toko."
+      },
+      {
+        "japanese": "ここに並んでください。",
+        "reading": "ここにならんでください。",
+        "meaning": "Silakan antre di sini."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-244",
+    "word": "置く",
+    "reading": "おく",
+    "romaji": "oku",
+    "meaning": "meletakkan; menaruh",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "かばんを机の上に置きます。",
+        "reading": "かばんをつくえのうえにおきます。",
+        "meaning": "Saya meletakkan tas di atas meja."
+      },
+      {
+        "japanese": "鍵をどこに置きましたか。",
+        "reading": "かぎをどこにおきましたか。",
+        "meaning": "Di mana kamu menaruh kunci?"
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-245",
+    "word": "生まれる",
+    "reading": "うまれる",
+    "romaji": "umareru",
+    "meaning": "lahir",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "私は一月に生まれました。",
+        "reading": "わたしはいちがつにうまれました。",
+        "meaning": "Saya lahir bulan Januari."
+      },
+      {
+        "japanese": "妹は東京で生まれました。",
+        "reading": "いもうとはとうきょうでうまれました。",
+        "meaning": "Adik perempuan saya lahir di Tokyo."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-246",
+    "word": "疲れる",
+    "reading": "つかれる",
+    "romaji": "tsukareru",
+    "meaning": "lelah; capek",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "今日はとても疲れました。",
+        "reading": "きょうはとてもつかれました。",
+        "meaning": "Hari ini saya sangat lelah."
+      },
+      {
+        "japanese": "疲れましたから、早く寝ます。",
+        "reading": "つかれましたから、はやくねます。",
+        "meaning": "Karena lelah, saya tidur lebih awal."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-247",
+    "word": "困る",
+    "reading": "こまる",
+    "romaji": "komaru",
+    "meaning": "kesulitan; repot",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "傘がなくて、困りました。",
+        "reading": "かさがなくて、こまりました。",
+        "meaning": "Saya repot karena tidak punya payung."
+      },
+      {
+        "japanese": "困った時は、電話してください。",
+        "reading": "こまったときは、でんわしてください。",
+        "meaning": "Kalau kesulitan, telepon saya."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-248",
+    "word": "結婚する",
+    "reading": "けっこんする",
+    "romaji": "kekkon suru",
+    "meaning": "menikah",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "姉は来年結婚します。",
+        "reading": "あねはらいねんけっこんします。",
+        "meaning": "Kakak perempuan saya menikah tahun depan."
+      },
+      {
+        "japanese": "田中さんは結婚していますか。",
+        "reading": "たなかさんはけっこんしていますか。",
+        "meaning": "Apakah Tanaka-san sudah menikah?"
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-249",
+    "word": "散歩する",
+    "reading": "さんぽする",
+    "romaji": "sanpo suru",
+    "meaning": "berjalan-jalan",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "毎朝公園を散歩します。",
+        "reading": "まいあさこうえんをさんぽします。",
+        "meaning": "Setiap pagi saya berjalan-jalan di taman."
+      },
+      {
+        "japanese": "夕方、犬と散歩しました。",
+        "reading": "ゆうがた、いぬとさんぽしました。",
+        "meaning": "Sore hari saya berjalan-jalan dengan anjing."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-250",
+    "word": "質問する",
+    "reading": "しつもんする",
+    "romaji": "shitsumon suru",
+    "meaning": "bertanya",
+    "type": "verb",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "先生に質問します。",
+        "reading": "せんせいにしつもんします。",
+        "meaning": "Saya bertanya kepada guru."
+      },
+      {
+        "japanese": "分からない時は、質問してください。",
+        "reading": "わからないときは、しつもんしてください。",
+        "meaning": "Kalau tidak mengerti, silakan bertanya."
+      }
+    ]
   }
 ]
