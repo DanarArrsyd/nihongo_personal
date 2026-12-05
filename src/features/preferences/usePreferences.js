@@ -7,7 +7,9 @@ const fallback = {
   furiganaChoice: null,
   loaded: false,
   setFurigana: () => {},
+  setSound: () => {},
   setTextSize: () => {},
+  sound: false,
   textSize: 'normal',
 }
 

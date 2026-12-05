@@ -112,6 +112,21 @@ function createWeeklyActivity(studySessions, now) {
   })
 }
 
+/** Start of the 7-day window shown on Beranda and Progres (today and the six days before). */
+export function getWeekStart(now) {
+  return addDays(new Date(now.getFullYear(), now.getMonth(), now.getDate()), -6)
+}
+
+/** Items studied in the last 7 days, by module. */
+function createWeeklyStudied(progress, now) {
+  const start = getWeekStart(now)
+  return progress.reduce((counts, record) => {
+    const studiedAt = toDate(record.lastStudiedAt)
+    if (!studiedAt || studiedAt < start || record.status === 'new') return counts
+    return { ...counts, [record.itemType]: (counts[record.itemType] ?? 0) + 1 }
+  }, {})
+}
+
 function createStreak(studySessions, dailyMissions, now) {
   const activityDates = new Set([
     ...studySessions
@@ -213,5 +228,6 @@ export function buildProgressAnalytics({
     },
     totalSessions: studySessions.length,
     weeklyActivity,
+    weeklyStudied: createWeeklyStudied(progress, currentDate),
   }
 }

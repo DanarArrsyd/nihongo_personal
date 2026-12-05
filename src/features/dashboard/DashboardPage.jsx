@@ -11,6 +11,7 @@ import TodayGoal from './components/TodayGoal'
 import WeeklyActivity from './components/WeeklyActivity'
 import { formatTodayLabel, getGreeting } from './services/greeting'
 import { getNextAction } from './services/nextAction'
+import { createWeeklyRecap } from './services/weeklyRecap'
 import useOnboarding from '../onboarding/useOnboarding'
 import useCourse from '../course/useCourse'
 
@@ -36,6 +37,7 @@ function createDashboardAnalytics(analytics) {
       statistics: [],
       streak: 0,
       weeklyActivity: [],
+      weeklyStudied: {},
     }
   }
 
@@ -60,6 +62,7 @@ function createDashboardAnalytics(analytics) {
     ],
     streak: analytics.streak.current,
     weeklyActivity: analytics.weeklyActivity,
+    weeklyStudied: analytics.weeklyStudied ?? {},
   }
 }
 
@@ -67,13 +70,19 @@ export default function DashboardPage() {
   const navigate = useNavigate()
   const { profile } = dashboardData
   const { dailyGoalMinutes } = useOnboarding()
-  const { nextLesson } = useCourse()
+  const { nextLesson, progress: courseProgress } = useCourse()
   const dailyGoal = { ...dashboardData.dailyGoal, target: dailyGoalMinutes }
   const dailyMission = useDailyMission()
   const progressAnalytics = useProgressAnalytics()
   const dashboardAnalytics = createDashboardAnalytics(progressAnalytics.analytics)
   const now = new Date()
   const greeting = getGreeting(now)
+  const weeklyRecap = createWeeklyRecap({
+    courseProgress,
+    now,
+    weeklyActivity: dashboardAnalytics.weeklyActivity,
+    weeklyStudied: dashboardAnalytics.weeklyStudied,
+  })
 
   const mission = dailyMission.status === 'ready' ? dailyMission.mission : null
   const missionProgress = mission ? getMissionProgress(mission) : null
@@ -122,7 +131,7 @@ export default function DashboardPage() {
             onAction={handleAction}
             onRetry={dailyMission.retry}
           />
-          <WeeklyActivity activity={dashboardAnalytics.weeklyActivity} />
+          <WeeklyActivity activity={dashboardAnalytics.weeklyActivity} recap={weeklyRecap} />
         </div>
         <div className="min-w-0 space-y-4 sm:space-y-5">
           <TodayGoal

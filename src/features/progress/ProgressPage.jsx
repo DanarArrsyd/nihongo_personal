@@ -11,6 +11,7 @@ import StudyHistory from './components/StudyHistory.jsx'
 import WeeklyStudyChart from './components/WeeklyStudyChart.jsx'
 import useOnboarding from '../onboarding/useOnboarding.js'
 import DisplaySettings from '../preferences/components/DisplaySettings.jsx'
+import ChapterStamps from '../course/components/ChapterStamps.jsx'
 import useProgressAnalytics from './useProgressAnalytics.js'
 
 function formatAccuracy(accuracy) {
@@ -127,7 +128,9 @@ export default function ProgressPage({ useAnalytics = useProgressAnalytics }) {
         </CollapsibleSection>
       </div>
 
-      <section aria-labelledby="data-safety-heading" className="mt-6 flex flex-col gap-4 rounded-3xl border border-border bg-surface p-5 sm:flex-row sm:items-center sm:p-6">
+      <div className="mt-6"><ChapterStamps /></div>
+
+      <section aria-labelledby="data-safety-heading" className="mt-3 flex flex-col gap-4 rounded-3xl border border-border bg-surface p-5 sm:flex-row sm:items-center sm:p-6">
         <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-matcha-soft text-matcha">
           <ShieldCheck aria-hidden="true" size={22} />
         </span>
@@ -168,7 +171,7 @@ export default function ProgressPage({ useAnalytics = useProgressAnalytics }) {
           </span>
           <div className="min-w-0">
             <h2 id="display-heading" className="text-lg font-semibold tracking-[-0.02em] text-ink">Tampilan</h2>
-            <p className="mt-0.5 text-sm leading-6 text-ink-muted">Perbesar teks atau tampilkan cara baca di atas kanji.</p>
+            <p className="mt-0.5 text-sm leading-6 text-ink-muted">Perbesar teks, tampilkan cara baca di atas kanji, atau nyalakan bunyi jawaban.</p>
           </div>
         </div>
         <div className="mt-4"><DisplaySettings /></div>

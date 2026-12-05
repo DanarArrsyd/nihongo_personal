@@ -6,11 +6,12 @@ export const TEXT_SIZE_OPTIONS = [
 
 const BEGINNER_LEVELS = ['beginner', 'hiragana']
 
-/** Normalises the stored `preferences` record; `furigana` stays null until the user chooses. */
+/** Normalises the stored `preferences` record; `furigana` stays null until the user chooses, sound is off by default. */
 export function readPreferences(value) {
   const record = value && typeof value === 'object' ? value : {}
   return {
     furigana: typeof record.furigana === 'boolean' ? record.furigana : null,
+    sound: record.sound === true,
     textSize: TEXT_SIZE_OPTIONS.some((option) => option.value === record.textSize) ? record.textSize : 'normal',
   }
 }

@@ -6,7 +6,7 @@ import { PREFERENCES_SETTING_KEY, readPreferences } from './services/preferences
 const defaultRepositories = { getSetting, setSetting }
 
 /**
- * Text size and furigana, stored as one `preferences` record in `settings`.
+ * Text size, furigana, and answer sounds, stored as one `preferences` record in `settings`.
  * Text size scales the root font size, so every rem-based size and tap target grows with it.
  */
 export default function PreferencesProvider({ children, repositories = defaultRepositories }) {
@@ -47,14 +47,17 @@ export default function PreferencesProvider({ children, repositories = defaultRe
 
   const setTextSize = useCallback((textSize) => save({ textSize }), [save])
   const setFurigana = useCallback((furigana) => save({ furigana }), [save])
+  const setSound = useCallback((sound) => save({ sound }), [save])
 
   const value = useMemo(() => ({
     furiganaChoice: preferences.furigana,
     loaded,
     setFurigana,
+    setSound,
     setTextSize,
+    sound: preferences.sound,
     textSize: preferences.textSize,
-  }), [loaded, preferences, setFurigana, setTextSize])
+  }), [loaded, preferences, setFurigana, setSound, setTextSize])
 
   return <PreferencesContext.Provider value={value}>{children}</PreferencesContext.Provider>
 }
