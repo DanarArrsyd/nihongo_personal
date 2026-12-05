@@ -17,12 +17,12 @@ describe('vocabulary data service', () => {
       .toBe('5631cd7e572ba68b5f2e22554439a72c91b630a65921d2fb44d1f356cf2c9d8c')
   })
 
-  it('provides 150 complete, uniquely identified N5 entries', () => {
+  it('provides 200 complete, uniquely identified N5 entries', () => {
     const items = getVocabulary()
 
-    expect(items).toHaveLength(150)
-    expect(new Set(items.map((item) => item.id)).size).toBe(150)
-    expect(new Set(items.map((item) => item.word)).size).toBe(150)
+    expect(items).toHaveLength(200)
+    expect(new Set(items.map((item) => item.id)).size).toBe(200)
+    expect(new Set(items.map((item) => item.word)).size).toBe(200)
     for (const item of items) {
       for (const field of ['word', 'reading', 'romaji', 'meaning', 'type']) {
         expect(item[field].trim().length).toBeGreaterThan(0)
@@ -47,7 +47,7 @@ describe('vocabulary data service', () => {
     expect(items.slice(0, 100).every((item) => item.examples.length === 1)).toBe(true)
   })
 
-  it('keeps ids 001-100 unchanged and appends batch 1 in order', () => {
+  it('keeps ids 001-100 unchanged and appends batches in order', () => {
     const items = getVocabulary()
     expect(createHash('sha256').update(JSON.stringify(items.slice(0, 100))).digest('hex'))
       .toBe(LEGACY_100_HASH)

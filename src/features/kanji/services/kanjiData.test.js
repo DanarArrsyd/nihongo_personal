@@ -74,6 +74,7 @@ describe('kanji data service', () => {
     expect(getRelatedVocabulary(getKanjiById('n5-kanji-001')).map((item) => item.word)).toEqual([
       '食べる',
       'ご飯',
+      '食べ物',
     ])
   })
 

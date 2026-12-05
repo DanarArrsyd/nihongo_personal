@@ -2468,5 +2468,1055 @@
         "meaning": "Saya membaca buku saat istirahat siang."
       }
     ]
+  },
+  {
+    "id": "n5-vocab-151",
+    "word": "家族",
+    "reading": "かぞく",
+    "romaji": "kazoku",
+    "meaning": "keluarga",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "私の家族は五人です。",
+        "reading": "わたしのかぞくはごにんです。",
+        "meaning": "Keluarga saya ada lima orang."
+      },
+      {
+        "japanese": "日曜日は家族と出かけます。",
+        "reading": "にちようびはかぞくとでかけます。",
+        "meaning": "Hari Minggu saya pergi bersama keluarga."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-152",
+    "word": "両親",
+    "reading": "りょうしん",
+    "romaji": "ryoushin",
+    "meaning": "orang tua (ayah dan ibu)",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "両親は東京に住んでいます。",
+        "reading": "りょうしんはとうきょうにすんでいます。",
+        "meaning": "Orang tua saya tinggal di Tokyo."
+      },
+      {
+        "japanese": "毎週、両親に電話します。",
+        "reading": "まいしゅう、りょうしんにでんわします。",
+        "meaning": "Setiap minggu saya menelepon orang tua."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-153",
+    "word": "兄弟",
+    "reading": "きょうだい",
+    "romaji": "kyoudai",
+    "meaning": "saudara kandung",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "兄弟は何人ですか。",
+        "reading": "きょうだいはなんにんですか。",
+        "meaning": "Kamu punya berapa saudara kandung?"
+      },
+      {
+        "japanese": "兄弟と一緒に遊びます。",
+        "reading": "きょうだいといっしょにあそびます。",
+        "meaning": "Saya bermain bersama saudara."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-154",
+    "word": "お父さん",
+    "reading": "おとうさん",
+    "romaji": "otousan",
+    "meaning": "ayah (sapaan; ayah orang lain)",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "お父さんはお元気ですか。",
+        "reading": "おとうさんはおげんきですか。",
+        "meaning": "Apakah ayahmu sehat?"
+      },
+      {
+        "japanese": "お父さん、おはよう。",
+        "reading": "おとうさん、おはよう。",
+        "meaning": "Selamat pagi, Ayah."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-155",
+    "word": "お母さん",
+    "reading": "おかあさん",
+    "romaji": "okaasan",
+    "meaning": "ibu (sapaan; ibu orang lain)",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "お母さんは台所にいます。",
+        "reading": "おかあさんはだいどころにいます。",
+        "meaning": "Ibu ada di dapur."
+      },
+      {
+        "japanese": "お母さん、ただいま。",
+        "reading": "おかあさん、ただいま。",
+        "meaning": "Ibu, aku pulang."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-156",
+    "word": "お兄さん",
+    "reading": "おにいさん",
+    "romaji": "oniisan",
+    "meaning": "kakak laki-laki (sapaan; milik orang lain)",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "田中さんのお兄さんは先生です。",
+        "reading": "たなかさんのおにいさんはせんせいです。",
+        "meaning": "Kakak laki-laki Tanaka-san adalah guru."
+      },
+      {
+        "japanese": "お兄さんは何歳ですか。",
+        "reading": "おにいさんはなんさいですか。",
+        "meaning": "Kakak laki-lakimu umur berapa?"
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-157",
+    "word": "お姉さん",
+    "reading": "おねえさん",
+    "romaji": "oneesan",
+    "meaning": "kakak perempuan (sapaan; milik orang lain)",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "お姉さんは銀行で働いています。",
+        "reading": "おねえさんはぎんこうではたらいています。",
+        "meaning": "Kakak perempuannya bekerja di bank."
+      },
+      {
+        "japanese": "あの人は山田さんのお姉さんです。",
+        "reading": "あのひとはやまださんのおねえさんです。",
+        "meaning": "Orang itu kakak perempuan Yamada-san."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-158",
+    "word": "おじいさん",
+    "reading": "おじいさん",
+    "romaji": "ojiisan",
+    "meaning": "kakek",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "おじいさんは毎朝公園を歩きます。",
+        "reading": "おじいさんはまいあさこうえんをあるきます。",
+        "meaning": "Kakek berjalan-jalan di taman setiap pagi."
+      },
+      {
+        "japanese": "おじいさんに手紙を書きます。",
+        "reading": "おじいさんにてがみをかきます。",
+        "meaning": "Saya menulis surat untuk kakek."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-159",
+    "word": "おばあさん",
+    "reading": "おばあさん",
+    "romaji": "obaasan",
+    "meaning": "nenek",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "おばあさんの家は静かです。",
+        "reading": "おばあさんのいえはしずかです。",
+        "meaning": "Rumah nenek tenang."
+      },
+      {
+        "japanese": "おばあさんとお茶を飲みます。",
+        "reading": "おばあさんとおちゃをのみます。",
+        "meaning": "Saya minum teh bersama nenek."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-160",
+    "word": "ご主人",
+    "reading": "ごしゅじん",
+    "romaji": "goshujin",
+    "meaning": "suami (orang lain)",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "ご主人はどこで働いていますか。",
+        "reading": "ごしゅじんはどこではたらいていますか。",
+        "meaning": "Suami Anda bekerja di mana?"
+      },
+      {
+        "japanese": "鈴木さんのご主人は医者です。",
+        "reading": "すずきさんのごしゅじんはいしゃです。",
+        "meaning": "Suami Suzuki-san seorang dokter."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-161",
+    "word": "奥さん",
+    "reading": "おくさん",
+    "romaji": "okusan",
+    "meaning": "istri (orang lain)",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "奥さんはお元気ですか。",
+        "reading": "おくさんはおげんきですか。",
+        "meaning": "Apakah istri Anda sehat?"
+      },
+      {
+        "japanese": "田中さんの奥さんは料理が上手です。",
+        "reading": "たなかさんのおくさんはりょうりがじょうずです。",
+        "meaning": "Istri Tanaka-san pandai memasak."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-162",
+    "word": "大人",
+    "reading": "おとな",
+    "romaji": "otona",
+    "meaning": "orang dewasa",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "大人は千円です。",
+        "reading": "おとなはせんえんです。",
+        "meaning": "Untuk orang dewasa seribu yen."
+      },
+      {
+        "japanese": "兄はもう大人です。",
+        "reading": "あにはもうおとなです。",
+        "meaning": "Kakak laki-laki saya sudah dewasa."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-163",
+    "word": "皆さん",
+    "reading": "みなさん",
+    "romaji": "minasan",
+    "meaning": "semuanya; Anda sekalian",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "皆さん、おはようございます。",
+        "reading": "みなさん、おはようございます。",
+        "meaning": "Selamat pagi, semuanya."
+      },
+      {
+        "japanese": "皆さんは日本語が上手です。",
+        "reading": "みなさんはにほんごがじょうずです。",
+        "meaning": "Kalian semua pandai bahasa Jepang."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-164",
+    "word": "私",
+    "reading": "わたし",
+    "romaji": "watashi",
+    "meaning": "saya",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "私は学生です。",
+        "reading": "わたしはがくせいです。",
+        "meaning": "Saya pelajar."
+      },
+      {
+        "japanese": "これは私の本です。",
+        "reading": "これはわたしのほんです。",
+        "meaning": "Ini buku saya."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-165",
+    "word": "名前",
+    "reading": "なまえ",
+    "romaji": "namae",
+    "meaning": "nama",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "お名前は何ですか。",
+        "reading": "おなまえはなんですか。",
+        "meaning": "Siapa nama Anda?"
+      },
+      {
+        "japanese": "ノートに名前を書きます。",
+        "reading": "ノートになまえをかきます。",
+        "meaning": "Saya menulis nama di buku catatan."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-166",
+    "word": "料理",
+    "reading": "りょうり",
+    "romaji": "ryouri",
+    "meaning": "masakan; memasak",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "日本の料理が好きです。",
+        "reading": "にほんのりょうりがすきです。",
+        "meaning": "Saya suka masakan Jepang."
+      },
+      {
+        "japanese": "毎晩、料理を作ります。",
+        "reading": "まいばん、りょうりをつくります。",
+        "meaning": "Setiap malam saya memasak."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-167",
+    "word": "野菜",
+    "reading": "やさい",
+    "romaji": "yasai",
+    "meaning": "sayuran",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "毎日野菜を食べます。",
+        "reading": "まいにちやさいをたべます。",
+        "meaning": "Saya makan sayur setiap hari."
+      },
+      {
+        "japanese": "店で野菜を買いました。",
+        "reading": "みせでやさいをかいました。",
+        "meaning": "Saya membeli sayur di toko."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-168",
+    "word": "果物",
+    "reading": "くだもの",
+    "romaji": "kudamono",
+    "meaning": "buah-buahan",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "果物が好きです。",
+        "reading": "くだものがすきです。",
+        "meaning": "Saya suka buah-buahan."
+      },
+      {
+        "japanese": "朝ご飯に果物を食べます。",
+        "reading": "あさごはんにくだものをたべます。",
+        "meaning": "Saya makan buah untuk sarapan."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-169",
+    "word": "牛肉",
+    "reading": "ぎゅうにく",
+    "romaji": "gyuuniku",
+    "meaning": "daging sapi",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "牛肉は高いです。",
+        "reading": "ぎゅうにくはたかいです。",
+        "meaning": "Daging sapi mahal."
+      },
+      {
+        "japanese": "晩ご飯に牛肉を食べました。",
+        "reading": "ばんごはんにぎゅうにくをたべました。",
+        "meaning": "Saya makan daging sapi untuk makan malam."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-170",
+    "word": "鶏肉",
+    "reading": "とりにく",
+    "romaji": "toriniku",
+    "meaning": "daging ayam",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "鶏肉を二百グラム買います。",
+        "reading": "とりにくをにひゃくグラムかいます。",
+        "meaning": "Saya membeli dua ratus gram daging ayam."
+      },
+      {
+        "japanese": "母は鶏肉の料理を作ります。",
+        "reading": "はははとりにくのりょうりをつくります。",
+        "meaning": "Ibu saya membuat masakan daging ayam."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-171",
+    "word": "お酒",
+    "reading": "おさけ",
+    "romaji": "osake",
+    "meaning": "minuman beralkohol; sake",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "父はお酒を飲みません。",
+        "reading": "ちちはおさけをのみません。",
+        "meaning": "Ayah saya tidak minum minuman beralkohol."
+      },
+      {
+        "japanese": "このお酒は日本のです。",
+        "reading": "このおさけはにほんのです。",
+        "meaning": "Sake ini dari Jepang."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-172",
+    "word": "コーヒー",
+    "reading": "コーヒー",
+    "romaji": "koohii",
+    "meaning": "kopi",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "毎朝コーヒーを飲みます。",
+        "reading": "まいあさコーヒーをのみます。",
+        "meaning": "Setiap pagi saya minum kopi."
+      },
+      {
+        "japanese": "コーヒーに砂糖を入れますか。",
+        "reading": "コーヒーにさとうをいれますか。",
+        "meaning": "Apakah kamu menambahkan gula ke kopi?"
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-173",
+    "word": "紅茶",
+    "reading": "こうちゃ",
+    "romaji": "koucha",
+    "meaning": "teh hitam (teh ala Barat)",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "紅茶を一つください。",
+        "reading": "こうちゃをひとつください。",
+        "meaning": "Minta satu teh."
+      },
+      {
+        "japanese": "私は紅茶が好きです。",
+        "reading": "わたしはこうちゃがすきです。",
+        "meaning": "Saya suka teh hitam."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-174",
+    "word": "ジュース",
+    "reading": "ジュース",
+    "romaji": "juusu",
+    "meaning": "jus",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "子供はジュースが好きです。",
+        "reading": "こどもはジュースがすきです。",
+        "meaning": "Anak-anak suka jus."
+      },
+      {
+        "japanese": "りんごのジュースを飲みました。",
+        "reading": "りんごのジュースをのみました。",
+        "meaning": "Saya minum jus apel."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-175",
+    "word": "砂糖",
+    "reading": "さとう",
+    "romaji": "satou",
+    "meaning": "gula",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "砂糖を少し入れます。",
+        "reading": "さとうをすこしいれます。",
+        "meaning": "Saya menambahkan sedikit gula."
+      },
+      {
+        "japanese": "砂糖はどこですか。",
+        "reading": "さとうはどこですか。",
+        "meaning": "Gulanya di mana?"
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-176",
+    "word": "塩",
+    "reading": "しお",
+    "romaji": "shio",
+    "meaning": "garam",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "塩を取ってください。",
+        "reading": "しおをとってください。",
+        "meaning": "Tolong ambilkan garamnya."
+      },
+      {
+        "japanese": "肉に塩をかけます。",
+        "reading": "にくにしおをかけます。",
+        "meaning": "Saya menaburkan garam ke daging."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-177",
+    "word": "しょうゆ",
+    "reading": "しょうゆ",
+    "romaji": "shouyu",
+    "meaning": "kecap asin Jepang",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "魚にしょうゆをかけます。",
+        "reading": "さかなにしょうゆをかけます。",
+        "meaning": "Saya menuangkan kecap asin ke ikan."
+      },
+      {
+        "japanese": "しょうゆを買ってきます。",
+        "reading": "しょうゆをかってきます。",
+        "meaning": "Saya pergi membeli kecap asin."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-178",
+    "word": "お弁当",
+    "reading": "おべんとう",
+    "romaji": "obentou",
+    "meaning": "bekal makanan",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "毎日お弁当を作ります。",
+        "reading": "まいにちおべんとうをつくります。",
+        "meaning": "Setiap hari saya membuat bekal."
+      },
+      {
+        "japanese": "公園でお弁当を食べました。",
+        "reading": "こうえんでおべんとうをたべました。",
+        "meaning": "Saya makan bekal di taman."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-179",
+    "word": "箸",
+    "reading": "はし",
+    "romaji": "hashi",
+    "meaning": "sumpit",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "箸でご飯を食べます。",
+        "reading": "はしでごはんをたべます。",
+        "meaning": "Saya makan nasi dengan sumpit."
+      },
+      {
+        "japanese": "箸をください。",
+        "reading": "はしをください。",
+        "meaning": "Minta sumpit."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-180",
+    "word": "皿",
+    "reading": "さら",
+    "romaji": "sara",
+    "meaning": "piring",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "皿を洗います。",
+        "reading": "さらをあらいます。",
+        "meaning": "Saya mencuci piring."
+      },
+      {
+        "japanese": "机の上に皿があります。",
+        "reading": "つくえのうえにさらがあります。",
+        "meaning": "Ada piring di atas meja."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-181",
+    "word": "コップ",
+    "reading": "コップ",
+    "romaji": "koppu",
+    "meaning": "gelas",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "コップに水を入れます。",
+        "reading": "コップにみずをいれます。",
+        "meaning": "Saya menuang air ke gelas."
+      },
+      {
+        "japanese": "コップを二つください。",
+        "reading": "コップをふたつください。",
+        "meaning": "Minta dua gelas."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-182",
+    "word": "食べ物",
+    "reading": "たべもの",
+    "romaji": "tabemono",
+    "meaning": "makanan",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "好きな食べ物は何ですか。",
+        "reading": "すきなたべものはなんですか。",
+        "meaning": "Makanan apa yang kamu suka?"
+      },
+      {
+        "japanese": "日本の食べ物はおいしいです。",
+        "reading": "にほんのたべものはおいしいです。",
+        "meaning": "Makanan Jepang enak."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-183",
+    "word": "飲み物",
+    "reading": "のみもの",
+    "romaji": "nomimono",
+    "meaning": "minuman",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "飲み物は何がいいですか。",
+        "reading": "のみものはなにがいいですか。",
+        "meaning": "Mau minum apa?"
+      },
+      {
+        "japanese": "冷たい飲み物をください。",
+        "reading": "つめたいのみものをください。",
+        "meaning": "Minta minuman dingin."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-184",
+    "word": "りんご",
+    "reading": "りんご",
+    "romaji": "ringo",
+    "meaning": "apel",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "りんごを一つ食べました。",
+        "reading": "りんごをひとつたべました。",
+        "meaning": "Saya makan satu apel."
+      },
+      {
+        "japanese": "このりんごは赤いです。",
+        "reading": "このりんごはあかいです。",
+        "meaning": "Apel ini merah."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-185",
+    "word": "お菓子",
+    "reading": "おかし",
+    "romaji": "okashi",
+    "meaning": "kue; camilan manis",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "子供にお菓子をあげます。",
+        "reading": "こどもにおかしをあげます。",
+        "meaning": "Saya memberi kue kepada anak."
+      },
+      {
+        "japanese": "このお菓子はおいしいです。",
+        "reading": "このおかしはおいしいです。",
+        "meaning": "Camilan ini enak."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-186",
+    "word": "銀行",
+    "reading": "ぎんこう",
+    "romaji": "ginkou",
+    "meaning": "bank",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "銀行は九時からです。",
+        "reading": "ぎんこうはくじからです。",
+        "meaning": "Bank buka mulai pukul sembilan."
+      },
+      {
+        "japanese": "明日、銀行へ行きます。",
+        "reading": "あした、ぎんこうへいきます。",
+        "meaning": "Besok saya pergi ke bank."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-187",
+    "word": "郵便局",
+    "reading": "ゆうびんきょく",
+    "romaji": "yuubinkyoku",
+    "meaning": "kantor pos",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "郵便局で切手を買います。",
+        "reading": "ゆうびんきょくできってをかいます。",
+        "meaning": "Saya membeli prangko di kantor pos."
+      },
+      {
+        "japanese": "郵便局は駅の前にあります。",
+        "reading": "ゆうびんきょくはえきのまえにあります。",
+        "meaning": "Kantor pos ada di depan stasiun."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-188",
+    "word": "図書館",
+    "reading": "としょかん",
+    "romaji": "toshokan",
+    "meaning": "perpustakaan",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "図書館で本を借ります。",
+        "reading": "としょかんでほんをかります。",
+        "meaning": "Saya meminjam buku di perpustakaan."
+      },
+      {
+        "japanese": "図書館は静かです。",
+        "reading": "としょかんはしずかです。",
+        "meaning": "Perpustakaan itu tenang."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-189",
+    "word": "大学",
+    "reading": "だいがく",
+    "romaji": "daigaku",
+    "meaning": "universitas",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "兄は大学の学生です。",
+        "reading": "あにはだいがくのがくせいです。",
+        "meaning": "Kakak laki-laki saya mahasiswa."
+      },
+      {
+        "japanese": "大学までバスで行きます。",
+        "reading": "だいがくまでバスでいきます。",
+        "meaning": "Saya pergi ke universitas naik bus."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-190",
+    "word": "教室",
+    "reading": "きょうしつ",
+    "romaji": "kyoushitsu",
+    "meaning": "ruang kelas",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "教室に学生が十人います。",
+        "reading": "きょうしつにがくせいがじゅうにんいます。",
+        "meaning": "Ada sepuluh murid di ruang kelas."
+      },
+      {
+        "japanese": "教室で日本語を勉強します。",
+        "reading": "きょうしつでにほんごをべんきょうします。",
+        "meaning": "Saya belajar bahasa Jepang di ruang kelas."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-191",
+    "word": "公園",
+    "reading": "こうえん",
+    "romaji": "kouen",
+    "meaning": "taman",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "公園で犬と遊びます。",
+        "reading": "こうえんでいぬとあそびます。",
+        "meaning": "Saya bermain dengan anjing di taman."
+      },
+      {
+        "japanese": "家の近くに公園があります。",
+        "reading": "いえのちかくにこうえんがあります。",
+        "meaning": "Ada taman di dekat rumah."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-192",
+    "word": "喫茶店",
+    "reading": "きっさてん",
+    "romaji": "kissaten",
+    "meaning": "kafe; kedai kopi",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "喫茶店でコーヒーを飲みます。",
+        "reading": "きっさてんでコーヒーをのみます。",
+        "meaning": "Saya minum kopi di kafe."
+      },
+      {
+        "japanese": "駅の前に喫茶店があります。",
+        "reading": "えきのまえにきっさてんがあります。",
+        "meaning": "Ada kafe di depan stasiun."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-193",
+    "word": "レストラン",
+    "reading": "レストラン",
+    "romaji": "resutoran",
+    "meaning": "restoran",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "レストランで晩ご飯を食べます。",
+        "reading": "レストランでばんごはんをたべます。",
+        "meaning": "Saya makan malam di restoran."
+      },
+      {
+        "japanese": "あのレストランは高いです。",
+        "reading": "あのレストランはたかいです。",
+        "meaning": "Restoran itu mahal."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-194",
+    "word": "道",
+    "reading": "みち",
+    "romaji": "michi",
+    "meaning": "jalan",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "この道をまっすぐ行ってください。",
+        "reading": "このみちをまっすぐいってください。",
+        "meaning": "Silakan jalan lurus di jalan ini."
+      },
+      {
+        "japanese": "道が分かりません。",
+        "reading": "みちがわかりません。",
+        "meaning": "Saya tidak tahu jalannya."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-195",
+    "word": "交番",
+    "reading": "こうばん",
+    "romaji": "kouban",
+    "meaning": "pos polisi",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "交番で道を聞きます。",
+        "reading": "こうばんでみちをききます。",
+        "meaning": "Saya bertanya jalan di pos polisi."
+      },
+      {
+        "japanese": "交番はあそこです。",
+        "reading": "こうばんはあそこです。",
+        "meaning": "Pos polisi ada di sana."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-196",
+    "word": "飛行機",
+    "reading": "ひこうき",
+    "romaji": "hikouki",
+    "meaning": "pesawat terbang",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "飛行機で日本へ行きます。",
+        "reading": "ひこうきでにほんへいきます。",
+        "meaning": "Saya pergi ke Jepang naik pesawat."
+      },
+      {
+        "japanese": "飛行機は午後三時に着きます。",
+        "reading": "ひこうきはごごさんじにつきます。",
+        "meaning": "Pesawat tiba pukul tiga sore."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-197",
+    "word": "バス",
+    "reading": "バス",
+    "romaji": "basu",
+    "meaning": "bus",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "バスで学校へ行きます。",
+        "reading": "バスでがっこうへいきます。",
+        "meaning": "Saya pergi ke sekolah naik bus."
+      },
+      {
+        "japanese": "バスを待っています。",
+        "reading": "バスをまっています。",
+        "meaning": "Saya sedang menunggu bus."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-198",
+    "word": "タクシー",
+    "reading": "タクシー",
+    "romaji": "takushii",
+    "meaning": "taksi",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "駅からタクシーに乗ります。",
+        "reading": "えきからタクシーにのります。",
+        "meaning": "Saya naik taksi dari stasiun."
+      },
+      {
+        "japanese": "タクシーは高いです。",
+        "reading": "タクシーはたかいです。",
+        "meaning": "Naik taksi itu mahal."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-199",
+    "word": "地下鉄",
+    "reading": "ちかてつ",
+    "romaji": "chikatetsu",
+    "meaning": "kereta bawah tanah",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "地下鉄で会社へ行きます。",
+        "reading": "ちかてつでかいしゃへいきます。",
+        "meaning": "Saya pergi ke kantor naik kereta bawah tanah."
+      },
+      {
+        "japanese": "地下鉄の駅はどこですか。",
+        "reading": "ちかてつのえきはどこですか。",
+        "meaning": "Stasiun kereta bawah tanah di mana?"
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-200",
+    "word": "国",
+    "reading": "くに",
+    "romaji": "kuni",
+    "meaning": "negara",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "お国はどちらですか。",
+        "reading": "おくにはどちらですか。",
+        "meaning": "Anda berasal dari negara mana?"
+      },
+      {
+        "japanese": "いろいろな国の人がいます。",
+        "reading": "いろいろなくにのひとがいます。",
+        "meaning": "Ada orang dari berbagai negara."
+      }
+    ]
   }
 ]
