@@ -10,6 +10,14 @@ import {
 // Hash of ids 001-100 before Tahap B; additions must never change them.
 const LEGACY_100_HASH = '2a1ba7edf33ff6dd6bca379ea25a0d0cbf795fd34fbd000c2b88735d61c12648'
 
+// Examples may conjugate verbs, so they must contain the verb stem rather than the dictionary form.
+function expectExampleUsesWord(item, sentence) {
+  if (item.type !== 'verb') return expect(sentence).toContain(item.word)
+  if (item.word === 'する') return expect(sentence).toMatch(/し(ます|まし|て|た|ない)|する/u)
+  const stem = item.word.endsWith('する') ? item.word.slice(0, -2) : item.word.slice(0, -1)
+  return expect(sentence).toContain(stem)
+}
+
 describe('vocabulary data service', () => {
   it('preserves all original 30 entries for existing progress and backups', () => {
     const originalEntries = getVocabulary().slice(0, 30)
@@ -17,12 +25,12 @@ describe('vocabulary data service', () => {
       .toBe('5631cd7e572ba68b5f2e22554439a72c91b630a65921d2fb44d1f356cf2c9d8c')
   })
 
-  it('provides 200 complete, uniquely identified N5 entries', () => {
+  it('provides 250 complete, uniquely identified N5 entries', () => {
     const items = getVocabulary()
 
-    expect(items).toHaveLength(200)
-    expect(new Set(items.map((item) => item.id)).size).toBe(200)
-    expect(new Set(items.map((item) => item.word)).size).toBe(200)
+    expect(items).toHaveLength(250)
+    expect(new Set(items.map((item) => item.id)).size).toBe(250)
+    expect(new Set(items.map((item) => item.word)).size).toBe(250)
     for (const item of items) {
       for (const field of ['word', 'reading', 'romaji', 'meaning', 'type']) {
         expect(item[field].trim().length).toBeGreaterThan(0)
@@ -62,7 +70,7 @@ describe('vocabulary data service', () => {
       expect(new Set(item.examples.map((example) => example.japanese)).size).toBe(2)
       for (const example of item.examples) {
         for (const value of Object.values(example)) expect(value.trim().length).toBeGreaterThan(0)
-        expect(example.japanese).toContain(item.word)
+        expectExampleUsesWord(item, example.japanese)
         expect(example.reading).toMatch(/^[ぁ-ゖァ-ヺー、。？]+$/u)
       }
     }
