@@ -4,6 +4,8 @@ import {
   countCompleted,
   getLessonStatus,
   getNextLesson,
+  getRequiredLesson,
+  isLessonUnlocked,
   isPassingScore,
   readCourseProgress,
   recordLessonResult,
@@ -60,7 +62,7 @@ describe('course progress', () => {
     expect(getNextLesson(lessons, empty, null).id).toBe('hiragana-01')
   })
 
-  it('labels lessons as done, next, skipped, or open', () => {
+  it('labels lessons as done, next, skipped, or locked', () => {
     const progress = recordLessonResult(empty, 'n5-01-vocabulary', 100)
     const next = getNextLesson(lessons, progress, 'kana')
     const context = { lessons, level: 'kana', nextLessonId: next.id, progress }
@@ -68,6 +70,41 @@ describe('course progress', () => {
     expect(getLessonStatus(lessons[14], context)).toBe('done')
     expect(getLessonStatus(lessons[15], context)).toBe('next')
     expect(getLessonStatus(lessons[0], context)).toBe('skipped')
-    expect(getLessonStatus(lessons[20], context)).toBe('open')
+    expect(getLessonStatus(lessons[20], context)).toBe('locked')
+  })
+
+  it('opens only the first lesson for a fresh beginner', () => {
+    const context = { lessons, level: 'beginner', progress: empty }
+    expect(isLessonUnlocked(lessons[0], context)).toBe(true)
+    expect(isLessonUnlocked(lessons[1], context)).toBe(false)
+    expect(getRequiredLesson(lessons[1], lessons).id).toBe('hiragana-01')
+    expect(getRequiredLesson(lessons[0], lessons)).toBeNull()
+  })
+
+  it('keeps skipped chapters and the start chapter open for each level', () => {
+    const kana = { lessons, level: 'kana', progress: empty }
+    expect(isLessonUnlocked(lessons[0], kana)).toBe(true)
+    expect(isLessonUnlocked(lessons[13], kana)).toBe(true)
+    expect(isLessonUnlocked(lessons[14], kana)).toBe(true)
+    expect(isLessonUnlocked(lessons[15], kana)).toBe(false)
+    const hiragana = { lessons, level: 'hiragana', progress: empty }
+    expect(isLessonUnlocked(lessons[7], hiragana)).toBe(true)
+    expect(isLessonUnlocked(lessons[8], hiragana)).toBe(false)
+  })
+
+  it('opens the next lesson only after a pass', () => {
+    const failed = recordLessonResult(empty, 'hiragana-01', 60)
+    expect(isLessonUnlocked(lessons[1], { lessons, level: 'beginner', progress: failed })).toBe(false)
+    const passed = recordLessonResult(failed, 'hiragana-01', 80)
+    expect(isLessonUnlocked(lessons[1], { lessons, level: 'beginner', progress: passed })).toBe(true)
+  })
+
+  it('keeps lessons completed out of order open, and the lesson after them', () => {
+    const progress = recordLessonResult(empty, 'hiragana-05', 90)
+    const context = { lessons, level: 'beginner', progress }
+    expect(isLessonUnlocked(lessons[4], context)).toBe(true)
+    expect(isLessonUnlocked(lessons[5], context)).toBe(true)
+    expect(isLessonUnlocked(lessons[2], context)).toBe(false)
+    expect(getNextLesson(lessons, progress, 'beginner').id).toBe('hiragana-01')
   })
 })

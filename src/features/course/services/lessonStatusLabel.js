@@ -1,4 +1,4 @@
-const labels = { done: 'Selesai', next: 'Berikutnya', skipped: 'Dilewati', open: 'Belum' }
+const labels = { done: 'Selesai', next: 'Berikutnya', skipped: 'Dilewati', open: 'Belum', locked: 'Terkunci' }
 
 /** Text for a lesson status, with the best score when there is one. */
 export function lessonStatusLabel(status, bestScore) {

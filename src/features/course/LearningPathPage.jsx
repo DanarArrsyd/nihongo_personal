@@ -4,7 +4,7 @@ import ProgressBar from '../../components/ui/ProgressBar'
 import TopBar from '../../components/ui/TopBar'
 import { LessonMarker } from './components/LessonStatusBadge'
 import { lessonStatusLabel } from './services/lessonStatusLabel'
-import { getLessonStatus } from './services/courseProgress'
+import { getLessonStatus, getRequiredLesson } from './services/courseProgress'
 import { getLessonItems } from './services/lessonItems'
 import useCourse from './useCourse'
 
@@ -12,6 +12,23 @@ function LessonRow({ context, lesson }) {
   const status = getLessonStatus(lesson, context)
   const preview = getLessonItems(lesson).slice(0, 5).map((item) => item.primary).join('  ')
   const bestScore = context.progress.lessons[lesson.id]?.bestScore
+
+  if (status === 'locked') {
+    const required = getRequiredLesson(lesson, context.lessons)
+    return (
+      <li>
+        <div className="flex min-h-18 items-center gap-3 rounded-2xl border border-dashed border-border bg-paper/60 px-3 py-3">
+          <LessonMarker number={lesson.number} status={status} />
+          <span className="min-w-0 flex-1">
+            <span className="block truncate font-semibold text-ink-muted">
+              <span className="sr-only">Pelajaran {lesson.number}: </span>{lesson.title}
+            </span>
+            <span className="block text-sm text-ink-muted">Terkunci · selesaikan Pelajaran {required?.number} dulu</span>
+          </span>
+        </div>
+      </li>
+    )
+  }
 
   return (
     <li>
@@ -48,7 +65,7 @@ export default function LearningPathPage() {
       <div className="page-frame max-w-3xl pt-5 sm:pt-8">
         <header>
           <h1 className="text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">Jalur Belajar</h1>
-          <p className="mt-2 text-base text-ink-muted">Pelajaran pendek berurutan: pelajari, cek singkat, lanjut. Semua pelajaran bisa dibuka kapan saja.</p>
+          <p className="mt-2 text-base text-ink-muted">Pelajaran pendek berurutan: pelajari, cek singkat, lanjut. Pelajaran berikutnya terbuka setelah kamu lulus cek singkat.</p>
         </header>
 
         <section aria-label="Ringkasan jalur" className="mt-5 rounded-3xl border border-border bg-surface p-5">
