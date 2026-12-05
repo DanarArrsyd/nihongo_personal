@@ -13,7 +13,7 @@ The [MLC beginner vocabulary reference](https://www.mlcjapanese.co.jp/n5_04_01.h
 | Batch | IDs | Theme | Review sheet | Status |
 | --- | --- | --- | --- | --- |
 | 1 | 101–150 | numbers, counters, time, days | `docs/content-review/vocab-batch-1.md` | approved by Danar 2026-12-05 |
-| 2 | 151–200 | family, food and drink, places and transport | `docs/content-review/vocab-batch-2.md` | awaiting Danar's review |
+| 2 | 151–200 | family, food and drink, places and transport | `docs/content-review/vocab-batch-2.md` | approved by Danar 2026-12-05 |
 
 Batch entries carry two original examples each. Numbers use the reading shown in the entry; irregular readings in time expressions (for example 四時 よじ, 七時 しちじ, 九時 くじ) are noted in the review sheet.
 

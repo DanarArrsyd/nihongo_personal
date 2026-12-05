@@ -1,6 +1,6 @@
 # Review: Kosakata batch 2 (n5-vocab-151 … n5-vocab-200)
 
-Tema: keluarga, makanan dan minuman, tempat dan transportasi. Semua entri bertipe `noun`. Status: **menunggu review Danar**.
+Tema: keluarga, makanan dan minuman, tempat dan transportasi. Semua entri bertipe `noun`. Status: **disetujui Danar 2026-12-05**.
 
 Cara review: cek bacaan, arti, dan dua contoh tiap kata. Tulis koreksi langsung di bawah kata itu atau kirim lewat chat. Baris bertanda **ragu** perlu dilihat lebih teliti.
 
