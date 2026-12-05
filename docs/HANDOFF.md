@@ -1,5 +1,5 @@
 # Handoff
-Updated: 2026-12-05 by Claude Code (Opus 5.5), Tahap B vocab batch 3 merged
+Updated: 2026-12-05 by Claude Code (Opus 5.5), Tahap C spec drafted
 ## Goal
 Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 through V1.4 are done and content-reviewed. Current: V1.5 mobile-first UI/UX redesign.
 ## Done
@@ -25,12 +25,14 @@ Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 throug
 - Onboarding merged to main (5424eb5; plan `docs/superpowers/plans/2026-12-04-onboarding.md`): `src/features/onboarding/` — `OnboardingProvider` in AppShell (settings key `onboarding`), `WelcomeFlow` (4 steps: welcome, level, daily goal, tour or study), `LayoutTour` (spotlight on `data-tour` nav links, 5 steps), replay "Ulangi panduan" in sidebar and Progres; Beranda daily goal from settings.
 - Jalur Belajar merged to main (14d2988; plan `docs/superpowers/plans/2026-12-04-learning-path.md`): 44 lessons from data order (Hiragana 7, Katakana 7, Dasar N5 1–10 × vocab 10/kanji 6/grammar 3); lesson = study → 10-question check (pass 80%) → result; passing marks items `learning`; soft lock; level picks start chapter.
 ## Next step
-1. Tahap B (spec `docs/superpowers/specs/2026-12-04-content-expansion-design.md`): vocab batches 1–3 (`101`–`250`) approved by Danar and merged to main (250 words; example check accepts verb stems). Next: batch 4 (`n5-vocab-251`–`300`: adjectives and remaining common words; i-adjective examples need a stem check) with review sheet `docs/content-review/vocab-batch-4.md`. Jalur Belajar now 59 lessons (stages 11–25 vocab only). Full test suite is reliable with `--maxWorkers=2 --testTimeout=30000` when the machine is busy.
-2. Done: styled pickers merged to main (2b71196). `ChoiceChips` for filters and Status belajar, `CharacterPicker` sheet on the writing page; no `<select>` left in src.
-3. Danar tests on a real phone after deploy: gestures, Shiori icon, update prompt.
-4. Optional: delete merged `codex/*` branches and stale worktrees in `~/.codex/worktrees` (needs Danar's OK).
-5. V2 candidate: Mistake Book (reuses quiz history + progress; no new curriculum data). Write spec in `docs/superpowers/specs/` first.
+1. Tahap C (spec draft `docs/superpowers/specs/2026-12-05-tahap-c-design.md`; order C1 → C2 → C3 approved): waiting for Danar on spec details. Then C1 on a new branch: collapsible desktop sidebar (expanded/rail, `[` shortcut, localStorage `nihongo-sidebar`) and locked lesson order in Jalur Belajar (`locked` status, locked page for direct URLs; modules stay free).
+2. Tahap B: vocab batches 1–3 (`101`–`250`) merged and pushed (`a3366a5`). Remaining: batch 4 (`251`–`300`: adjectives and remaining common words; i-adjective examples need a stem check). Jalur Belajar now 59 lessons. Full test suite is reliable with `--maxWorkers=2 --testTimeout=30000` when the machine is busy.
+3. Done: styled pickers merged to main (2b71196). `ChoiceChips` for filters and Status belajar, `CharacterPicker` sheet on the writing page; no `<select>` left in src.
+4. Danar tests on a real phone after deploy: gestures, Shiori icon, update prompt.
+5. Optional: delete merged `codex/*` branches and stale worktrees in `~/.codex/worktrees` (needs Danar's OK).
+6. V2 candidate: Mistake Book (reuses quiz history + progress; no new curriculum data). Write spec in `docs/superpowers/specs/` first.
 ## Decisions
+- Tahap C: Jalur Belajar switches from soft lock to locked order (Danar, 2026-12-05); modules, Pustaka, Latihan stay open. Kid-friendly means clearer, not childish (AGENTS.md design direction).
 - Recent-items cache and list order live in localStorage: non-critical UI memory, not in backups; progress stays in IndexedDB.
 - Phase 5: swipe up = Easy dropped (collides with page scroll on touch); card swipes horizontal only, Easy/Hard stay buttons. Item-to-item swipe moved to Phase 6.
 - V1.5 redesign: keep AGENTS.md palette and fonts; mobile bottom tab bar (Beranda, Belajar, Latihan, Review, Progres); all UI copy Indonesian; gestures + calm motion + focus sessions + calm motivation; no new deps.
