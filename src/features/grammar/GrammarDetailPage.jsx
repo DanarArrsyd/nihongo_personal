@@ -1,4 +1,6 @@
 import { useParams } from 'react-router-dom'
+import JapaneseSentence from '../../components/ui/JapaneseSentence'
+import FuriganaToggle from '../preferences/components/FuriganaToggle'
 import ItemPager from '../../components/navigation/ItemPager'
 import useSwipeNavigation from '../../components/navigation/useSwipeNavigation'
 import Badge from '../../components/ui/Badge'
@@ -73,20 +75,26 @@ export default function GrammarDetailPage() {
           ) : null}
 
           <section aria-labelledby="examples-title">
-            <h2 id="examples-title" className={sectionHeadingClassName}>Contoh kalimat</h2>
+            <div className="flex items-center justify-between gap-3">
+              <h2 id="examples-title" className={sectionHeadingClassName}>Contoh kalimat</h2>
+              <FuriganaToggle />
+            </div>
             <ol className="mt-2 space-y-3">
               {item.examples.map((example) => (
                 <li key={example.japanese} className="min-w-0 rounded-2xl border border-border bg-surface p-4">
-                  <p lang="ja" className="font-japanese break-words text-lg font-medium leading-relaxed text-ink [overflow-wrap:anywhere]">
-                    {example.japanese}
-                  </p>
-                  <p
-                    lang={example.reading ? 'ja' : undefined}
-                    aria-label={example.reading ? undefined : 'Bacaan tidak tersedia'}
-                    className="font-japanese mt-1 break-words text-sm leading-7 text-ink-muted [overflow-wrap:anywhere]"
-                  >
-                    {example.reading || '—'}
-                  </p>
+                  {example.reading ? (
+                    <JapaneseSentence
+                      japanese={example.japanese}
+                      reading={example.reading}
+                      className="text-lg font-medium leading-[2.2] text-ink"
+                      readingClassName="mt-1 text-sm leading-7"
+                    />
+                  ) : (
+                    <>
+                      <p lang="ja" className="font-japanese break-words text-lg font-medium leading-relaxed text-ink [overflow-wrap:anywhere]">{example.japanese}</p>
+                      <p aria-label="Bacaan tidak tersedia" className="mt-1 text-sm leading-7 text-ink-muted">—</p>
+                    </>
+                  )}
                   <p className="mt-1 text-sm font-medium leading-6 text-ink">{example.meaning}</p>
                 </li>
               ))}

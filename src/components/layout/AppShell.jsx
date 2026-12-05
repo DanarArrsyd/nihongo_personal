@@ -3,6 +3,7 @@ import { Outlet } from 'react-router-dom'
 import PersistenceNotice from '../../features/persistence/PersistenceNotice'
 import CourseProvider from '../../features/course/CourseProvider'
 import OnboardingProvider from '../../features/onboarding/OnboardingProvider'
+import PreferencesProvider from '../../features/preferences/PreferencesProvider'
 import PwaStatus from '../../features/pwa/PwaStatus'
 import useDueReviewCount from '../../features/review/useDueReviewCount'
 import BottomTabBar from './BottomTabBar'
@@ -18,6 +19,7 @@ export default function AppShell() {
 
   return (
     <FocusModeContext.Provider value={setFocusMode}>
+      <PreferencesProvider>
       <OnboardingProvider suppressed={isFocusMode}>
       <CourseProvider>
       <div className="app-shell min-h-screen bg-paper text-ink" data-focus={isFocusMode ? 'true' : undefined} data-sidebar={sidebar.mode}>
@@ -33,6 +35,7 @@ export default function AppShell() {
       </div>
       </CourseProvider>
       </OnboardingProvider>
+      </PreferencesProvider>
     </FocusModeContext.Provider>
   )
 }

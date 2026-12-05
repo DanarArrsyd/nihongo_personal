@@ -351,6 +351,27 @@
   }
 }
 
+/* Text size preference: scales every rem-based size, including tap targets. */
+:root[data-text-size='large'] {
+  font-size: 112.5%;
+}
+
+/* Jalur Belajar: a thin line through the lesson markers turns the list into a path. */
+.path-map::before {
+  content: '';
+  position: absolute;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  left: calc(2rem - 1px);
+  width: 2px;
+  border-radius: 1px;
+  background: var(--color-border);
+}
+
+.path-map > li {
+  position: relative;
+}
+
 /* Focus sessions hide all navigation chrome. */
 .app-shell[data-focus] .app-sidebar,
 .app-shell[data-focus] .mobile-top-bar,

@@ -1,4 +1,5 @@
 import { BookOpenCheck, CheckCircle2, Play } from 'lucide-react'
+import HelpTip from '../../components/ui/HelpTip'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 
@@ -98,7 +99,7 @@ export default function ReviewPage({ loadReviews = listDueReviews, now = getCurr
     <div className="page-frame max-w-3xl pt-6 sm:pt-10">
       <header className="animate-fade-up">
         <p lang="ja" className="font-japanese text-sm font-medium text-accent">今日の復習</p>
-        <h1 className="mt-1 text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">Review</h1>
+        <div className="mt-1 flex items-center gap-1"><h1 className="text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">Review</h1><HelpTip term="review" /></div>
         <p className="mt-2 max-w-xl text-base text-ink-muted">Ulangi materi yang jatuh tempo. Penilaianmu menentukan jadwal berikutnya.</p>
       </header>
 

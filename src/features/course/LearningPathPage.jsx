@@ -1,6 +1,7 @@
 import { ChevronRight, Play } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import ProgressBar from '../../components/ui/ProgressBar'
+import HelpTip from '../../components/ui/HelpTip'
 import TopBar from '../../components/ui/TopBar'
 import { LessonMarker } from './components/LessonStatusBadge'
 import { lessonStatusLabel } from './services/lessonStatusLabel'
@@ -42,6 +43,9 @@ function LessonRow({ context, lesson }) {
       >
         <LessonMarker number={lesson.number} status={status} />
         <span className="min-w-0 flex-1">
+          {status === 'next' ? (
+            <span className="mb-1 inline-block rounded-full bg-accent px-2 py-0.5 text-[0.68rem] font-bold text-white">Kamu di sini</span>
+          ) : null}
           <span className="block truncate font-semibold text-ink">{lesson.title}</span>
           <span lang="ja" className="font-japanese block truncate text-sm text-ink-muted">{preview}</span>
         </span>
@@ -71,6 +75,7 @@ export default function LearningPathPage() {
         <section aria-label="Ringkasan jalur" className="mt-5 rounded-3xl border border-border bg-surface p-5">
           <p className="text-sm text-ink-muted"><strong className="text-ink">{completedCount}</strong> dari {total} pelajaran selesai</p>
           <div className="mt-2"><ProgressBar hideValue label="Kemajuan jalur belajar" value={Math.round((completedCount / total) * 100)} /></div>
+          <p className="mt-2 flex items-center text-xs font-semibold text-ink-muted">Lulus tiap pelajaran: minimal 80% <HelpTip term="passMark" /></p>
           {nextLesson ? (
             <Link
               to={`/learn/path/${nextLesson.id}`}
@@ -95,7 +100,7 @@ export default function LearningPathPage() {
                   </h2>
                   <span className="text-xs font-medium text-ink-muted">{done}/{chapter.lessons.length}</span>
                 </div>
-                <ul className="space-y-2">
+                <ul className="path-map relative space-y-2">
                   {chapter.lessons.map((lesson) => <LessonRow key={lesson.id} context={context} lesson={lesson} />)}
                 </ul>
               </section>

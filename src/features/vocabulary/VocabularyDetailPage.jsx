@@ -1,4 +1,6 @@
 import { Heart, Volume2 } from 'lucide-react'
+import JapaneseSentence from '../../components/ui/JapaneseSentence'
+import FuriganaToggle from '../preferences/components/FuriganaToggle'
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
 import ItemPager from '../../components/navigation/ItemPager'
@@ -101,12 +103,19 @@ export default function VocabularyDetailPage() {
 
           {examples.length > 0 ? (
             <section className="mt-5" aria-labelledby="example-title">
-              <h2 id="example-title" className="text-xs font-bold tracking-[0.14em] text-ink-muted uppercase">Contoh kalimat</h2>
+              <div className="flex items-center justify-between gap-3">
+                <h2 id="example-title" className="text-xs font-bold tracking-[0.14em] text-ink-muted uppercase">Contoh kalimat</h2>
+                <FuriganaToggle />
+              </div>
               <ul className="mt-2 space-y-3">
                 {examples.map((example) => (
                   <li key={example.japanese} className="rounded-2xl border border-border bg-paper-deep/60 p-5">
-                    <p lang="ja" className="font-japanese break-words text-xl font-medium leading-relaxed text-ink [overflow-wrap:anywhere]">{example.japanese}</p>
-                    <p lang="ja" className="font-japanese mt-2 break-words text-sm leading-7 text-ink-muted [overflow-wrap:anywhere]">{example.reading}</p>
+                    <JapaneseSentence
+                      japanese={example.japanese}
+                      reading={example.reading}
+                      className="text-xl font-medium leading-[2.2] text-ink"
+                      readingClassName="mt-2 text-sm leading-7"
+                    />
                     <p className="mt-1 text-sm font-medium leading-6 text-ink">{example.meaning}</p>
                   </li>
                 ))}

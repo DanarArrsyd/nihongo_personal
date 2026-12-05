@@ -75,7 +75,7 @@ function ModuleCard({ module, progress }) {
           <span className="text-base font-semibold text-ink sm:text-lg">{module.name}</span>
           <ArrowRight aria-hidden="true" size={17} className="shrink-0 text-ink-muted transition-transform group-hover:translate-x-0.5" />
         </span>
-        <span className="mt-1 hidden text-sm leading-5 text-ink-muted sm:block">{module.description}</span>
+        <span className="mt-1 line-clamp-2 text-sm leading-5 text-ink-muted">{module.description}</span>
         <span className="mt-auto pt-3 text-xs font-medium text-ink-muted">
           {progress ? `${progress.mastered} dari ${module.count} ${module.unit} dikuasai` : `${module.count} ${module.unit}`}
         </span>
