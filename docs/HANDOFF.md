@@ -1,5 +1,5 @@
 # Handoff
-Updated: 2026-12-06 by Claude Code (Opus 5.5), gesture hints built
+Updated: 2026-12-06 by Claude Code (Opus 5.5), gesture hints merged
 ## Goal
 Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 through V1.4 are done and content-reviewed. Current: V1.5 mobile-first UI/UX redesign.
 ## Done
@@ -31,7 +31,7 @@ Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 throug
 3. Done: styled pickers merged to main (2b71196). `ChoiceChips` for filters and Status belajar, `CharacterPicker` sheet on the writing page; no `<select>` left in src.
 4. Danar tests on a real phone after deploy: gestures, Shiori icon, update prompt.
 5. Optional: delete merged `codex/*` branches and stale worktrees in `~/.codex/worktrees` (needs Danar's OK).
-6. V2 Mistake Book (spec approved `docs/superpowers/specs/2026-12-06-mistake-book-design.md`) merged to main and pushed: `features/mistakes/` (`services/mistakeBook.js` builds entries from quizHistory, fixed after 2 correct in a row; dismissals in settings `mistakeBook`; `mistakeItems.js` resolves display data; `mistakeQuiz.js` 2 questions per item, max 10), routes `/practice/mistakes` and `/practice/mistakes/latihan`, card on Latihan, link on Progres (accuracy section). Gesture hints on branch `feat/gesture-hints`, NOT merged: `features/hints/` (settings `hints` {seen}, `HintsProvider` in AppShell, `useHint(id)` hidden outside provider, `useResetHints`), `FlashcardCoach` (animated demo + try right/left, `?` in flashcard header replays, shortcuts blocked while open), `SwipeHint` (touch only, `useCoarsePointer`) in ItemPager, PagedList, lesson study, Sheet (`showDragHint`, off in WelcomeFlow); "Tampilkan lagi petunjuk geser" on Progres. Waiting for Danar to merge.
+6. V2 Mistake Book (spec approved `docs/superpowers/specs/2026-12-06-mistake-book-design.md`) merged to main and pushed: `features/mistakes/` (`services/mistakeBook.js` builds entries from quizHistory, fixed after 2 correct in a row; dismissals in settings `mistakeBook`; `mistakeItems.js` resolves display data; `mistakeQuiz.js` 2 questions per item, max 10), routes `/practice/mistakes` and `/practice/mistakes/latihan`, card on Latihan, link on Progres (accuracy section). Gesture hints merged to main and pushed: `features/hints/` (settings `hints` {seen}, `HintsProvider` in AppShell, `useHint(id)` hidden outside provider, `useResetHints`), `FlashcardCoach` (animated demo + try right/left, `?` in flashcard header replays, shortcuts blocked while open), `SwipeHint` (touch only, `useCoarsePointer`) in ItemPager, PagedList, lesson study, Sheet (`showDragHint`, off in WelcomeFlow); "Tampilkan lagi petunjuk geser" on Progres. Next options: Tahap B kanji/grammar batches, second examples for words 001–100.
 ## Decisions
 - Tahap C: Jalur Belajar switches from soft lock to locked order (Danar, 2026-12-05); modules, Pustaka, Latihan stay open. Kid-friendly means clearer, not childish (AGENTS.md design direction).
 - Recent-items cache and list order live in localStorage: non-critical UI memory, not in backups; progress stays in IndexedDB.
