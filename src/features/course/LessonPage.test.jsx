@@ -58,6 +58,16 @@ describe('Jalur Belajar', () => {
     expect(screen.getByRole('link', { name: /^Pelajaran 1: Hiragana · Vokal, Berikutnya$/ })).toBeInTheDocument()
   })
 
+  it('opens the chapter of the next lesson and pages between chapters', () => {
+    const course = getCourse()
+    renderWithCourse('/learn/path', { level: 'kana', nextLesson: course.lessons[14] })
+    expect(screen.getByRole('heading', { name: /Bab 3 ·/, level: 2 })).toBeInTheDocument()
+    expect(screen.getByText(/^Bab 3 dari \d+ · geser/)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Bab 1' }))
+    expect(screen.getByRole('heading', { name: /Bab 1 ·\s?Hiragana/, level: 2 })).toBeInTheDocument()
+    window.sessionStorage.clear()
+  })
+
   it('shows later lessons as locked rows without links', () => {
     renderWithCourse('/learn/path')
     expect(screen.queryByRole('link', { name: /^Pelajaran 2:/ })).not.toBeInTheDocument()

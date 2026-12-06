@@ -52,8 +52,24 @@ describe('Vocabulary learning', () => {
     expect(screen.getByRole('heading', { name: 'Kosakata', level: 1 })).toBeVisible()
     expect(screen.getByText('300 kata')).toBeVisible()
     expect(screen.getByRole('link', { name: 'Pelajari 食べる' })).toBeVisible()
-    expect(screen.getByRole('link', { name: 'Pelajari 元気' })).toBeVisible()
+    expect(screen.getByRole('link', { name: 'Pelajari 学校' })).toBeVisible()
+    expect(screen.getAllByRole('link', { name: /^Pelajari / })).toHaveLength(20)
+    expect(screen.getByRole('button', { name: 'Halaman 15' })).toBeInTheDocument()
+    for (let step = 0; step < 4; step += 1) fireEvent.click(screen.getByRole('button', { name: /Berikutnya/ }))
     expect(screen.getByRole('link', { name: 'Pelajari 便利' })).toBeVisible()
+    expect(screen.getByText('Halaman 5 dari 15 · kata 81–100 dari 300')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Sebelumnya/ }))
+    expect(screen.getByText('Halaman 4 dari 15 · kata 61–80 dari 300')).toBeInTheDocument()
+    window.sessionStorage.clear()
+  })
+
+  it('starts again at page 1 after a new search', async () => {
+    await renderRoute('/learn/vocabulary')
+    fireEvent.click(screen.getByRole('button', { name: /Berikutnya/ }))
+    expect(screen.getByText('Halaman 2 dari 15 · kata 21–40 dari 300')).toBeInTheDocument()
+    fireEvent.change(screen.getByRole('searchbox', { name: 'Cari kosakata' }), { target: { value: 'hari' } })
+    expect(screen.queryByText(/Halaman 2 dari/)).not.toBeInTheDocument()
+    window.sessionStorage.clear()
   })
 
   it.each(['食べ', 'たべ', 'TABERU', 'makan'])(

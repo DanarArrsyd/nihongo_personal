@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import App from '../../App'
 import PersistenceProvider from '../persistence/PersistenceProvider'
@@ -30,7 +30,12 @@ describe('Kanji learning', () => {
     expect(screen.getByText('60 kanji')).toBeVisible()
     expect(screen.getByRole('link', { name: 'Pelajari 食 — makan' })).toBeVisible()
     expect(screen.getByRole('link', { name: 'Pelajari 日 — hari' })).toBeVisible()
+    expect(screen.getAllByRole('link', { name: /^Pelajari / })).toHaveLength(24)
+    expect(screen.getByText('Halaman 1 dari 3 · kanji 1–24 dari 60')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Halaman 3' }))
     expect(screen.getByRole('link', { name: 'Pelajari 八 — delapan' })).toBeVisible()
+    expect(screen.getByRole('button', { name: 'Halaman 3' })).toHaveAttribute('aria-current', 'page')
+    window.sessionStorage.clear()
   })
 
   it('shows added Kanji with linked vocabulary and contextual examples', () => {

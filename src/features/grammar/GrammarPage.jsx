@@ -1,4 +1,5 @@
 import { RotateCcw } from 'lucide-react'
+import PagedList from '../../components/navigation/PagedList'
 import { useState } from 'react'
 import Button from '../../components/ui/Button'
 import ListToolbar from '../../components/ui/ListToolbar'
@@ -46,7 +47,9 @@ export default function GrammarPage() {
       </ListToolbar>
 
       <section aria-label="Daftar pola tata bahasa" className="mt-3">
-        <GrammarList items={results} />
+        <PagedList items={results} label="Halaman tata bahasa" listId="grammar" pageSize={12} resetKey={`${JSON.stringify(filters)}|${order === 'random' ? `random|${seed}` : order}`} unit="pola">
+          {(pageItems) => <GrammarList items={pageItems} />}
+        </PagedList>
       </section>
 
       <Sheet

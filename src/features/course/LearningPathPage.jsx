@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import ProgressBar from '../../components/ui/ProgressBar'
 import HelpTip from '../../components/ui/HelpTip'
 import TopBar from '../../components/ui/TopBar'
+import PagedList from '../../components/navigation/PagedList'
 import { LessonMarker } from './components/LessonStatusBadge'
 import { lessonStatusLabel } from './services/lessonStatusLabel'
 import { getLessonStatus, getRequiredLesson } from './services/courseProgress'
@@ -62,6 +63,7 @@ export default function LearningPathPage() {
   const { completedCount, course, level, nextLesson, progress } = useCourse()
   const total = course.lessons.length
   const context = { lessons: course.lessons, level, nextLessonId: nextLesson?.id, progress }
+  const nextChapterIndex = Math.max(0, course.chapters.findIndex((chapter) => chapter.id === nextLesson?.chapterId))
 
   return (
     <>
@@ -89,23 +91,34 @@ export default function LearningPathPage() {
           )}
         </section>
 
-        <div className="mt-6 space-y-7">
-          {course.chapters.map((chapter, index) => {
-            const done = chapter.lessons.filter((lesson) => progress.lessons[lesson.id]?.completedAt).length
-            return (
-              <section key={chapter.id} aria-labelledby={`chapter-${chapter.id}`}>
-                <div className="mb-2 flex items-baseline justify-between gap-3">
-                  <h2 id={`chapter-${chapter.id}`} className="text-lg font-semibold text-ink">
-                    <span className="text-ink-muted">Bab {index + 1} · </span>{chapter.title}
-                  </h2>
-                  <span className="text-xs font-medium text-ink-muted">{done}/{chapter.lessons.length}</span>
-                </div>
-                <ul className="path-map relative space-y-2">
-                  {chapter.lessons.map((lesson) => <LessonRow key={lesson.id} context={context} lesson={lesson} />)}
-                </ul>
-              </section>
-            )
-          })}
+        <div className="mt-6">
+          <PagedList
+            initialPage={nextChapterIndex + 1}
+            items={course.chapters}
+            label="Pilih bab"
+            listId="learning-path"
+            pageLabel="Bab"
+            pageSize={1}
+            summary={(paged) => `Bab ${paged.page} dari ${paged.pageCount} · geser atau pakai tombol untuk pindah bab`}
+          >
+            {([chapter]) => {
+              const index = course.chapters.indexOf(chapter)
+              const done = chapter.lessons.filter((lesson) => progress.lessons[lesson.id]?.completedAt).length
+              return (
+                <section aria-labelledby={`chapter-${chapter.id}`}>
+                  <div className="mb-2 flex items-baseline justify-between gap-3">
+                    <h2 id={`chapter-${chapter.id}`} className="text-lg font-semibold text-ink">
+                      <span className="text-ink-muted">Bab {index + 1} · </span>{chapter.title}
+                    </h2>
+                    <span className="text-xs font-medium text-ink-muted">{done}/{chapter.lessons.length}</span>
+                  </div>
+                  <ul className="path-map relative space-y-2">
+                    {chapter.lessons.map((lesson) => <LessonRow key={lesson.id} context={context} lesson={lesson} />)}
+                  </ul>
+                </section>
+              )
+            }}
+          </PagedList>
         </div>
       </div>
     </>
