@@ -2,7 +2,7 @@
 
 ## Scope and references
 
-The collection contains 250 beginner study entries. IDs 001–030 retain their original content; IDs 031–100 are append-only additions; IDs 101–250 are Tahap B batches 1–3. Existing progress, favorites, review schedules, and backups continue to refer to the same learning items.
+The collection contains 300 beginner study entries. IDs 001–030 retain their original content; IDs 031–100 are append-only additions; IDs 101–300 are Tahap B batches 1–4. Existing progress, favorites, review schedules, and backups continue to refer to the same learning items.
 
 N5 is an editorial study classification, not a claim that the collection is complete or an official exam syllabus. The [official JLPT FAQ](https://www.jlpt.jp/sp/e/faq/index.html) explains that vocabulary, kanji, and grammar specifications are no longer published.
 
@@ -15,6 +15,7 @@ The [MLC beginner vocabulary reference](https://www.mlcjapanese.co.jp/n5_04_01.h
 | 1 | 101–150 | numbers, counters, time, days | `docs/content-review/vocab-batch-1.md` | approved by Danar 2026-12-05 |
 | 2 | 151–200 | family, food and drink, places and transport | `docs/content-review/vocab-batch-2.md` | approved by Danar 2026-12-05 |
 | 3 | 201–250 | daily verbs | `docs/content-review/vocab-batch-3.md` | approved by Danar 2026-12-05 |
+| 4 | 251–300 | adjectives, body, clothing, everyday things | `docs/content-review/vocab-batch-4.md` | approved by Danar 2026-12-06 |
 
 Batch entries carry two original examples each. Numbers use the reading shown in the entry; irregular readings in time expressions (for example 四時 よじ, 七時 しちじ, 九時 くじ) are noted in the review sheet.
 
@@ -32,4 +33,4 @@ Batch entries carry two original examples each. Numbers use the reading shown in
 
 The static JSON remains the sole vocabulary source for Learn, Library, Flashcards, Mixed Quiz, review-card resolution, and catalog totals. No static vocabulary is copied into IndexedDB.
 
-Validation checks unique IDs and words, ASCII romaji, two examples per batch word that contain the word (verbs: their stem), unchanged IDs 001–100, required fields, example completeness, legacy-content stability, quiz validity, and availability of added entries in Library, Flashcards, and SRS review cards. These automated checks validate data contracts; they do not replace human language review.
+Validation checks unique IDs and words, ASCII romaji, two examples per batch word that contain the word (verbs and i-adjectives: their stem), unchanged IDs 001–100, required fields, example completeness, legacy-content stability, quiz validity, and availability of added entries in Library, Flashcards, and SRS review cards. These automated checks validate data contracts; they do not replace human language review.

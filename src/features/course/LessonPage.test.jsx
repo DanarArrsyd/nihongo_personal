@@ -53,7 +53,7 @@ describe('Jalur Belajar', () => {
   it('lists chapters with the next lesson highlighted', () => {
     renderWithCourse('/learn/path')
     expect(screen.getByRole('heading', { name: 'Jalur Belajar', level: 1 })).toBeInTheDocument()
-    expect(screen.getByRole('region', { name: 'Ringkasan jalur' })).toHaveTextContent('0 dari 59 pelajaran selesai')
+    expect(screen.getByRole('region', { name: 'Ringkasan jalur' })).toHaveTextContent('0 dari 64 pelajaran selesai')
     expect(screen.getByRole('link', { name: /Lanjutkan Pelajaran 1/ })).toHaveAttribute('href', '/learn/path/hiragana-01')
     expect(screen.getByRole('link', { name: /^Pelajaran 1: Hiragana · Vokal, Berikutnya$/ })).toBeInTheDocument()
   })

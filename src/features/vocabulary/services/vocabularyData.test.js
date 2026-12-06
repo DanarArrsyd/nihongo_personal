@@ -10,8 +10,9 @@ import {
 // Hash of ids 001-100 before Tahap B; additions must never change them.
 const LEGACY_100_HASH = '2a1ba7edf33ff6dd6bca379ea25a0d0cbf795fd34fbd000c2b88735d61c12648'
 
-// Examples may conjugate verbs, so they must contain the verb stem rather than the dictionary form.
+// Examples may conjugate verbs and i-adjectives, so they must contain the stem rather than the dictionary form.
 function expectExampleUsesWord(item, sentence) {
+  if (item.type === 'adjective') return expect(sentence).toContain(item.word.slice(0, -1))
   if (item.type !== 'verb') return expect(sentence).toContain(item.word)
   if (item.word === 'する') return expect(sentence).toMatch(/し(ます|まし|て|た|ない)|する/u)
   const stem = item.word.endsWith('する') ? item.word.slice(0, -2) : item.word.slice(0, -1)
@@ -25,12 +26,12 @@ describe('vocabulary data service', () => {
       .toBe('5631cd7e572ba68b5f2e22554439a72c91b630a65921d2fb44d1f356cf2c9d8c')
   })
 
-  it('provides 250 complete, uniquely identified N5 entries', () => {
+  it('provides 300 complete, uniquely identified N5 entries', () => {
     const items = getVocabulary()
 
-    expect(items).toHaveLength(250)
-    expect(new Set(items.map((item) => item.id)).size).toBe(250)
-    expect(new Set(items.map((item) => item.word)).size).toBe(250)
+    expect(items).toHaveLength(300)
+    expect(new Set(items.map((item) => item.id)).size).toBe(300)
+    expect(new Set(items.map((item) => item.word)).size).toBe(300)
     for (const item of items) {
       for (const field of ['word', 'reading', 'romaji', 'meaning', 'type']) {
         expect(item[field].trim().length).toBeGreaterThan(0)
@@ -101,7 +102,7 @@ describe('vocabulary data service', () => {
       () => 'new',
     )
 
-    expect(results).toHaveLength(16)
+    expect(results).toHaveLength(41)
     expect(results.every((item) => item.type === 'adjective')).toBe(true)
   })
 
