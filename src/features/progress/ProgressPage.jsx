@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { BookOpenCheck, ChevronRight, Compass, Flame, RotateCcw, ShieldCheck, TimerReset, Type } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
@@ -11,6 +12,7 @@ import StudyHistory from './components/StudyHistory.jsx'
 import WeeklyStudyChart from './components/WeeklyStudyChart.jsx'
 import useOnboarding from '../onboarding/useOnboarding.js'
 import DisplaySettings from '../preferences/components/DisplaySettings.jsx'
+import { useResetHints } from '../hints/useHint.js'
 import ChapterStamps from '../course/components/ChapterStamps.jsx'
 import useProgressAnalytics from './useProgressAnalytics.js'
 
@@ -36,6 +38,8 @@ function ErrorState({ onRetry }) {
 export default function ProgressPage({ useAnalytics = useProgressAnalytics }) {
   const { analytics, retry, status } = useAnalytics()
   const { startTour } = useOnboarding()
+  const resetHints = useResetHints()
+  const [hintsReset, setHintsReset] = useState(false)
 
   if (status === 'loading') {
     return <div className="page-frame"><LoadingState label="Memuat progress belajar" /></div>
@@ -154,7 +158,7 @@ export default function ProgressPage({ useAnalytics = useProgressAnalytics }) {
         </Link>
       </section>
 
-      <section aria-labelledby="guide-heading" className="mt-3 flex flex-col gap-4 rounded-3xl border border-border bg-surface p-5 sm:flex-row sm:items-center sm:p-6">
+      <section aria-labelledby="guide-heading" className="mt-3 flex flex-col gap-4 rounded-3xl border border-border bg-surface p-5 sm:flex-row sm:flex-wrap sm:items-center sm:p-6">
         <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-paper-deep text-blue-muted">
           <Compass aria-hidden="true" size={22} />
         </span>
@@ -162,6 +166,16 @@ export default function ProgressPage({ useAnalytics = useProgressAnalytics }) {
           <h2 id="guide-heading" className="text-lg font-semibold tracking-[-0.02em] text-ink">Panduan aplikasi</h2>
           <p className="mt-0.5 text-sm leading-6 text-ink-muted">Lihat lagi letak menu utama dan fungsinya.</p>
         </div>
+        <div className="flex flex-col gap-2 sm:flex-row">
+        {resetHints ? (
+          <button
+            type="button"
+            onClick={() => { resetHints(); setHintsReset(true) }}
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border border-border bg-surface px-4 text-sm font-semibold text-ink transition-colors hover:bg-paper-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            Tampilkan lagi petunjuk geser
+          </button>
+        ) : null}
         <button
           type="button"
           onClick={startTour}
@@ -169,6 +183,10 @@ export default function ProgressPage({ useAnalytics = useProgressAnalytics }) {
         >
           Ulangi panduan
         </button>
+        </div>
+        <p role="status" className={hintsReset ? 'text-sm text-[#3F5137] sm:basis-full' : 'sr-only'}>
+          {hintsReset ? 'Petunjuk geser akan muncul lagi di flashcard, detail, dan daftar.' : ''}
+        </p>
       </section>
 
       <section aria-labelledby="display-heading" className="mt-3 rounded-3xl border border-border bg-surface p-5 sm:p-6">

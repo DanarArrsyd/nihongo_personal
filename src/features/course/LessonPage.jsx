@@ -9,6 +9,8 @@ import DetailNotFound from '../learn/components/DetailNotFound'
 import useQuizPersistence from '../persistence/useQuizPersistence.js'
 import QuizSession from '../quiz/QuizSession'
 import LessonItemCard from './components/LessonItemCard'
+import SwipeHint from '../hints/components/SwipeHint'
+import { HINT_IDS } from '../hints/services/hints'
 import { getRequiredLesson, isLessonUnlocked, isPassingScore, PASS_SCORE } from './services/courseProgress'
 import { getLessonItems } from './services/lessonItems'
 import { createLessonQuiz } from './services/lessonQuiz'
@@ -50,6 +52,7 @@ function StudyStep({ items, lesson, onStartQuiz }) {
         <h1 className="sr-only">{lesson.title}</h1>
         <StepIndicator step={0} />
         <p className="mt-3 text-sm text-ink-muted">Item {index + 1} dari {items.length} · geser atau pakai tombol untuk pindah</p>
+        <SwipeHint id={HINT_IDS.swipeItems} className="mt-3" text="Geser kartu ke kiri atau kanan untuk pindah item." />
         <div {...handlers} className="mt-3 touch-pan-y">
           <LessonItemCard key={item.id} item={item} />
         </div>

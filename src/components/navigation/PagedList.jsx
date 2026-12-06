@@ -3,6 +3,8 @@ import useReducedMotion from '../../hooks/useReducedMotion'
 import usePagedList from '../../hooks/usePagedList'
 import useSwipeGesture from '../../hooks/useSwipeGesture'
 import ListPager from './ListPager'
+import SwipeHint from '../../features/hints/components/SwipeHint'
+import { HINT_IDS } from '../../features/hints/services/hints'
 
 const SWIPE_DIRECTIONS = ['left', 'right']
 
@@ -46,6 +48,9 @@ export default function PagedList({ children, initialPage, items, label, listId,
 
   return (
     <>
+      {paged.pageCount > 1 ? (
+        <SwipeHint id={HINT_IDS.swipePages} className="mb-3" text="Geser daftar ke kiri atau kanan untuk pindah halaman." />
+      ) : null}
       <div ref={regionRef} tabIndex={-1} className="touch-pan-y outline-none" {...handlers}>
         {children(paged.pageItems)}
       </div>

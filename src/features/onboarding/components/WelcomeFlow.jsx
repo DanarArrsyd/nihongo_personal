@@ -70,6 +70,7 @@ export default function WelcomeFlow({ onFinish, onSkip }) {
   return (
     <Sheet
       open
+      showDragHint={false}
       onClose={onSkip}
       closeLabel="Lewati panduan"
       title={titles[step]}

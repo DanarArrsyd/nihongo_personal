@@ -1,4 +1,6 @@
 import { X } from 'lucide-react'
+import SwipeHint from '../../features/hints/components/SwipeHint'
+import { HINT_IDS } from '../../features/hints/services/hints'
 import { useEffect, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import useSwipeGesture from '../../hooks/useSwipeGesture'
@@ -17,7 +19,7 @@ function getFocusableElements(container) {
  * Closes on Escape, backdrop click, the close button, or (touch only) dragging the handle or header down.
  * Returns focus to the trigger.
  */
-export default function Sheet({ children, closeLabel = 'Tutup', description, footer = null, onClose, open, title }) {
+export default function Sheet({ children, closeLabel = 'Tutup', description, footer = null, onClose, open, showDragHint = true, title }) {
   const panelRef = useRef(null)
   const onCloseRef = useRef(onClose)
   const titleId = useId()
@@ -125,7 +127,10 @@ export default function Sheet({ children, closeLabel = 'Tutup', description, foo
           </button>
         </div>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5">{children}</div>
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-5">
+          {showDragHint ? <SwipeHint id={HINT_IDS.sheetDrag} direction="down" className="mb-3 sm:hidden" text="Tarik bagian atas panel ini ke bawah untuk menutupnya." /> : null}
+          {children}
+        </div>
         {footer ? <div className="border-t border-border/70 px-5 py-4">{footer}</div> : null}
       </div>
       </div>
