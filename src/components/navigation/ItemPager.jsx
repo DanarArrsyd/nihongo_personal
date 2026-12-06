@@ -1,5 +1,7 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import SwipeHint from '../../features/hints/components/SwipeHint'
+import { HINT_IDS } from '../../features/hints/services/hints'
 
 const linkClassName =
   'flex min-h-14 min-w-0 flex-1 items-center gap-2 rounded-2xl border border-border bg-surface px-3 text-sm text-ink transition-[background-color,transform] hover:bg-paper-deep active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
@@ -38,6 +40,7 @@ function PagerLink({ direction, item }) {
 export default function ItemPager({ label = 'Navigasi materi', next, position, previous, total }) {
   return (
     <nav aria-label={label} className="mt-8">
+      <SwipeHint id={HINT_IDS.swipeItems} className="mb-3" text="Geser halaman ke kiri atau kanan untuk pindah ke item berikutnya." />
       <p className="mb-2 text-center text-xs font-medium text-ink-muted">
         {position} dari {total}
         <span className="hidden [@media(pointer:coarse)]:inline"> · geser untuk pindah</span>

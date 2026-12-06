@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useReducer, useRef } from 'react'
 
-import { Check, Eye } from 'lucide-react'
+import { Check, CircleHelp, Eye } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import FocusSessionLayout from '../../components/session/FocusSessionLayout.jsx'
 import Button from '../../components/ui/Button.jsx'
@@ -8,6 +8,9 @@ import FlashcardResults from './components/FlashcardResults.jsx'
 import FlashcardUnavailable from './components/FlashcardUnavailable.jsx'
 import RatingControls from './components/RatingControls.jsx'
 import SwipeableStudyCard from './components/SwipeableStudyCard.jsx'
+import FlashcardCoach from '../hints/components/FlashcardCoach.jsx'
+import { HINT_IDS } from '../hints/services/hints.js'
+import useHint from '../hints/useHint.js'
 import { createFlashcardResponse } from './services/flashcardResponse.js'
 import {
   createFlashcardState,
@@ -100,6 +103,9 @@ export default function FlashcardSession({
   )
   const answerHeadingRef = useRef(null)
   const cardHeadingRef = useRef(null)
+  const coach = useHint(HINT_IDS.flashcardSwipe)
+  const coachOpenRef = useRef(false)
+  useEffect(() => { coachOpenRef.current = coach.show }, [coach.show])
   const focusIntentRef = useRef(autoFocus ? 'card' : null)
   const nowRef = useRef(now)
   const onRestartRef = useRef(onRestart)
@@ -200,7 +206,7 @@ export default function FlashcardSession({
 
   useEffect(() => {
     function handleKeyDown(event) {
-      if (isShortcutBlockedTarget(event.target)) return
+      if (coachOpenRef.current || isShortcutBlockedTarget(event.target)) return
 
       if (event.code === 'Space' || event.key === ' ') {
         if (revealCurrentCard()) event.preventDefault()
@@ -265,6 +271,16 @@ export default function FlashcardSession({
   return (
     <FocusSessionLayout
       {...layoutProps}
+      headerAction={(
+        <button
+          type="button"
+          onClick={coach.replay}
+          aria-label="Cara pakai flashcard"
+          className="grid size-11 place-items-center rounded-xl text-ink-muted transition-colors hover:bg-paper-deep hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          <CircleHelp aria-hidden="true" size={20} />
+        </button>
+      )}
       confirmExit={state.responses.length > 0}
       progress={{ current: progress.current, total: progress.total, label: 'Kemajuan sesi flashcard' }}
       footer={state.revealed ? (
@@ -293,6 +309,7 @@ export default function FlashcardSession({
           revealed={state.revealed}
         />
       </section>
+      {coach.show ? <FlashcardCoach onClose={coach.dismiss} /> : null}
     </FocusSessionLayout>
   )
 }
