@@ -1,6 +1,6 @@
 # Review: Kosakata batch 4 (n5-vocab-251 … n5-vocab-300)
 
-Tema: kata sifat (25 kata sifat-i, 12 kata sifat-na) dan kata benda sehari-hari (tubuh, pakaian, barang). Status: **menunggu review Danar**.
+Tema: kata sifat (25 kata sifat-i, 12 kata sifat-na) dan kata benda sehari-hari (tubuh, pakaian, barang). Status: **disetujui Danar 2026-12-06**.
 
 Cara review: cek bacaan, arti, dan dua contoh tiap kata. Tulis koreksi langsung di bawah kata itu atau kirim lewat chat. Baris bertanda **ragu** perlu dilihat lebih teliti.
 
