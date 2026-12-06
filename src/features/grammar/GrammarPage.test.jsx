@@ -40,7 +40,8 @@ describe('Grammar learning', () => {
     fireEvent.click(screen.getByRole('radio', { name: 'N5' }))
     expect(screen.getByRole('button', { name: 'Filter, 1 aktif' })).toBeInTheDocument()
 
-    expect(screen.getAllByRole('link', { name: /^Pelajari / })).toHaveLength(30)
+    expect(screen.getAllByRole('link', { name: /^Pelajari / })).toHaveLength(12)
+    expect(screen.getByText('Halaman 1 dari 3 · pola 1–12 dari 30')).toBeInTheDocument()
   })
 
   it('shows Grammar details, examples, and related links', () => {

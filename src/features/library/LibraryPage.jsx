@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import PagedList from '../../components/navigation/PagedList'
 import { useSearchParams } from 'react-router-dom'
 
 import EmptyState from '../../components/feedback/EmptyState'
@@ -71,11 +72,15 @@ export default function LibraryPage({ useFavorites = useLibraryFavorites }) {
 
       <section aria-label="Hasil pustaka" className="mt-3 min-w-0">
         {results.length > 0 ? (
-          <LibraryResults
-            favoriteKeys={favoriteKeys}
-            items={results}
-            onToggleFavorite={toggleFavorite}
-          />
+          <PagedList items={results} label="Halaman pustaka" listId="library" resetKey={JSON.stringify(filters)} unit="referensi">
+            {(pageItems) => (
+              <LibraryResults
+                favoriteKeys={favoriteKeys}
+                items={pageItems}
+                onToggleFavorite={toggleFavorite}
+              />
+            )}
+          </PagedList>
         ) : (
           <Card>
             <EmptyState

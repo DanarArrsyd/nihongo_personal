@@ -17,7 +17,7 @@ export default function ListToolbar({
   searchLabel,
 }) {
   return (
-    <div className="sticky top-0 z-20 border-b border-border/70 bg-paper/92 pt-3 pb-2.5 backdrop-blur-md">
+    <div data-sticky-header className="sticky top-0 z-20 border-b border-border/70 bg-paper/92 pt-3 pb-2.5 backdrop-blur-md">
       <div className="flex items-center gap-2">
         <SearchField label={searchLabel} onChange={onQueryChange} placeholder={placeholder} value={query} />
         {onOpenFilters ? (

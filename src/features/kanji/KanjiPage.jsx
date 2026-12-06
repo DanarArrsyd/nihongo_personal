@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import PagedList from '../../components/navigation/PagedList'
 import EmptyState from '../../components/feedback/EmptyState'
 import Button from '../../components/ui/Button'
 import Card from '../../components/ui/Card'
@@ -38,7 +39,9 @@ export default function KanjiPage() {
 
       <section aria-label="Koleksi kanji" className="mt-3">
         {results.length > 0 ? (
-          <KanjiGrid items={results} />
+          <PagedList items={results} label="Halaman kanji" listId="kanji" pageSize={24} resetKey={`${query}|${order === 'random' ? `random|${seed}` : order}`} unit="kanji">
+            {(pageItems) => <KanjiGrid items={pageItems} />}
+          </PagedList>
         ) : (
           <Card>
             <EmptyState

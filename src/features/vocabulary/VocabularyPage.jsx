@@ -1,4 +1,5 @@
 import { RotateCcw } from 'lucide-react'
+import PagedList from '../../components/navigation/PagedList'
 import { useState } from 'react'
 import EmptyState from '../../components/feedback/EmptyState'
 import Button from '../../components/ui/Button'
@@ -57,7 +58,15 @@ export default function VocabularyPage() {
 
       <section aria-label="Daftar kosakata" className="mt-3">
         {results.length > 0 ? (
-          <VocabularyList items={results} getStatus={getStatus} isFavorite={isFavorite} />
+          <PagedList
+            items={results}
+            label="Halaman kosakata"
+            listId="vocabulary"
+            resetKey={`${JSON.stringify(filters)}|${order === 'random' ? `random|${seed}` : order}`}
+            unit="kata"
+          >
+            {(pageItems) => <VocabularyList items={pageItems} getStatus={getStatus} isFavorite={isFavorite} />}
+          </PagedList>
         ) : (
           <Card>
             <EmptyState
