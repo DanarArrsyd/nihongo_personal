@@ -117,6 +117,13 @@ export default function ProgressPage({ useAnalytics = useProgressAnalytics }) {
           title="Akurasi latihan"
         >
           <AccuracyPanel embedded quizAccuracy={analytics.quizAccuracy} reviewAccuracy={analytics.reviewAccuracy} />
+          <Link
+            to="/practice/mistakes"
+            viewTransition
+            className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl text-sm font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            Lihat jawaban yang salah di Buku Kesalahan <ChevronRight aria-hidden="true" size={16} />
+          </Link>
         </CollapsibleSection>
         <CollapsibleSection
           headingId="history-heading"
