@@ -15,22 +15,22 @@ import {
 describe('course catalogue', () => {
   const course = getCourse()
 
-  it('builds 59 lessons with stable, unique ids', () => {
-    expect(course.lessons).toHaveLength(59)
-    expect(new Set(course.lessons.map((lesson) => lesson.id)).size).toBe(59)
+  it('builds 64 lessons with stable, unique ids', () => {
+    expect(course.lessons).toHaveLength(64)
+    expect(new Set(course.lessons.map((lesson) => lesson.id)).size).toBe(64)
     expect(course.lessons[0]).toMatchObject({ id: 'hiragana-01', module: 'kana', script: 'hiragana', number: 1 })
     expect(course.lessons[14]).toMatchObject({ id: 'n5-01-vocabulary', number: 15 })
     expect(course.chapters.map((chapter) => chapter.id).slice(0, 3)).toEqual(['hiragana', 'katakana', 'n5-01'])
     expect(course.lessons[44]).toMatchObject({ id: 'n5-11-vocabulary', number: 45 })
-    expect(course.chapters.at(-1).lessons.map((lesson) => lesson.id)).toEqual(['n5-25-vocabulary'])
+    expect(course.chapters.at(-1).lessons.map((lesson) => lesson.id)).toEqual(['n5-30-vocabulary'])
   })
 
   it('uses every item exactly once per module', () => {
     const ids = (module) => course.lessons.filter((lesson) => lesson.module === module && lesson.script !== 'katakana').flatMap((lesson) => lesson.itemIds)
-    expect(ids('vocabulary')).toHaveLength(250)
+    expect(ids('vocabulary')).toHaveLength(300)
     expect(ids('kanji')).toHaveLength(60)
     expect(ids('grammar')).toHaveLength(30)
-    expect(new Set(ids('vocabulary')).size).toBe(250)
+    expect(new Set(ids('vocabulary')).size).toBe(300)
     expect(ids('kana')).toHaveLength(104)
   })
 

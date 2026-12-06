@@ -4568,5 +4568,1055 @@
         "meaning": "Kalau tidak mengerti, silakan bertanya."
       }
     ]
+  },
+  {
+    "id": "n5-vocab-251",
+    "word": "多い",
+    "reading": "おおい",
+    "romaji": "ooi",
+    "meaning": "banyak",
+    "type": "adjective",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "この町は人が多いです。",
+        "reading": "このまちはひとがおおいです。",
+        "meaning": "Kota ini banyak orangnya."
+      },
+      {
+        "japanese": "今日は宿題が多かったです。",
+        "reading": "きょうはしゅくだいがおおかったです。",
+        "meaning": "Hari ini PR-nya banyak."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-252",
+    "word": "少ない",
+    "reading": "すくない",
+    "romaji": "sukunai",
+    "meaning": "sedikit",
+    "type": "adjective",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "この公園は人が少ないです。",
+        "reading": "このこうえんはひとがすくないです。",
+        "meaning": "Di taman ini orangnya sedikit."
+      },
+      {
+        "japanese": "今月はお金が少ないです。",
+        "reading": "こんげつはおかねがすくないです。",
+        "meaning": "Bulan ini uang saya sedikit."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-253",
+    "word": "早い",
+    "reading": "はやい",
+    "romaji": "hayai",
+    "meaning": "awal; pagi (waktu)",
+    "type": "adjective",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "父は朝が早いです。",
+        "reading": "ちちはあさがはやいです。",
+        "meaning": "Ayah saya selalu bangun pagi."
+      },
+      {
+        "japanese": "早い時間に家を出ました。",
+        "reading": "はやいじかんにいえをでました。",
+        "meaning": "Saya keluar rumah pagi-pagi."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-254",
+    "word": "遅い",
+    "reading": "おそい",
+    "romaji": "osoi",
+    "meaning": "lambat; larut",
+    "type": "adjective",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "このバスは遅いです。",
+        "reading": "このバスはおそいです。",
+        "meaning": "Bus ini lambat."
+      },
+      {
+        "japanese": "昨日は遅く帰りました。",
+        "reading": "きのうはおそくかえりました。",
+        "meaning": "Kemarin saya pulang larut."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-255",
+    "word": "近い",
+    "reading": "ちかい",
+    "romaji": "chikai",
+    "meaning": "dekat",
+    "type": "adjective",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "駅は家から近いです。",
+        "reading": "えきはいえからちかいです。",
+        "meaning": "Stasiun dekat dari rumah."
+      },
+      {
+        "japanese": "学校は近くないです。",
+        "reading": "がっこうはちかくないです。",
+        "meaning": "Sekolahnya tidak dekat."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-256",
+    "word": "遠い",
+    "reading": "とおい",
+    "romaji": "tooi",
+    "meaning": "jauh",
+    "type": "adjective",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "大学は家から遠いです。",
+        "reading": "だいがくはいえからとおいです。",
+        "meaning": "Universitas jauh dari rumah."
+      },
+      {
+        "japanese": "遠い国へ行きたいです。",
+        "reading": "とおいくにへいきたいです。",
+        "meaning": "Saya ingin pergi ke negara yang jauh."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-257",
+    "word": "広い",
+    "reading": "ひろい",
+    "romaji": "hiroi",
+    "meaning": "luas",
+    "type": "adjective",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "この部屋は広いです。",
+        "reading": "このへやはひろいです。",
+        "meaning": "Kamar ini luas."
+      },
+      {
+        "japanese": "広い公園で遊びました。",
+        "reading": "ひろいこうえんであそびました。",
+        "meaning": "Saya bermain di taman yang luas."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-258",
+    "word": "狭い",
+    "reading": "せまい",
+    "romaji": "semai",
+    "meaning": "sempit",
+    "type": "adjective",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "私の部屋は狭いです。",
+        "reading": "わたしのへやはせまいです。",
+        "meaning": "Kamar saya sempit."
+      },
+      {
+        "japanese": "この道は狭くて、危ないです。",
+        "reading": "このみちはせまくて、あぶないです。",
+        "meaning": "Jalan ini sempit dan berbahaya."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-259",
+    "word": "重い",
+    "reading": "おもい",
+    "romaji": "omoi",
+    "meaning": "berat",
+    "type": "adjective",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "このかばんは重いです。",
+        "reading": "このかばんはおもいです。",
+        "meaning": "Tas ini berat."
+      },
+      {
+        "japanese": "重い荷物を持ちました。",
+        "reading": "おもいにもつをもちました。",
+        "meaning": "Saya membawa barang yang berat."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-260",
+    "word": "軽い",
+    "reading": "かるい",
+    "romaji": "karui",
+    "meaning": "ringan",
+    "type": "adjective",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "この自転車は軽いです。",
+        "reading": "このじてんしゃはかるいです。",
+        "meaning": "Sepeda ini ringan."
+      },
+      {
+        "japanese": "軽い朝ご飯を食べました。",
+        "reading": "かるいあさごはんをたべました。",
+        "meaning": "Saya sarapan yang ringan."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-261",
+    "word": "暖かい",
+    "reading": "あたたかい",
+    "romaji": "atatakai",
+    "meaning": "hangat (udara, cuaca)",
+    "type": "adjective",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "今日は暖かいですね。",
+        "reading": "きょうはあたたかいですね。",
+        "meaning": "Hari ini hangat, ya."
+      },
+      {
+        "japanese": "春は暖かくなります。",
+        "reading": "はるはあたたかくなります。",
+        "meaning": "Saat musim semi udaranya jadi hangat."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-262",
+    "word": "涼しい",
+    "reading": "すずしい",
+    "romaji": "suzushii",
+    "meaning": "sejuk",
+    "type": "adjective",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "夜は涼しいです。",
+        "reading": "よるはすずしいです。",
+        "meaning": "Malam hari sejuk."
+      },
+      {
+        "japanese": "山の上は涼しかったです。",
+        "reading": "やまのうえはすずしかったです。",
+        "meaning": "Di atas gunung terasa sejuk."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-263",
+    "word": "冷たい",
+    "reading": "つめたい",
+    "romaji": "tsumetai",
+    "meaning": "dingin (benda, saat disentuh)",
+    "type": "adjective",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "冷たい水を飲みます。",
+        "reading": "つめたいみずをのみます。",
+        "meaning": "Saya minum air dingin."
+      },
+      {
+        "japanese": "雪は冷たいです。",
+        "reading": "ゆきはつめたいです。",
+        "meaning": "Salju itu dingin."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-264",
+    "word": "熱い",
+    "reading": "あつい",
+    "romaji": "atsui",
+    "meaning": "panas (benda, makanan, minuman)",
+    "type": "adjective",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "このお茶は熱いです。",
+        "reading": "このおちゃはあついです。",
+        "meaning": "Teh ini panas."
+      },
+      {
+        "japanese": "熱いスープを飲みました。",
+        "reading": "あついスープをのみました。",
+        "meaning": "Saya minum sup panas."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-265",
+    "word": "甘い",
+    "reading": "あまい",
+    "romaji": "amai",
+    "meaning": "manis",
+    "type": "adjective",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "このお菓子は甘いです。",
+        "reading": "このおかしはあまいです。",
+        "meaning": "Kue ini manis."
+      },
+      {
+        "japanese": "甘いコーヒーが好きです。",
+        "reading": "あまいコーヒーがすきです。",
+        "meaning": "Saya suka kopi manis."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-266",
+    "word": "辛い",
+    "reading": "からい",
+    "romaji": "karai",
+    "meaning": "pedas",
+    "type": "adjective",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "このカレーは辛いです。",
+        "reading": "このカレーはからいです。",
+        "meaning": "Kari ini pedas."
+      },
+      {
+        "japanese": "辛い料理は食べません。",
+        "reading": "からいりょうりはたべません。",
+        "meaning": "Saya tidak makan masakan pedas."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-267",
+    "word": "楽しい",
+    "reading": "たのしい",
+    "romaji": "tanoshii",
+    "meaning": "menyenangkan",
+    "type": "adjective",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "日本語の勉強は楽しいです。",
+        "reading": "にほんごのべんきょうはたのしいです。",
+        "meaning": "Belajar bahasa Jepang itu menyenangkan."
+      },
+      {
+        "japanese": "昨日のパーティーは楽しかったです。",
+        "reading": "きのうのパーティーはたのしかったです。",
+        "meaning": "Pesta kemarin menyenangkan."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-268",
+    "word": "面白い",
+    "reading": "おもしろい",
+    "romaji": "omoshiroi",
+    "meaning": "menarik; seru; lucu",
+    "type": "adjective",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "この本は面白いです。",
+        "reading": "このほんはおもしろいです。",
+        "meaning": "Buku ini menarik."
+      },
+      {
+        "japanese": "面白い映画を見ました。",
+        "reading": "おもしろいえいがをみました。",
+        "meaning": "Saya menonton film yang seru."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-269",
+    "word": "難しい",
+    "reading": "むずかしい",
+    "romaji": "muzukashii",
+    "meaning": "sulit",
+    "type": "adjective",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "漢字は難しいです。",
+        "reading": "かんじはむずかしいです。",
+        "meaning": "Kanji itu sulit."
+      },
+      {
+        "japanese": "昨日のテストは難しかったです。",
+        "reading": "きのうのテストはむずかしかったです。",
+        "meaning": "Ujian kemarin sulit."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-270",
+    "word": "易しい",
+    "reading": "やさしい",
+    "romaji": "yasashii",
+    "meaning": "mudah",
+    "type": "adjective",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "この問題は易しいです。",
+        "reading": "このもんだいはやさしいです。",
+        "meaning": "Soal ini mudah."
+      },
+      {
+        "japanese": "易しい日本語で話してください。",
+        "reading": "やさしいにほんごではなしてください。",
+        "meaning": "Tolong bicara dengan bahasa Jepang yang mudah."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-271",
+    "word": "痛い",
+    "reading": "いたい",
+    "romaji": "itai",
+    "meaning": "sakit (nyeri)",
+    "type": "adjective",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "頭が痛いです。",
+        "reading": "あたまがいたいです。",
+        "meaning": "Kepala saya sakit."
+      },
+      {
+        "japanese": "昨日から歯が痛いです。",
+        "reading": "きのうからはがいたいです。",
+        "meaning": "Gigi saya sakit sejak kemarin."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-272",
+    "word": "若い",
+    "reading": "わかい",
+    "romaji": "wakai",
+    "meaning": "muda",
+    "type": "adjective",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "先生はとても若いです。",
+        "reading": "せんせいはとてもわかいです。",
+        "meaning": "Gurunya masih sangat muda."
+      },
+      {
+        "japanese": "若い人が多いです。",
+        "reading": "わかいひとがおおいです。",
+        "meaning": "Banyak orang muda."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-273",
+    "word": "明るい",
+    "reading": "あかるい",
+    "romaji": "akarui",
+    "meaning": "terang; ceria",
+    "type": "adjective",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "この部屋は明るいです。",
+        "reading": "このへやはあかるいです。",
+        "meaning": "Kamar ini terang."
+      },
+      {
+        "japanese": "妹は明るい人です。",
+        "reading": "いもうとはあかるいひとです。",
+        "meaning": "Adik perempuan saya orang yang ceria."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-274",
+    "word": "暗い",
+    "reading": "くらい",
+    "romaji": "kurai",
+    "meaning": "gelap",
+    "type": "adjective",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "外はもう暗いです。",
+        "reading": "そとはもうくらいです。",
+        "meaning": "Di luar sudah gelap."
+      },
+      {
+        "japanese": "暗い道は危ないです。",
+        "reading": "くらいみちはあぶないです。",
+        "meaning": "Jalan yang gelap itu berbahaya."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-275",
+    "word": "悪い",
+    "reading": "わるい",
+    "romaji": "warui",
+    "meaning": "buruk; jelek",
+    "type": "adjective",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "今日は天気が悪いです。",
+        "reading": "きょうはてんきがわるいです。",
+        "meaning": "Hari ini cuacanya buruk."
+      },
+      {
+        "japanese": "体に悪い食べ物です。",
+        "reading": "からだにわるいたべものです。",
+        "meaning": "Ini makanan yang tidak baik untuk tubuh."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-276",
+    "word": "嫌い",
+    "reading": "きらい",
+    "romaji": "kirai",
+    "meaning": "tidak suka; benci",
+    "type": "adjectival noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "私は魚が嫌いです。",
+        "reading": "わたしはさかながきらいです。",
+        "meaning": "Saya tidak suka ikan."
+      },
+      {
+        "japanese": "嫌いな食べ物はありますか。",
+        "reading": "きらいなたべものはありますか。",
+        "meaning": "Ada makanan yang tidak kamu suka?"
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-277",
+    "word": "上手",
+    "reading": "じょうず",
+    "romaji": "jouzu",
+    "meaning": "pandai; mahir",
+    "type": "adjectival noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "田中さんは歌が上手です。",
+        "reading": "たなかさんはうたがじょうずです。",
+        "meaning": "Tanaka-san pandai bernyanyi."
+      },
+      {
+        "japanese": "日本語が上手になりました。",
+        "reading": "にほんごがじょうずになりました。",
+        "meaning": "Bahasa Jepangnya sudah makin lancar."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-278",
+    "word": "下手",
+    "reading": "へた",
+    "romaji": "heta",
+    "meaning": "tidak pandai; kurang mahir",
+    "type": "adjectival noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "私は絵が下手です。",
+        "reading": "わたしはえがへたです。",
+        "meaning": "Saya tidak pandai menggambar."
+      },
+      {
+        "japanese": "弟はテニスが下手です。",
+        "reading": "おとうとはテニスがへたです。",
+        "meaning": "Adik laki-laki saya kurang pandai bermain tenis."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-279",
+    "word": "有名",
+    "reading": "ゆうめい",
+    "romaji": "yuumei",
+    "meaning": "terkenal",
+    "type": "adjectival noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "この店はとても有名です。",
+        "reading": "このみせはとてもゆうめいです。",
+        "meaning": "Toko ini sangat terkenal."
+      },
+      {
+        "japanese": "富士山は有名な山です。",
+        "reading": "ふじさんはゆうめいなやまです。",
+        "meaning": "Gunung Fuji adalah gunung yang terkenal."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-280",
+    "word": "親切",
+    "reading": "しんせつ",
+    "romaji": "shinsetsu",
+    "meaning": "ramah; baik hati",
+    "type": "adjectival noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "駅の人はとても親切でした。",
+        "reading": "えきのひとはとてもしんせつでした。",
+        "meaning": "Petugas stasiun sangat ramah."
+      },
+      {
+        "japanese": "親切な先生です。",
+        "reading": "しんせつなせんせいです。",
+        "meaning": "Dia guru yang baik hati."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-281",
+    "word": "大丈夫",
+    "reading": "だいじょうぶ",
+    "romaji": "daijoubu",
+    "meaning": "tidak apa-apa; baik-baik saja",
+    "type": "adjectival noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "大丈夫ですか。",
+        "reading": "だいじょうぶですか。",
+        "meaning": "Kamu tidak apa-apa?"
+      },
+      {
+        "japanese": "明日の時間は大丈夫です。",
+        "reading": "あしたのじかんはだいじょうぶです。",
+        "meaning": "Besok waktunya tidak masalah."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-282",
+    "word": "大切",
+    "reading": "たいせつ",
+    "romaji": "taisetsu",
+    "meaning": "penting; berharga",
+    "type": "adjectival noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "家族は大切です。",
+        "reading": "かぞくはたいせつです。",
+        "meaning": "Keluarga itu penting."
+      },
+      {
+        "japanese": "これは大切な本です。",
+        "reading": "これはたいせつなほんです。",
+        "meaning": "Ini buku yang berharga."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-283",
+    "word": "簡単",
+    "reading": "かんたん",
+    "romaji": "kantan",
+    "meaning": "mudah; sederhana",
+    "type": "adjectival noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "このテストは簡単でした。",
+        "reading": "このテストはかんたんでした。",
+        "meaning": "Ujian ini mudah."
+      },
+      {
+        "japanese": "簡単な料理を作ります。",
+        "reading": "かんたんなりょうりをつくります。",
+        "meaning": "Saya membuat masakan sederhana."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-284",
+    "word": "暇",
+    "reading": "ひま",
+    "romaji": "hima",
+    "meaning": "senggang; luang",
+    "type": "adjectival noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "今日は暇です。",
+        "reading": "きょうはひまです。",
+        "meaning": "Hari ini saya senggang."
+      },
+      {
+        "japanese": "暇な時、本を読みます。",
+        "reading": "ひまなとき、ほんをよみます。",
+        "meaning": "Saat senggang, saya membaca buku."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-285",
+    "word": "にぎやか",
+    "reading": "にぎやか",
+    "romaji": "nigiyaka",
+    "meaning": "ramai; meriah",
+    "type": "adjectival noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "駅の前はにぎやかです。",
+        "reading": "えきのまえはにぎやかです。",
+        "meaning": "Depan stasiun ramai."
+      },
+      {
+        "japanese": "にぎやかな町が好きです。",
+        "reading": "にぎやかなまちがすきです。",
+        "meaning": "Saya suka kota yang ramai."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-286",
+    "word": "大好き",
+    "reading": "だいすき",
+    "romaji": "daisuki",
+    "meaning": "sangat suka",
+    "type": "adjectival noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "私はりんごが大好きです。",
+        "reading": "わたしはりんごがだいすきです。",
+        "meaning": "Saya sangat suka apel."
+      },
+      {
+        "japanese": "大好きな歌を歌いました。",
+        "reading": "だいすきなうたをうたいました。",
+        "meaning": "Saya menyanyikan lagu kesukaan saya."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-287",
+    "word": "いろいろ",
+    "reading": "いろいろ",
+    "romaji": "iroiro",
+    "meaning": "bermacam-macam; berbagai",
+    "type": "adjectival noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "いろいろな国へ行きました。",
+        "reading": "いろいろなくにへいきました。",
+        "meaning": "Saya sudah pergi ke berbagai negara."
+      },
+      {
+        "japanese": "店にいろいろな果物があります。",
+        "reading": "みせにいろいろなくだものがあります。",
+        "meaning": "Di toko ada berbagai buah."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-288",
+    "word": "体",
+    "reading": "からだ",
+    "romaji": "karada",
+    "meaning": "tubuh; badan",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "体に気をつけてください。",
+        "reading": "からだにきをつけてください。",
+        "meaning": "Jaga kesehatanmu."
+      },
+      {
+        "japanese": "野菜は体にいいです。",
+        "reading": "やさいはからだにいいです。",
+        "meaning": "Sayur baik untuk tubuh."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-289",
+    "word": "頭",
+    "reading": "あたま",
+    "romaji": "atama",
+    "meaning": "kepala",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "毎晩頭を洗います。",
+        "reading": "まいばんあたまをあらいます。",
+        "meaning": "Setiap malam saya keramas."
+      },
+      {
+        "japanese": "兄は頭がいいです。",
+        "reading": "あにはあたまがいいです。",
+        "meaning": "Kakak laki-laki saya pintar."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-290",
+    "word": "目",
+    "reading": "め",
+    "romaji": "me",
+    "meaning": "mata",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "猫の目は青いです。",
+        "reading": "ねこのめはあおいです。",
+        "meaning": "Mata kucing itu biru."
+      },
+      {
+        "japanese": "目が痛いです。",
+        "reading": "めがいたいです。",
+        "meaning": "Mata saya sakit."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-291",
+    "word": "耳",
+    "reading": "みみ",
+    "romaji": "mimi",
+    "meaning": "telinga",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "犬の耳は大きいです。",
+        "reading": "いぬのみみはおおきいです。",
+        "meaning": "Telinga anjing itu besar."
+      },
+      {
+        "japanese": "おじいさんは耳が悪いです。",
+        "reading": "おじいさんはみみがわるいです。",
+        "meaning": "Pendengaran kakek kurang baik."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-292",
+    "word": "口",
+    "reading": "くち",
+    "romaji": "kuchi",
+    "meaning": "mulut",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "口を大きく開けてください。",
+        "reading": "くちをおおきくあけてください。",
+        "meaning": "Tolong buka mulut lebar-lebar."
+      },
+      {
+        "japanese": "食べ物を口に入れます。",
+        "reading": "たべものをくちにいれます。",
+        "meaning": "Saya memasukkan makanan ke mulut."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-293",
+    "word": "手",
+    "reading": "て",
+    "romaji": "te",
+    "meaning": "tangan",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "手を洗ってください。",
+        "reading": "てをあらってください。",
+        "meaning": "Tolong cuci tangan."
+      },
+      {
+        "japanese": "手が冷たいです。",
+        "reading": "てがつめたいです。",
+        "meaning": "Tangan saya dingin."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-294",
+    "word": "足",
+    "reading": "あし",
+    "romaji": "ashi",
+    "meaning": "kaki",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "足が長いです。",
+        "reading": "あしがながいです。",
+        "meaning": "Kakinya panjang."
+      },
+      {
+        "japanese": "たくさん歩いて、足が疲れました。",
+        "reading": "たくさんあるいて、あしがつかれました。",
+        "meaning": "Banyak berjalan, kaki saya jadi capek."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-295",
+    "word": "顔",
+    "reading": "かお",
+    "romaji": "kao",
+    "meaning": "wajah; muka",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "顔が赤いですよ。",
+        "reading": "かおがあかいですよ。",
+        "meaning": "Wajahmu merah, lho."
+      },
+      {
+        "japanese": "子供の顔はかわいいです。",
+        "reading": "こどものかおはかわいいです。",
+        "meaning": "Wajah anak itu lucu."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-296",
+    "word": "傘",
+    "reading": "かさ",
+    "romaji": "kasa",
+    "meaning": "payung",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "雨ですから、傘を持って行きます。",
+        "reading": "あめですから、かさをもっていきます。",
+        "meaning": "Karena hujan, saya membawa payung."
+      },
+      {
+        "japanese": "これは私の傘です。",
+        "reading": "これはわたしのかさです。",
+        "meaning": "Ini payung saya."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-297",
+    "word": "靴",
+    "reading": "くつ",
+    "romaji": "kutsu",
+    "meaning": "sepatu",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "新しい靴を買いました。",
+        "reading": "あたらしいくつをかいました。",
+        "meaning": "Saya membeli sepatu baru."
+      },
+      {
+        "japanese": "靴をここに置いてください。",
+        "reading": "くつをここにおいてください。",
+        "meaning": "Tolong taruh sepatunya di sini."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-298",
+    "word": "服",
+    "reading": "ふく",
+    "romaji": "fuku",
+    "meaning": "pakaian; baju",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "日曜日に服を買いに行きます。",
+        "reading": "にちようびにふくをかいにいきます。",
+        "meaning": "Hari Minggu saya pergi membeli baju."
+      },
+      {
+        "japanese": "この服は少し大きいです。",
+        "reading": "このふくはすこしおおきいです。",
+        "meaning": "Baju ini agak besar."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-299",
+    "word": "帽子",
+    "reading": "ぼうし",
+    "romaji": "boushi",
+    "meaning": "topi",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "この帽子はいくらですか。",
+        "reading": "このぼうしはいくらですか。",
+        "meaning": "Topi ini berapa harganya?"
+      },
+      {
+        "japanese": "白い帽子が好きです。",
+        "reading": "しろいぼうしがすきです。",
+        "meaning": "Saya suka topi putih."
+      }
+    ]
+  },
+  {
+    "id": "n5-vocab-300",
+    "word": "かばん",
+    "reading": "かばん",
+    "romaji": "kaban",
+    "meaning": "tas",
+    "type": "noun",
+    "jlpt": "N5",
+    "examples": [
+      {
+        "japanese": "このかばんは高いです。",
+        "reading": "このかばんはたかいです。",
+        "meaning": "Tas ini mahal."
+      },
+      {
+        "japanese": "かばんの中に何がありますか。",
+        "reading": "かばんのなかになにがありますか。",
+        "meaning": "Ada apa di dalam tas?"
+      }
+    ]
   }
 ]

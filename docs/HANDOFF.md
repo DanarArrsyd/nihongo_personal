@@ -1,5 +1,5 @@
 # Handoff
-Updated: 2026-12-05 by Claude Code (Opus 5.5), Tahap C3 merged
+Updated: 2026-12-06 by Claude Code (Opus 5.5), Tahap B vocab batch 4 drafted
 ## Goal
 Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 through V1.4 are done and content-reviewed. Current: V1.5 mobile-first UI/UX redesign.
 ## Done
@@ -26,7 +26,7 @@ Private single-user Japanese study PWA (React + Vite + Dexie, Vercel). V1 throug
 - Jalur Belajar merged to main (14d2988; plan `docs/superpowers/plans/2026-12-04-learning-path.md`): 44 lessons from data order (Hiragana 7, Katakana 7, Dasar N5 1–10 × vocab 10/kanji 6/grammar 3); lesson = study → 10-question check (pass 80%) → result; passing marks items `learning`; soft lock; level picks start chapter.
 ## Next step
 1. Tahap C (spec `docs/superpowers/specs/2026-12-05-tahap-c-design.md`): C1 merged and pushed (`dfddc9b`). C2 merged to main and pushed: `features/preferences/` (`preferences` settings record {textSize, furigana}; `PreferencesProvider` outside onboarding sets `data-text-size` on <html>, large = 112.5%; furigana defaults on for beginner/hiragana levels), `services/furigana.js` (`alignFurigana`, null when ambiguous → reading line), `components/ui/JapaneseSentence.jsx` used in vocab/grammar/kanji examples and lesson cards, `FuriganaToggle`, `DisplaySettings` (Progres card "Tampilan" + welcome last step), `HelpTip` + `config/helpTerms.js` (on'yomi, kun'yomi, status, Review, pass mark), path map line + "Kamu di sini", card descriptions visible on phones. C3 merged to main and pushed: `ChapterStamps` on Progres (`getChapterStamps` in courseProgress), 7-day recap on Beranda (`weeklyRecap.js`, analytics `weeklyStudied`), answer sounds via Web Audio (`services/answerSound.js`, preference `sound`, off by default, played from QuizSession). Tahap C complete. Next: Tahap B vocab batch 4 (`251`–`300`) or V2 Mistake Book.
-2. Tahap B: vocab batches 1–3 (`101`–`250`) merged and pushed (`a3366a5`). Remaining: batch 4 (`251`–`300`: adjectives and remaining common words; i-adjective examples need a stem check). Jalur Belajar now 59 lessons. Full test suite is reliable with `--maxWorkers=2 --testTimeout=30000` when the machine is busy.
+2. Tahap B: vocab batches 1–3 (`101`–`250`) merged and pushed. Batch 4 (`n5-vocab-251`–`300`: 25 i-adjectives, 12 na-adjectives, 13 nouns; example check accepts i-adjective stems) on branch `content/vocab-batch-4`, NOT merged; waiting for Danar to review `docs/content-review/vocab-batch-4.md` (12 ragu rows). After approval: mark approved in CONTENT_NOTES + sheet, merge `--no-ff`; vocabulary target 300 is then done. Remaining Tahap B: kanji 60 → 100 (2 × 20), grammar 30 → 50 (2 × 10), second example for words 001–100. Jalur Belajar now 64 lessons (stages 11–30 vocab only).
 3. Done: styled pickers merged to main (2b71196). `ChoiceChips` for filters and Status belajar, `CharacterPicker` sheet on the writing page; no `<select>` left in src.
 4. Danar tests on a real phone after deploy: gestures, Shiori icon, update prompt.
 5. Optional: delete merged `codex/*` branches and stale worktrees in `~/.codex/worktrees` (needs Danar's OK).
