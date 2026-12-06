@@ -16,6 +16,8 @@ import LearningPathPage from './features/course/LearningPathPage'
 import LessonPage from './features/course/LessonPage'
 import PracticePage from './features/practice/PracticePage'
 import MixedQuizPage from './features/quiz/MixedQuizPage'
+import MistakeBookPage from './features/mistakes/MistakeBookPage'
+import MistakePracticePage from './features/mistakes/MistakePracticePage'
 import ReviewPage from './features/review/ReviewPage'
 import VocabularyDetailPage from './features/vocabulary/VocabularyDetailPage'
 import VocabularyLayout from './features/vocabulary/VocabularyLayout'
@@ -61,6 +63,8 @@ export default function App() {
         </Route>
         <Route path="/practice" element={<PracticePage />} />
         <Route path="/practice/mixed" element={<MixedQuizPage />} />
+        <Route path="/practice/mistakes" element={<MistakeBookPage />} />
+        <Route path="/practice/mistakes/latihan" element={<MistakePracticePage />} />
         <Route path="/practice/flashcards" element={<FlashcardsPage />} />
         <Route path="/practice/flashcards/:module" element={<FlashcardSessionPage />} />
         <Route path="/practice/kana/:script/:mode" element={<KanaPracticePage />} />

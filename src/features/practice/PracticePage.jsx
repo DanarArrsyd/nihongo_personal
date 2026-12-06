@@ -1,5 +1,6 @@
-import { ArrowRight, Blend, Layers3, PenLine, SlidersHorizontal } from 'lucide-react'
+import { ArrowRight, Blend, BookX, Layers3, PenLine, SlidersHorizontal } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import useMistakeBook from '../mistakes/useMistakeBook'
 
 const quickStarts = [
   {
@@ -48,6 +49,41 @@ const kanaModes = [
 const tileClassName =
   'group flex h-full min-h-32 flex-col rounded-3xl p-4 transition-[transform,box-shadow] hover:shadow-[0_14px_34px_rgba(38,37,34,0.08)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:p-5'
 
+function mistakeSummary(status, count) {
+  if (status === 'loading') return 'Memuat…'
+  if (status === 'error') return 'Belum bisa dimuat'
+  return count > 0 ? `${count} item perlu diulang` : 'Belum ada kesalahan'
+}
+
+/** Entry to Buku Kesalahan with the number of items still to fix. */
+function MistakeBookCard() {
+  const { entries, status } = useMistakeBook()
+  const count = entries.length
+
+  return (
+    <section aria-labelledby="mistake-book-heading" className="mt-6">
+      <h2 id="mistake-book-heading" className="text-xs font-bold tracking-[0.14em] text-ink-muted uppercase">Ulangi yang salah</h2>
+      <Link
+        to="/practice/mistakes"
+        viewTransition
+        className="group mt-3 flex min-h-18 items-center gap-4 rounded-3xl border border-border bg-surface p-4 transition-[border-color,transform] hover:border-gold active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:p-5"
+      >
+        <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
+          <BookX size={21} />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-lg font-semibold text-ink">Buku Kesalahan</span>
+          <span className="block text-sm text-ink-muted">{mistakeSummary(status, count)}</span>
+        </span>
+        {count > 0 ? (
+          <span aria-hidden="true" className="grid h-7 min-w-7 place-items-center rounded-full bg-accent px-2 text-sm font-bold text-white">{count > 99 ? '99+' : count}</span>
+        ) : null}
+        <ArrowRight aria-hidden="true" size={18} className="shrink-0 text-ink-muted transition-transform group-hover:translate-x-0.5" />
+      </Link>
+    </section>
+  )
+}
+
 export default function PracticePage() {
   return (
     <div className="page-frame pt-6 sm:pt-10">
@@ -83,6 +119,8 @@ export default function PracticePage() {
           <SlidersHorizontal aria-hidden="true" size={16} /> Atur Mixed Quiz sendiri
         </Link>
       </section>
+
+      <MistakeBookCard />
 
       <section aria-labelledby="kana-practice-heading" className="mt-6">
         <h2 id="kana-practice-heading" className="text-xs font-bold tracking-[0.14em] text-ink-muted uppercase">Latihan kana</h2>

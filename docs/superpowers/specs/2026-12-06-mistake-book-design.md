@@ -1,6 +1,6 @@
 # Buku Kesalahan (Mistake Book) — Design
 
-Status: draft, waiting for Danar's approval.
+Status: approved 2026-12-06 (all three recommendations).
 
 ## Problem
 
@@ -28,7 +28,7 @@ A page that collects the items answered wrong in quizzes, shows what was answere
 
 - **Page `/practice/mistakes`, "Buku Kesalahan":**
   - **Summary:** number of items, split by module (Kana, Kosakata, Kanji, Tata bahasa).
-  - **Main action:** "Latihan kesalahan", 10 questions only from book items. If there are fewer than 10 items, the session uses as many as there are.
+  - **Main action:** "Latihan kesalahan": two questions per book item (enough to fix it), at most 10, only from book items.
   - **List:** filter chips per module, sorted by most recent mistake, paged with the shared `PagedList`.
   - **Each row:**
     - the item, with a link to its detail page

@@ -13,6 +13,7 @@ const SESSION_MODULE_LABELS = {
   grammar: MODULE_LABELS.grammar,
   kanji: MODULE_LABELS.kanji,
   course: 'Jalur Belajar',
+  mistakes: 'Buku Kesalahan',
   mixed: 'Mixed Quiz',
   review: 'Review',
   vocabulary: MODULE_LABELS.vocabulary,
