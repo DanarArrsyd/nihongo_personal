@@ -1,4 +1,10 @@
-export default function WeeklyActivity({ activity }) {
+const RECAP_LABELS = [
+  ['wordsStudied', 'kata dipelajari'],
+  ['lessonsPassed', 'pelajaran lulus'],
+  ['daysStudied', 'hari belajar'],
+]
+
+export default function WeeklyActivity({ activity, recap = null }) {
   const maxMinutes = Math.max(...activity.map((entry) => entry.minutes), 1)
   const totalMinutes = activity.reduce((total, entry) => total + entry.minutes, 0)
   const lastIndex = activity.length - 1
@@ -35,6 +41,16 @@ export default function WeeklyActivity({ activity }) {
           )
         })}
       </ol>
+      {recap ? (
+        <dl aria-label="Rangkuman 7 hari" className="mt-4 grid grid-cols-3 gap-2 border-t border-border pt-4 text-center">
+          {RECAP_LABELS.map(([key, label]) => (
+            <div key={key} className="flex flex-col-reverse">
+              <dt className="text-xs leading-5 text-ink-muted">{label}</dt>
+              <dd className="text-xl font-semibold tabular-nums text-ink">{recap[key]}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
     </figure>
   )
 }

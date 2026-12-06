@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { createCourse, getCourse } from './courseCatalog.js'
 import {
   countCompleted,
+  getChapterStamps,
   getLessonStatus,
   getNextLesson,
   getRequiredLesson,
@@ -106,5 +107,17 @@ describe('course progress', () => {
     expect(isLessonUnlocked(lessons[5], context)).toBe(true)
     expect(isLessonUnlocked(lessons[2], context)).toBe(false)
     expect(getNextLesson(lessons, progress, 'beginner').id).toBe('hiragana-01')
+  })
+
+  it('stamps a chapter only when all its lessons passed', () => {
+    const { chapters } = getCourse()
+    let progress = empty
+    for (const lesson of chapters[0].lessons.slice(0, 6)) progress = recordLessonResult(progress, lesson.id, 90)
+    expect(getChapterStamps(chapters, progress)[0]).toMatchObject({ completed: 6, done: false, number: 1, total: 7 })
+    progress = recordLessonResult(progress, chapters[0].lessons[6].id, 85)
+    const stamps = getChapterStamps(chapters, progress)
+    expect(stamps[0]).toMatchObject({ done: true, title: 'Hiragana' })
+    expect(stamps.filter((stamp) => stamp.done)).toHaveLength(1)
+    expect(stamps).toHaveLength(chapters.length)
   })
 })

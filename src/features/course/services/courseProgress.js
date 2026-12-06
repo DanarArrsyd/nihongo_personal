@@ -81,3 +81,18 @@ export function getLessonStatus(lesson, context) {
 export function countCompleted(lessons, progress) {
   return lessons.filter((lesson) => isLessonComplete(progress, lesson.id)).length
 }
+
+/** One stamp per chapter: completed when every lesson in it has passed. */
+export function getChapterStamps(chapters, progress) {
+  return chapters.map((chapter, index) => {
+    const completed = chapter.lessons.filter((lesson) => isLessonComplete(progress, lesson.id)).length
+    return {
+      completed,
+      done: chapter.lessons.length > 0 && completed === chapter.lessons.length,
+      id: chapter.id,
+      number: index + 1,
+      title: chapter.title,
+      total: chapter.lessons.length,
+    }
+  })
+}

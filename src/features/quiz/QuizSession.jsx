@@ -11,6 +11,8 @@ import QuizUnavailable from './components/QuizUnavailable'
 import { validateQuiz } from './services/questionValidation'
 import { createQuizResponse } from './services/quizResponse'
 import { createQuizState, getQuizScore, quizSessionReducer } from './services/quizSession'
+import usePreferences from '../preferences/usePreferences'
+import { playAnswerSound } from '../../services/answerSound'
 
 const finishLinkClassName =
   'inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-2xl border border-border bg-surface px-5 py-3 text-base font-semibold text-ink transition-[background-color,transform] duration-150 active:scale-[0.97] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
@@ -38,12 +40,23 @@ export default function QuizSession({
   const focusAfterNavigation = useRef(false)
   const reportedResponsesRef = useRef(new Set())
   const completionReportedRef = useRef(false)
+  const soundedResponsesRef = useRef(new Set())
+  const { sound } = usePreferences()
 
   useEffect(() => {
     if (!focusAfterNavigation.current) return
     focusAfterNavigation.current = false
     questionHeadingRef.current?.focus()
   }, [state.currentIndex])
+
+  useEffect(() => {
+    state.questions.forEach((question) => {
+      const response = state.responses[question.id]
+      if (!response || soundedResponsesRef.current.has(question.id)) return
+      soundedResponsesRef.current.add(question.id)
+      if (sound) playAnswerSound(response.result === true)
+    })
+  }, [sound, state.questions, state.responses])
 
   useEffect(() => {
     if (typeof onResponse !== 'function') return

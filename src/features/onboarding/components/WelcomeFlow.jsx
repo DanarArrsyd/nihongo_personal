@@ -117,7 +117,7 @@ export default function WelcomeFlow({ onFinish, onSkip }) {
           <li className="flex gap-2"><Check aria-hidden="true" size={17} className="mt-0.5 shrink-0 text-matcha" /> Tur menunjukkan letak lima menu utama, kurang dari satu menit.</li>
         </ul>
       ) : null}
-      {step === 3 ? <div className="mt-5 border-t border-border pt-4"><DisplaySettings showFurigana={false} /></div> : null}
+      {step === 3 ? <div className="mt-5 border-t border-border pt-4"><DisplaySettings showFurigana={false} showSound={false} /></div> : null}
     </Sheet>
   )
 }

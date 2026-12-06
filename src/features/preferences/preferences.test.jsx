@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import JapaneseSentence from '../../components/ui/JapaneseSentence'
 import DisplaySettings from './components/DisplaySettings'
@@ -20,9 +20,9 @@ function setup(stored = null) {
 
 describe('preference rules', () => {
   it('normalises stored values', () => {
-    expect(readPreferences(null)).toEqual({ furigana: null, textSize: 'normal' })
-    expect(readPreferences({ furigana: true, textSize: 'large' })).toEqual({ furigana: true, textSize: 'large' })
-    expect(readPreferences({ furigana: 'yes', textSize: 'huge' })).toEqual({ furigana: null, textSize: 'normal' })
+    expect(readPreferences(null)).toEqual({ furigana: null, sound: false, textSize: 'normal' })
+    expect(readPreferences({ furigana: true, sound: true, textSize: 'large' })).toEqual({ furigana: true, sound: true, textSize: 'large' })
+    expect(readPreferences({ furigana: 'yes', sound: 'loud', textSize: 'huge' })).toEqual({ furigana: null, sound: false, textSize: 'normal' })
   })
 
   it('turns furigana on for kana beginners until the user chooses', () => {
@@ -34,13 +34,38 @@ describe('preference rules', () => {
   })
 })
 
+describe('answer sounds', () => {
+  it('saves the sound choice', async () => {
+    const { repositories } = setup()
+    await waitFor(() => expect(repositories.getSetting).toHaveBeenCalled())
+    fireEvent.click(within(screen.getByRole('group', { name: 'Bunyi saat menjawab' })).getByRole('radio', { name: 'Nyala' }))
+    await waitFor(() => expect(repositories.setSetting).toHaveBeenCalledWith('preferences', { furigana: null, sound: true, textSize: 'normal' }))
+  })
+
+  it('plays quietly through Web Audio and fails safely without it', async () => {
+    const { playAnswerSound } = await import('../../services/answerSound.js')
+    const original = window.AudioContext
+    window.AudioContext = undefined
+    expect(playAnswerSound(true)).toBe(false)
+    const started = []
+    window.AudioContext = class {
+      constructor() { this.currentTime = 0; this.state = 'running'; this.destination = {} }
+      createOscillator() { return { frequency: {}, connect: (node) => node, start: (time) => started.push(time), stop: () => {} } }
+      createGain() { return { gain: { setValueAtTime() {}, linearRampToValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect: (node) => node } }
+    }
+    expect(playAnswerSound(true)).toBe(true)
+    expect(started).toHaveLength(2)
+    window.AudioContext = original
+  })
+})
+
 describe('PreferencesProvider', () => {
   it('saves a larger text size and applies it to the page', async () => {
     const { repositories } = setup()
     await waitFor(() => expect(repositories.getSetting).toHaveBeenCalled())
     fireEvent.click(screen.getByRole('radio', { name: 'Besar' }))
     expect(document.documentElement.dataset.textSize).toBe('large')
-    await waitFor(() => expect(repositories.setSetting).toHaveBeenCalledWith('preferences', { furigana: null, textSize: 'large' }))
+    await waitFor(() => expect(repositories.setSetting).toHaveBeenCalledWith('preferences', { furigana: null, sound: false, textSize: 'large' }))
     fireEvent.click(screen.getByRole('radio', { name: 'Normal' }))
     expect(document.documentElement.dataset.textSize).toBeUndefined()
   })
@@ -58,6 +83,8 @@ describe('PreferencesProvider', () => {
   it('keeps a stored furigana choice', async () => {
     const { container } = setup({ furigana: true, textSize: 'normal' })
     await waitFor(() => expect(container.querySelectorAll('ruby rt').length).toBeGreaterThan(1))
-    expect(screen.getByRole('radio', { name: 'Nyala' })).toBeChecked()
+    const furiganaGroup = screen.getByRole('group', { name: 'Furigana di contoh kalimat' })
+    expect(within(furiganaGroup).getByRole('radio', { name: 'Nyala' })).toBeChecked()
+    expect(within(screen.getByRole('group', { name: 'Bunyi saat menjawab' })).getByRole('radio', { name: 'Mati' })).toBeChecked()
   })
 })
